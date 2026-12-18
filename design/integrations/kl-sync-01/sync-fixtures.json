@@ -1,0 +1,231 @@
+{
+  "feature": "KL-SYNC-01",
+  "status": "候选验收向量",
+  "conventions": ["字段为最小快照片段，使用现有工厂补齐完整 schema。","单记录投影中的 null 表示确认删除，部分缓存的缺失另由 coverage 表示。","并发与重试场景使用可控响应门闩或伪时钟；steps 是驱动顺序、expected 中未指定的内容沿用现行规则。","测试源名称使用逻辑来源。时区候选须审核确认后用于阶段 B。"],
+  "cases": [
+    {
+      "id": "KL-SYNC-TV-01",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.2"],
+      "title": "单窗口连续自动保存",
+      "input": {"baseRevision":10,"base":{"title":"A","note":""},"steps":["编辑 title=B","发出并冻结请求","编辑 note=新备注","确认前一个请求","提交后续差异","再次拉取"]},
+      "expected": {"maxInFlightWrites":1,"revision":12,"final":{"title":"B","note":"新备注"},"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-02",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.3"],
+      "title": "相同内容、不同 revision",
+      "input": {"baseRevision":10,"remoteRevision":11,"base":{"note":"A"},"local":{"note":"B"},"remote":{"note":"B"},"steps":["客户端持有待提交草稿","收到版本过期","拉取并对账"]},
+      "expected": {"revision":11,"final":{"note":"B"},"additionalWrites":0,"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-03",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.6"],
+      "title": "相同内容、不同 JSON 字段顺序",
+      "input": {"base":{},"local":{"id":"e","title":"散步","note":""},"remote":{"note":"","title":"散步","id":"e"}},
+      "expected": {"equivalent":true,"conflicts":0,"additionalWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-04",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.6"],
+      "title": "两端修改同一普通事件的不同字段",
+      "input": {"base":{"title":"散步","note":""},"local":{"title":"晨间散步","note":""},"remote":{"title":"散步","note":"公园"}},
+      "expected": {"merged":{"title":"晨间散步","note":"公园"},"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-05",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.6"],
+      "title": "两端将同一字段修改成相同值",
+      "input": {"base":{"note":"A"},"local":{"note":"B"},"remote":{"note":"B"}},
+      "expected": {"merged":{"note":"B"},"conflicts":0,"additionalWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-06",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.3","KL-SYNC-01.6"],
+      "title": "两端将同一字段修改成不同值",
+      "input": {"entityId":"e","base":{"note":"A"},"local":{"note":"B"},"remote":{"note":"C"}},
+      "expected": {"conflicts":[{"entityId":"e","path":"note","base":"A","local":"B","remote":"C"}],"automaticWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-07",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.4","KL-SYNC-01.7","KL-SYNC-01.9"],
+      "title": "不同设备间隔不到一分钟完成单次打卡",
+      "input": {"accountId":"a","habitId":"walk","habitType":"single","timezone":"Asia/Shanghai","dayStartHour":4,"basePoints":5,"ops":[{"id":"run-web-01","source":"web","occurredAt":"2026-12-17T01:00:00Z"},{"id":"run-hub-01","source":"hub","occurredAt":"2026-12-17T01:00:40Z"}]},
+      "expected": {"businessDateKey":"2026-12-17","activeCheckIns":1,"result":"已完成","karmaDelta":5}
+    },
+    {
+      "id": "KL-SYNC-TV-08",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.4","KL-SYNC-01.7","KL-SYNC-01.9"],
+      "title": "不同设备间隔不到一分钟分别计数",
+      "input": {"habitId":"counter","habitType":"counter","basePoints":3,"ops":[{"id":"count-web-01","source":"web","delta":1,"occurredAt":"2026-12-17T01:00:00Z"},{"id":"count-hub-01","source":"hub","delta":2,"occurredAt":"2026-12-17T01:00:40Z"}],"retryId":"count-hub-01"},
+      "expected": {"counterDelta":3,"activeCheckIns":3,"karmaDelta":9}
+    },
+    {
+      "id": "KL-SYNC-TV-09",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.2","KL-SYNC-01.3"],
+      "title": "请求超时但服务器已成功写入",
+      "input": {"baseRevision":10,"base":{},"sent":{"id":"e","title":"散步"},"steps":["服务端确认 revision 11","丢弃 HTTP 响应","恢复联网触发对账"]},
+      "expected": {"revision":11,"activeRecords":1,"additionalWrites":0,"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-10",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.2"],
+      "title": "旧请求回调及响应乱序",
+      "input": {"epoch":1,"confirmedRevision":12,"oldResponse":{"epoch":1,"revision":11},"steps":["注入旧分页应用回调","注入旧保存响应","核对待提交草稿","重试对账"]},
+      "expected": {"revision":12,"oldResponsesApplied":0,"draftPreserved":true}
+    },
+    {
+      "id": "KL-SYNC-TV-11",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.2","KL-SYNC-01.3","KL-SYNC-01.6"],
+      "title": "离线修改、重启后重新联网",
+      "input": {"baseRevision":3,"base":{"title":"散步","note":""},"local":{"title":"散步","note":"公园"},"remote":{"title":"晨间散步","note":""},"steps":["断网编辑并将草稿与基础分别落盘","断网期间重启 Web","检查待提交标记","联网发现远端版本","对账和提交"]},
+      "expected": {"pendingWhileOfflineAfterRestart":true,"merged":{"title":"晨间散步","note":"公园"},"additionalWrites":1,"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-12",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.3","KL-SYNC-01.6"],
+      "title": "普通事件删除与编辑并发",
+      "input": {"base":{"id":"e","note":"A"},"local":null,"remote":{"id":"e","note":"B"},"coverage":"complete"},
+      "expected": {"conflictReason":"delete-vs-edit","localIntent":"delete","remoteOriginal":{"id":"e","note":"B"},"automaticWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-13",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.7","KL-SYNC-01.8","KL-SYNC-01.9"],
+      "title": "撤销后重新打卡",
+      "input": {"habitType":"single","habitId":"walk","basePoints":5,"businessDateKey":"2026-12-17","ops":[{"id":"checkin-01","type":"checkIn","recordId":"r1"},{"id":"undo-001","type":"undo","targetRecordId":"r1"},{"id":"checkin-02","type":"checkIn","recordId":"r2","after":"undo-001"}],"retryIds":["checkin-01","undo-001"]},
+      "expected": {"activeIds":["r2"],"deletedIds":["r1"],"karmaDelta":5}
+    },
+    {
+      "id": "KL-SYNC-TV-14",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.2","KL-SYNC-01.3","KL-SYNC-01.6"],
+      "title": "自动合并后再次同步",
+      "input": {"base":{"title":"散步","note":""},"local":{"title":"晨间散步","note":""},"remote":{"title":"散步","note":"公园"},"steps":["合并提交","应用权威确认","重复接收通知并拉取两次"]},
+      "expected": {"merged":{"title":"晨间散步","note":"公园"},"totalWrites":1,"writesAfterConfirmation":0,"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-15",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.3"],
+      "title": "有效设置引起的单窗口摘要误判回归",
+      "input": {"baseRevision":1,"serverSettings":{"expenseCategories":["Food"],"tagGroups":[{"id":"g","name":"地点","order":0}],"transactionBaseKarma":1},"edit":{"id":"e","title":"散步"},"steps":["在同一客户端从服务端加载数据","新增普通事件","自动提交并拉取"]},
+      "expected": {"revision":2,"successfulWrites":1,"digestRejections":0,"settingsPreserved":true,"conflicts":0}
+    },
+    {
+      "id": "KL-SYNC-TV-16",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.3"],
+      "title": "等价 PUT 与空 PATCH 不推进版本",
+      "input": {"revision":8,"steps":["完整 PUT 使用相同内容","PATCH baseRevision=8 携带空差异"]},
+      "expected": {"revision":8,"changeLogRows":0,"notifications":0}
+    },
+    {
+      "id": "KL-SYNC-TV-17",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.4","KL-SYNC-01.7"],
+      "title": "账号业务日切跨界",
+      "input": {"habitType":"single","timezone":"Asia/Shanghai","dayStartHour":4,"ops":[{"id":"boundary-01","occurredAt":"2026-12-16T19:59:40Z"},{"id":"boundary-02","occurredAt":"2026-12-16T20:00:10Z"}]},
+      "expected": {"businessDateKeys":["2026-12-16","2026-12-17"],"activeCheckIns":2}
+    },
+    {
+      "id": "KL-SYNC-TV-18",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.4","KL-SYNC-01.7"],
+      "title": "消费疑似重复但确有两笔",
+      "input": {"ops":[{"id":"expense-web-1","source":"web","type":"expense","amount":12,"currency":"CNY","category":"餐饮","occurredAt":"2026-12-17T01:00:00Z"},{"id":"expense-app-1","source":"app","type":"expense","amount":12,"currency":"CNY","category":"餐饮","occurredAt":"2026-12-17T01:01:00Z"}]},
+      "expected": {"activeRecords":2,"suspectPairs":1,"automaticDeletions":0,"syncConflicts":0,"blocksSync":false}
+    },
+    {
+      "id": "KL-SYNC-TV-19",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.4","KL-SYNC-01.7"],
+      "title": "操作已成功但响应丢失，重试晚到且结果版本较旧",
+      "input": {"op":{"id":"counter-015","delta":1},"steps":["原动作成功提交 revision 11 后丢响应","对账至 revision 12","同键同参重放返回 revision 11","同键异参重放"]},
+      "expected": {"activeCheckInsAdded":1,"projectedRevision":12,"replayRevision":11,"mismatchRejected":true}
+    },
+    {
+      "id": "KL-SYNC-TV-20",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.2","KL-SYNC-01.3"],
+      "title": "分页缺失与管理员恢复时保留旧草稿",
+      "input": {"base":{"epoch":1,"revision":50,"coverage":"partial","loadedIds":["e"]},"draft":{"editedIds":["e"]},"remote":{"epoch":2,"revision":3,"allIds":["e","e2"]},"steps":["收到恢复通知","旧分页响应随后抵达","获取新 epoch 权威状态"]},
+      "expected": {"obsoletePageApplied":false,"missingRecordDeleted":false,"oldDraftPreserved":true,"automaticWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-21",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.8","KL-SYNC-01.9"],
+      "title": "撤销历史打卡后重算 Streak 并保留已结算历史分",
+      "input": {"timezone":"Asia/Shanghai","schedule":{"period":"day","interval":1},"target":{"type":"completion-days","count":1},"habitBasePoints":5,"bonusPerPeriod":1,"bonusCap":5,"now":"2026-12-17T04:00:00Z","checkIns":[{"id":"r1","occurredAt":"2026-12-16T01:00:00Z","karmaPoints":5},{"id":"r2","occurredAt":"2026-12-17T01:00:00Z","karmaPoints":6}],"otherEntries":[],"undoRecordId":"r1"},
+      "expected": {"streak":0,"existingCheckInPoints":6,"totalKarma":6,"nextCheckInPoints":5}
+    },
+    {
+      "id": "KL-SYNC-TV-22",
+      "phase": "B",
+      "rules": ["KL-SYNC-01.7","KL-SYNC-01.9"],
+      "title": "同日单次打卡带有不同备注",
+      "input": {"habitType":"single","habitId":"walk","businessDateKey":"2026-12-17","basePoints":5,"ops":[{"id":"with-note-01","source":"web","note":"走了 20 分钟"},{"id":"with-note-02","source":"hub","note":"和朋友一起"}]},
+      "expected": {"activeCheckIns":1,"karmaDelta":5,"acceptedNote":"走了 20 分钟","candidateNote":"和朋友一起","requiresReview":true}
+    },
+    {
+      "id": "KL-SYNC-TV-23",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.2","KL-SYNC-01.5"],
+      "title": "单窗口追踪在途编辑、先到通知与后到确认",
+      "input": {"epoch":1,"baseRevision":10,"steps":["草稿 1 修改标题","冻结并发送请求 p1","草稿 2 修改备注","注入 revision 11 通知","确认 p1 revision 11","对账并提交草稿 2"]},
+      "expected": {"p1CapturedDraftSeq":1,"p1BaseRevision":10,"p1AcknowledgedRevision":11,"draft2Preserved":true,"hintLinkedToReconcile":true,"laterWrites":1,"finalRevision":12,"maxInFlightWrites":1}
+    },
+    {
+      "id": "KL-SYNC-TV-24",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.3","KL-SYNC-01.4","KL-SYNC-01.7"],
+      "title": "另一端的独立增量得到相同数值",
+      "input": {"baseCount":4,"localIntent":{"opId":"increment-local","delta":1},"remoteCount":5,"remoteKnownOpId":"increment-other","localOutcome":"unknown","steps":["本地请求超时","读取权威状态","按本地 opId 核对执行凭证"]},
+      "expected": {"stateCount":5,"localOperationConfirmedByCount":false,"withNoLocalReceipt":"保留待确认","automaticReplayWithoutIdempotency":false,"ifLocalRetryWithStableKeyCommits":{"count":6,"localOperationConfirmed":true}}
+    },
+    {
+      "id": "KL-SYNC-TV-25",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.2","KL-SYNC-01.6","KL-SYNC-01.10"],
+      "title": "局部冲突持久化，无关操作继续同步",
+      "input": {"base":{"eventId":"e","note":"基础"},"local":{"note":"本机"},"remote":{"note":"云端"},"steps":["形成备注冲突","新增无关交易 t","尝试删除事件 e 及其关联流水","重启并恢复该账户","切换账户后切回","云端备注改成本机值","后台重新对账"]},
+      "expected": {"transactionUploaded":true,"eventDeleteBlockedDuringConflict":true,"originalValuesSurviveRestart":true,"otherAccountVisibleConflicts":0,"noteConflictAutoConverged":true,"noteOverwriteWrites":0}
+    },
+    {
+      "id": "KL-SYNC-TV-26",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.3","KL-SYNC-01.10","KL-SYNC-01.11"],
+      "title": "文件级恢复重用旧版本后拒绝旧请求",
+      "input": {"old":{"epoch":1,"revision":1,"eventTitle":"当时的内容"},"archive":{"epoch":1,"revision":1,"eventTitle":"归档内容"},"routes":["PATCH /api/data/diff","PUT /api/data","POST /api/data/import","POST /api/shop/actions","POST /api/actions/execute","POST /api/actions/executions/:id/undo","POST /api/device/sync/batch"],"steps":["在隔离环境恢复归档","尝试用旧 epoch 及无 epoch 重放","重复恢复归档","新版读取当前 epoch 后创建新编辑"]},
+      "expected": {"restoreEpochsDistinct":true,"oldWritesApplied":0,"archivedReceiptsAcceptedAsCurrent":false,"newWriteApplied":true,"oldDraftPreserved":true}
+    },
+    {
+      "id": "KL-SYNC-TV-27",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.10","KL-SYNC-01.11"],
+      "title": "在线恢复后旧客户端即使取得新 revision 仍只读",
+      "input": {"preRestore":{"epoch":1,"revision":10},"archiveRevision":4,"steps":["在线恢复","无 epoch 的旧客户端获取新 revision","用新 revision 重提旧草稿","重新登录再次重提","新版以当前 epoch 提交新编辑"]},
+      "expected": {"revisionImmediatelyAfterRestore":11,"oldClientReadsAvailable":true,"oldClientWritesApplied":0,"oldClientWriteRejectionReason":"epoch-required","newWriteApplied":true}
+    },
+    {
+      "id": "KL-SYNC-TV-28",
+      "phase": "A",
+      "rules": ["KL-SYNC-01.1","KL-SYNC-01.6"],
+      "title": "分类顺序有意义，显式空配置区别于缺省",
+      "input": {"base":{"categoryPaths":[{"category":"餐饮"},{"category":"交通"}]},"local":{"categoryPaths":[{"category":"交通"},{"category":"餐饮"}]},"configVariants":[{},{"expenseCategories":[]}]},
+      "expected": {"categoryPathsEquivalent":false,"primaryCategory":"交通","configVariantsEquivalent":false,"orderChangeDropped":false}
+    }
+  ]
+}

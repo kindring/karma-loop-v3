@@ -1,0 +1,26 @@
+# Karma Loop 远程运行节点 — 云服务器端 Portainer Agent（独立编排）
+# 安全约束：
+# 1. 强制要求 AGENT_BIND_IP 绑定至 Tailscale / WireGuard 私有网络 IP（如 100.x.y.z），
+#    严禁绑定 0.0.0.0 或在云厂商安全组对公网开放 9001/tcp。
+# 2. 强制要求 AGENT_SECRET 与 NAS 端 Portainer Server 保持一致。
+# 3. 本节点应用容器由本地 Docker 守护独立运行，NAS 离线不影响生产业务。
+
+services:
+  portainer-agent:
+    image: portainer/agent:${PORTAINER_VERSION:-2.45.4-alpine}
+    container_name: karma-ops-agent
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      AGENT_SECRET: ${AGENT_SECRET:?请配置与 NAS Portainer Server 一致的 AGENT_SECRET}
+    ports:
+      - "${AGENT_BIND_IP:?必须设置为本机 Tailscale/WireGuard 私网 IP，禁止留空或暴露公网}:9001:9001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/volumes:/var/lib/docker/volumes
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

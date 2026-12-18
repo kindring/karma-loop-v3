@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <title>一株在窗边生长的小植物</title>
+  <path d="M17 201c46-18 107-23 163-16 51 6 92 18 123 16" stroke="#DCCDB7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M58 43c61-20 156-22 214 0v132c-62-9-156-9-214 0V43Z" fill="#FCF8EE" stroke="#D6C8B6" stroke-width="2"/>
+  <path d="M162 34v154M58 110h214" stroke="#D6C8B6" stroke-width="2"/>
+  <circle cx="233" cy="72" r="20" fill="#F3D59A" opacity=".75"/>
+  <path d="M32 187c42-24 77-23 112 0m33-3c47-24 89-20 127 4" stroke="#BFCDB8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M152 202c-1-44-3-76 8-106m-8 59c-18-32-35-40-49-41 3 32 21 43 49 44Zm5-33c13-30 31-39 49-37-8 28-26 41-49 41Z" fill="#C8D8BD" stroke="#75927A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M125 185h58l-6 32h-46l-6-32Z" fill="#E2B89B" stroke="#B98F7A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M123 185h62" stroke="#B98F7A" stroke-width="3" stroke-linecap="round"/>
+  <path d="m70 80 3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm175 56 2-5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#D5B878"/>
+  <path d="M29 221c59-7 110-7 150 1m20 0c34-4 59-4 94 0" stroke="#DCCDB7" stroke-width="2" stroke-linecap="round"/>
+</svg>

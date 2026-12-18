@@ -1,0 +1,407 @@
+{
+  "packId": "c2-soft-pencil",
+  "styleVersion": "1.1.0",
+  "targetCanvas": "1024x1024 transparent PNG (raw) -> 512x512 WebP/PNG (runtime)",
+  "basePrompt": "Single hand-drawn everyday life object illustration of {SUBJECT}, soft Japanese picture-book colored pencil and light wax crayon style blended with airy sunlit cel-planes and handcrafted tactile warmth, gentle hue-matched colored pencil outlines, no black outlines, no glossy plastic specular dots, centered filling 78% of canvas, crisp readable silhouette at 24px, isolated on pure transparent background, no sticker backplate, no text, no numbers.",
+  "negativePrompt": "black outline, dark charcoal border, emoji, glossy 3D, plastic oval highlight, heavy shadow, white sticker border, text, letters, numbers, watermark, blurry",
+  "p0Batch": [
+    {
+      "semanticId": "life.book_open",
+      "label": "翻开的书",
+      "category": "learning",
+      "status": "official-done",
+      "rawFile": "raw/life-book-open.png",
+      "runtimeFile": "assets/life-book-open.webp",
+      "subject": "an open linen-bound storybook with warm cream pages and a soft coral ribbon bookmark"
+    },
+    {
+      "semanticId": "life.notebook_pen",
+      "label": "笔记本与钢笔",
+      "category": "learning",
+      "status": "official-done",
+      "rawFile": "raw/life-notebook-pen.png",
+      "runtimeFile": "assets/life-notebook-pen.webp",
+      "subject": "a cream grid pocket notebook resting beside a warm wooden fountain pen"
+    },
+    {
+      "semanticId": "life.flashcards",
+      "label": "单词记忆卡",
+      "category": "learning",
+      "status": "official-done",
+      "rawFile": "raw/life-flashcards.png",
+      "runtimeFile": "assets/life-flashcards.webp",
+      "subject": "a neat fan of pastel cream study flashcards held together by a brass binder ring"
+    },
+    {
+      "semanticId": "life.water_glass",
+      "label": "柠檬温水杯",
+      "category": "diet",
+      "status": "official-done",
+      "rawFile": "raw/life-water-glass.png",
+      "runtimeFile": "assets/life-water-glass.webp",
+      "subject": "a clear glass tumbler of fresh water with a bright yellow lemon slice and two mint leaves"
+    },
+    {
+      "semanticId": "life.healthy_bowl",
+      "label": "轻食暖餐碗",
+      "category": "diet",
+      "status": "official-done",
+      "rawFile": "raw/life-healthy-bowl.png",
+      "runtimeFile": "assets/life-healthy-bowl.webp",
+      "subject": "a warm ceramic bowl filled with fresh leafy greens, avocado slices, soft egg and cherry tomatoes"
+    },
+    {
+      "semanticId": "life.apple_fruit",
+      "label": "新鲜苹果",
+      "category": "diet",
+      "status": "official-done",
+      "rawFile": "raw/life-apple-fruit.png",
+      "runtimeFile": "assets/life-apple-fruit.webp",
+      "subject": "a rosy warm-red apple with a tiny sage green leaf still attached to the stem"
+    },
+    {
+      "semanticId": "life.sneaker",
+      "label": "帆布跑鞋",
+      "category": "fitness",
+      "status": "official-done",
+      "rawFile": "raw/life-sneaker.png",
+      "runtimeFile": "assets/life-sneaker.webp",
+      "subject": "a cozy peach-coral canvas running sneaker with cream rubber sole and soft laces"
+    },
+    {
+      "semanticId": "life.yoga_mat",
+      "label": "卷起的瑜伽垫",
+      "category": "fitness",
+      "status": "official-done",
+      "rawFile": "raw/life-yoga-mat.png",
+      "runtimeFile": "assets/life-yoga-mat.webp",
+      "subject": "a rolled sage-green yoga mat tied neatly with a soft cotton strap"
+    },
+    {
+      "semanticId": "life.dumbbell",
+      "label": "小哑铃",
+      "category": "fitness",
+      "status": "official-done",
+      "rawFile": "raw/life-dumbbell.png",
+      "runtimeFile": "assets/life-dumbbell.webp",
+      "subject": "a friendly pair of rounded soft terracotta-coral hand dumbbells"
+    },
+    {
+      "semanticId": "life.lamp_warm",
+      "label": "晚间暖台灯",
+      "category": "sleep",
+      "status": "official-done",
+      "rawFile": "raw/life-lamp-warm.png",
+      "runtimeFile": "assets/life-lamp-warm.webp",
+      "subject": "a cozy honey-yellow bedside table lamp with terracotta base and soft warm light glow"
+    },
+    {
+      "semanticId": "life.alarm_clock",
+      "label": "圆润小闹钟",
+      "category": "sleep",
+      "status": "official-done",
+      "rawFile": "raw/life-alarm-clock.png",
+      "runtimeFile": "assets/life-alarm-clock.webp",
+      "subject": "a rounded pastel-sage twin-bell analog alarm clock without any digits or text"
+    },
+    {
+      "semanticId": "life.paintbrush",
+      "label": "画笔与颜料",
+      "category": "creative",
+      "status": "official-done",
+      "rawFile": "raw/life-paintbrush.png",
+      "runtimeFile": "assets/life-paintbrush.webp",
+      "subject": "a wooden watercolor paintbrush resting on a small ceramic palette with warm pastel paint dots"
+    },
+    {
+      "semanticId": "life.guitar_note",
+      "label": "暖木吉他",
+      "category": "creative",
+      "status": "official-done",
+      "rawFile": "raw/life-guitar-note.png",
+      "runtimeFile": "assets/life-guitar-note.webp",
+      "subject": "a charming warm-honey acoustic guitar tilted gently with soft rounded silhouette"
+    },
+    {
+      "semanticId": "life.tomato_timer",
+      "label": "番茄计时器",
+      "category": "work",
+      "status": "official-done",
+      "rawFile": "raw/life-tomato-timer.png",
+      "runtimeFile": "assets/life-tomato-timer.webp",
+      "subject": "a cute rounded terracotta-red tomato kitchen timer with small sage green leaf crown, no numbers"
+    },
+    {
+      "semanticId": "life.laptop_desk",
+      "label": "笔记本电脑",
+      "category": "work",
+      "status": "official-done",
+      "rawFile": "raw/life-laptop-desk.png",
+      "runtimeFile": "assets/life-laptop-desk.webp",
+      "subject": "a clean pastel-cream open laptop computer with soft warm screen glow and minimal rounded form"
+    },
+    {
+      "semanticId": "life.broom_tidy",
+      "label": "原木小扫帚",
+      "category": "order",
+      "status": "official-done",
+      "rawFile": "raw/life-broom-tidy.png",
+      "runtimeFile": "assets/life-broom-tidy.webp",
+      "subject": "a warm wooden handheld broom with straw bristles tied by a soft sage cotton band"
+    },
+    {
+      "semanticId": "life.toothbrush",
+      "label": "牙刷与漱口杯",
+      "category": "order",
+      "status": "official-done",
+      "rawFile": "raw/life-toothbrush.png",
+      "runtimeFile": "assets/life-toothbrush.webp",
+      "subject": "a pastel ceramic cup holding a wooden toothbrush with soft sky-blue bristles and small bubbles"
+    },
+    {
+      "semanticId": "life.meditation_leaf",
+      "label": "静心莲叶",
+      "category": "mind",
+      "status": "official-done",
+      "rawFile": "raw/life-meditation-leaf.png",
+      "runtimeFile": "assets/life-meditation-leaf.webp",
+      "subject": "a serene soft-green lotus leaf floating with tiny dewdrops and a gentle warm lotus petal"
+    },
+    {
+      "semanticId": "life.journal_heart",
+      "label": "情绪日记本",
+      "category": "mind",
+      "status": "official-done",
+      "rawFile": "raw/life-journal-heart.png",
+      "runtimeFile": "assets/life-journal-heart.webp",
+      "subject": "a warm blush-pink cloth journal with a small stitched heart emblem on the cover"
+    },
+    {
+      "semanticId": "life.letter_envelope",
+      "label": "暖心信封",
+      "category": "social",
+      "status": "official-done",
+      "rawFile": "raw/life-letter-envelope.png",
+      "runtimeFile": "assets/life-letter-envelope.webp",
+      "subject": "a warm cream paper envelope sealed with a tiny terracotta-pink wax heart seal"
+    },
+    {
+      "semanticId": "life.paw_pet",
+      "label": "小猫爪印",
+      "category": "social",
+      "status": "official-done",
+      "rawFile": "raw/life-paw-pet.png",
+      "runtimeFile": "assets/life-paw-pet.webp",
+      "subject": "a warm oat-beige cute cat paw cushion illustration with soft blush-pink pads"
+    },
+    {
+      "semanticId": "life.piggy_jar",
+      "label": "零钱存钱罐",
+      "category": "finance",
+      "status": "official-done",
+      "rawFile": "raw/life-piggy-jar.png",
+      "runtimeFile": "assets/life-piggy-jar.webp",
+      "subject": "a clear glass mason savings jar filled partway with warm honey-gold coins and a tiny leaf"
+    },
+    {
+      "semanticId": "life.receipt_book",
+      "label": "记账票据本",
+      "category": "finance",
+      "status": "official-done",
+      "rawFile": "raw/life-receipt-book.png",
+      "runtimeFile": "assets/life-receipt-book.webp",
+      "subject": "a cozy folded paper receipt slip tucked into a small sage-green pocket ledger without numbers"
+    },
+    {
+      "semanticId": "life.potted_plant",
+      "label": "窗台盆栽",
+      "category": "nature",
+      "status": "official-done",
+      "rawFile": "raw/life-potted-plant.png",
+      "runtimeFile": "assets/life-potted-plant.webp",
+      "subject": "a small warm terracotta flowerpot with lush rounded sage-green rosemary and tender leaves"
+    }
+  ],
+  "p1Delivered": [
+    {
+      "semanticId": "life.gift_parcel",
+      "label": "心愿小礼盒",
+      "category": "social",
+      "status": "official-done",
+      "rawFile": "raw/life-gift-parcel.png",
+      "runtimeFile": "assets/life-gift-parcel.webp",
+      "subject": "warm cream kraft gift box tied with coral linen ribbon bow and tiny eucalyptus sprig"
+    },
+    {
+      "semanticId": "life.headphones_study",
+      "label": "学习耳机",
+      "category": "learning",
+      "status": "official-done",
+      "rawFile": "raw/life-headphones-study.png",
+      "runtimeFile": "assets/life-headphones-study.webp",
+      "subject": "rounded pastel sage green and cream over-ear headphones with honey wood earcup accents"
+    },
+    {
+      "semanticId": "life.coffee_drip",
+      "label": "手冲咖啡",
+      "category": "diet",
+      "status": "official-done",
+      "rawFile": "raw/life-coffee-drip.png",
+      "runtimeFile": "assets/life-coffee-drip.webp",
+      "subject": "ribbed cream ceramic coffee dripper with olive leaf motif atop clear glass coffee server carafe with wooden collar and warm steam"
+    },
+    {
+      "semanticId": "life.tea_cup",
+      "label": "热茶杯",
+      "category": "diet",
+      "status": "official-done",
+      "rawFile": "raw/life-tea-cup.png",
+      "runtimeFile": "assets/life-tea-cup.webp",
+      "subject": "handmade speckled cream ceramic teacup filled with green tea on wooden saucer with tiny painted leaf"
+    },
+    {
+      "semanticId": "life.bicycle",
+      "label": "单车",
+      "category": "fitness",
+      "status": "official-done",
+      "rawFile": "raw/life-bicycle.png",
+      "runtimeFile": "assets/life-bicycle.webp",
+      "subject": "vintage pastel sage green city bicycle with woven rattan front flower basket and honey leather saddle"
+    },
+    {
+      "semanticId": "life.no_screen",
+      "label": "静音沙漏",
+      "category": "sleep",
+      "status": "official-done",
+      "rawFile": "raw/life-no-screen.png",
+      "runtimeFile": "assets/life-no-screen.webp",
+      "subject": "honey wood tabletop hourglass with clear rounded glass bulbs and soft golden peach sand trickling"
+    },
+    {
+      "semanticId": "life.camera_film",
+      "label": "胶片相机",
+      "category": "creative",
+      "status": "official-done",
+      "rawFile": "raw/life-camera-film.png",
+      "runtimeFile": "assets/life-camera-film.webp",
+      "subject": "retro compact film camera in oat cream and honey leather grip with muted brass dial and pastel blue glass lens"
+    },
+    {
+      "semanticId": "life.briefcase",
+      "label": "通勤帆布包",
+      "category": "work",
+      "status": "official-done",
+      "rawFile": "raw/life-briefcase.png",
+      "runtimeFile": "assets/life-briefcase.webp",
+      "subject": "oat beige woven canvas tote bag with sage green cotton straps and tiny wooden leaf charm"
+    },
+    {
+      "semanticId": "life.cooking_pot",
+      "label": "砂锅小灶",
+      "category": "order",
+      "status": "official-done",
+      "rawFile": "raw/life-cooking-pot.png",
+      "runtimeFile": "assets/life-cooking-pot.webp",
+      "subject": "warm terracotta earthenware clay donabe cooking pot with speckled cream ceramic lid and two soft steam curls"
+    },
+    {
+      "semanticId": "life.incense_candle",
+      "label": "香薰蜡烛",
+      "category": "mind",
+      "status": "official-done",
+      "rawFile": "raw/life-incense-candle.png",
+      "runtimeFile": "assets/life-incense-candle.webp",
+      "subject": "handmade matte cream ceramic candle jar with painted olive leaf vine and warm glowing flame"
+    },
+    {
+      "semanticId": "life.watering_can",
+      "label": "小洒水壶",
+      "category": "nature",
+      "status": "official-done",
+      "rawFile": "raw/life-watering-can.png",
+      "runtimeFile": "assets/life-watering-can.webp",
+      "subject": "vintage pastel sage green metal garden watering can with honey brass sprinkler rose head"
+    },
+    {
+      "semanticId": "life.pillow_cloud",
+      "label": "云朵枕头",
+      "category": "sleep",
+      "subject": "fluffy warm cream cloud-shaped linen sleeping pillow",
+      "status": "official-done",
+      "rawFile": "raw/life-pillow-cloud.png",
+      "runtimeFile": "assets/life-pillow-cloud.webp"
+    },
+    {
+      "semanticId": "life.hot_bath",
+      "label": "泡脚木桶",
+      "category": "sleep",
+      "subject": "cozy warm honey cedar wooden foot soak tub with chamomile petals and steam",
+      "status": "official-done",
+      "rawFile": "raw/life-hot-bath.png",
+      "runtimeFile": "assets/life-hot-bath.webp"
+    },
+    {
+      "semanticId": "life.laundry_basket",
+      "label": "藤编洗衣篮",
+      "category": "order",
+      "subject": "woven honey rattan laundry basket with sage green towel and soft cream cotton",
+      "status": "official-done",
+      "rawFile": "raw/life-laundry-basket.png",
+      "runtimeFile": "assets/life-laundry-basket.webp"
+    },
+    {
+      "semanticId": "life.two_mugs",
+      "label": "双人茶杯",
+      "category": "social",
+      "subject": "cozy handmade cream ceramic tea mugs with warm tea and gentle steam",
+      "status": "official-done",
+      "rawFile": "raw/life-two-mugs.png",
+      "runtimeFile": "assets/life-two-mugs.webp"
+    },
+    {
+      "semanticId": "life.sprout_seed",
+      "label": "破土新芽",
+      "category": "nature",
+      "subject": "tender fresh sage green little seedling sprout in a cream ceramic pot",
+      "status": "official-done",
+      "rawFile": "raw/life-sprout-seed.png",
+      "runtimeFile": "assets/life-sprout-seed.webp"
+    },
+    {
+      "semanticId": "life.fountain_pen",
+      "label": "写作羽笔",
+      "category": "creative",
+      "subject": "two glass inkwell bottles filled with warm honey ink beside a wooden fountain pen nib",
+      "status": "official-done",
+      "rawFile": "raw/life-fountain-pen.png",
+      "runtimeFile": "assets/life-fountain-pen.webp"
+    },
+    {
+      "semanticId": "life.vitamin_bottle",
+      "label": "营养素瓶",
+      "category": "diet",
+      "subject": "corked glass vitamin bottles beside two plump golden capsules",
+      "status": "official-done",
+      "rawFile": "raw/life-vitamin-bottle.png",
+      "runtimeFile": "assets/life-vitamin-bottle.webp"
+    },
+    {
+      "semanticId": "life.desk_tray",
+      "label": "桌面托盘",
+      "category": "order",
+      "subject": "round warm honey wooden desk catchall tray with pastel pencils and tiny pebbles",
+      "status": "official-done",
+      "rawFile": "raw/life-desk-tray.png",
+      "runtimeFile": "assets/life-desk-tray.webp"
+    },
+    {
+      "semanticId": "life.lunch_box",
+      "label": "自带便当盒",
+      "category": "finance",
+      "subject": "cozy warm wooden bento lunch box with rice, tamagoyaki and fresh sage lettuce",
+      "status": "official-done",
+      "rawFile": "raw/life-lunch-box.png",
+      "runtimeFile": "assets/life-lunch-box.webp"
+    }
+  ]
+}

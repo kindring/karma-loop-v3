@@ -1,0 +1,709 @@
+{
+  "schema": "karma-actions-fixtures-v1",
+  "generatedFor": "KL-A01",
+  "fixtures": {
+    "listActions": {
+      "request": {
+        "method": "GET",
+        "path": "/api/actions"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "apiVersion": "kl-a01.v1",
+            "actions": [
+              {
+                "actionId": "habit.listToday",
+                "version": 1,
+                "title": "查看今日习惯",
+                "description": "获取当日习惯列表、周期进度、计划总进度与活跃计时状态",
+                "kind": "query",
+                "executionTarget": "server",
+                "requiredScopes": ["actions:read"],
+                "idempotency": "none",
+                "confirmation": "none",
+                "undoable": false,
+                "authorized": true
+              },
+              {
+                "actionId": "habit.getProgress",
+                "version": 1,
+                "title": "查看习惯进度",
+                "description": "获取单个习惯的当日状态、周期进度、连胜加成与计划摘要",
+                "kind": "query",
+                "executionTarget": "server",
+                "requiredScopes": ["actions:read"],
+                "idempotency": "none",
+                "confirmation": "none",
+                "undoable": false,
+                "authorized": true
+              },
+              {
+                "actionId": "habit.checkIn",
+                "version": 1,
+                "title": "完成习惯打卡",
+                "description": "完成一次普通习惯打卡，由服务端计算权威连胜积分",
+                "kind": "mutation",
+                "executionTarget": "server",
+                "requiredScopes": ["actions:habit:write"],
+                "idempotency": "required",
+                "confirmation": "none",
+                "undoable": true,
+                "authorized": true
+              },
+              {
+                "actionId": "habit.increment",
+                "version": 1,
+                "title": "增加习惯计数",
+                "description": "为每日多次计数习惯正向增加指定次数（默认 +1）",
+                "kind": "mutation",
+                "executionTarget": "server",
+                "requiredScopes": ["actions:habit:write"],
+                "idempotency": "required",
+                "confirmation": "none",
+                "undoable": true,
+                "authorized": true
+              },
+              {
+                "actionId": "habit.undoCheckIn",
+                "version": 1,
+                "title": "撤销指定打卡",
+                "description": "按明确 checkInId 精确撤销单条打卡记录并回退对应积分",
+                "kind": "mutation",
+                "executionTarget": "server",
+                "requiredScopes": ["actions:habit:write"],
+                "idempotency": "required",
+                "confirmation": "none",
+                "undoable": false,
+                "authorized": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "habitListToday": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.listToday",
+          "version": 1,
+          "input": {
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": null,
+            "actionId": "habit.listToday",
+            "version": 1,
+            "kind": "query",
+            "status": "succeeded",
+            "idempotentReplay": false,
+            "revision": 42,
+            "result": {
+              "serverTime": "2026-12-15T03:20:00.000Z",
+              "dateKey": "2026-12-15",
+              "timezone": "Asia/Shanghai",
+              "tzOffsetMinutes": 480,
+              "revision": 42,
+              "karma": { "total": 318, "today": 12 },
+              "activePlanId": "plan-daily",
+              "plans": [
+                {
+                  "id": "plan-daily",
+                  "name": "日常节奏",
+                  "schedule": { "period": "week", "interval": 1 }
+                }
+              ],
+              "planProgress": {
+                "planId": "plan-daily",
+                "name": "日常节奏",
+                "totalHabits": 2,
+                "completedHabits": 0,
+                "overallPercent": 45
+              },
+              "habits": [
+                {
+                  "id": "habit-read",
+                  "name": "阅读 20 分钟",
+                  "planId": "plan-daily",
+                  "iconId": "life.book_open",
+                  "habitType": "single",
+                  "allowMultipleCheckInsPerDay": false,
+                  "dayStartHour": 0,
+                  "schedule": { "period": "week", "interval": 1 },
+                  "todayCount": 0,
+                  "isCompletedToday": false,
+                  "periodProgress": 2,
+                  "periodTarget": 5,
+                  "progressPercent": 40,
+                  "unit": "天",
+                  "canCheckIn": true,
+                  "streak": {
+                    "completedStreak": 2,
+                    "effectiveSteps": 2,
+                    "bonusPoints": 2,
+                    "effectiveKarmaPoints": 7
+                  },
+                  "todayCheckInIds": [],
+                  "activeTimer": null
+                },
+                {
+                  "id": "habit-water",
+                  "name": "喝水",
+                  "planId": "plan-daily",
+                  "iconId": "life.cup",
+                  "habitType": "counter",
+                  "allowMultipleCheckInsPerDay": true,
+                  "dayStartHour": 0,
+                  "schedule": { "period": "day", "interval": 1 },
+                  "todayCount": 3,
+                  "isCompletedToday": true,
+                  "periodProgress": 3,
+                  "periodTarget": 6,
+                  "progressPercent": 50,
+                  "unit": "次",
+                  "canCheckIn": true,
+                  "streak": {
+                    "completedStreak": 0,
+                    "effectiveSteps": 0,
+                    "bonusPoints": 0,
+                    "effectiveKarmaPoints": 2
+                  },
+                  "todayCheckInIds": ["ci-w1", "ci-w2", "ci-w3"],
+                  "activeTimer": null
+                }
+              ],
+              "paging": {
+                "total": 2,
+                "offset": 0,
+                "limit": 2,
+                "hasMore": false,
+                "nextOffset": null
+              },
+              "activeTimers": []
+            },
+            "feedback": {
+              "level": "info",
+              "title": "今日习惯",
+              "message": "共 2 个习惯，已完成 1 个",
+              "karmaDelta": null,
+              "undoable": false,
+              "undoExecutionId": null
+            },
+            "executedAt": "2026-12-15T03:20:00.000Z"
+          }
+        }
+      }
+    },
+    "habitCheckInApplied": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "ios-shortcut-20261215-0001",
+          "input": {
+            "habitId": "habit-read",
+            "note": "早读 20 分钟"
+          },
+          "context": {
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000001",
+            "actionId": "habit.checkIn",
+            "version": 1,
+            "kind": "mutation",
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 43,
+            "result": {
+              "checkIn": {
+                "id": "act-ci-11111111-2222-4333-8444-555555555555",
+                "habitId": "habit-read",
+                "occurredAt": "2026-12-15T03:21:00.000Z",
+                "karmaPoints": 7,
+                "note": "早读 20 分钟",
+                "tagIds": ["tag-reading"]
+              },
+              "habitProgress": {
+                "id": "habit-read",
+                "name": "阅读 20 分钟",
+                "planId": "plan-daily",
+                "iconId": "life.book_open",
+                "habitType": "single",
+                "allowMultipleCheckInsPerDay": false,
+                "dayStartHour": 0,
+                "schedule": { "period": "week", "interval": 1 },
+                "todayCount": 1,
+                "isCompletedToday": true,
+                "periodProgress": 3,
+                "periodTarget": 5,
+                "progressPercent": 60,
+                "unit": "天",
+                "canCheckIn": false,
+                "streak": {
+                  "completedStreak": 2,
+                  "effectiveSteps": 2,
+                  "bonusPoints": 2,
+                  "effectiveKarmaPoints": 7
+                },
+                "todayCheckInIds": ["act-ci-11111111-2222-4333-8444-555555555555"],
+                "activeTimer": null
+              },
+              "karma": { "total": 325, "today": 19 }
+            },
+            "feedback": {
+              "level": "success",
+              "title": "阅读 20 分钟已打卡",
+              "message": "Karma +7（含连胜 +2），当前进度 3/5 天",
+              "karmaDelta": 7,
+              "undoable": true,
+              "undoExecutionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000001"
+            },
+            "executedAt": "2026-12-15T03:21:00.000Z"
+          }
+        }
+      }
+    },
+    "habitCheckInIdempotentReplay": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "ios-shortcut-20261215-0001",
+          "input": {
+            "habitId": "habit-read",
+            "note": "早读 20 分钟"
+          },
+          "context": {
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000001",
+            "actionId": "habit.checkIn",
+            "version": 1,
+            "kind": "mutation",
+            "status": "replayed",
+            "idempotentReplay": true,
+            "revision": 43,
+            "result": {
+              "checkIn": {
+                "id": "act-ci-11111111-2222-4333-8444-555555555555",
+                "habitId": "habit-read",
+                "occurredAt": "2026-12-15T03:21:00.000Z",
+                "karmaPoints": 7,
+                "note": "早读 20 分钟",
+                "tagIds": ["tag-reading"]
+              },
+              "habitProgress": {
+                "id": "habit-read",
+                "name": "阅读 20 分钟",
+                "planId": "plan-daily",
+                "iconId": "life.book_open",
+                "habitType": "single",
+                "allowMultipleCheckInsPerDay": false,
+                "dayStartHour": 0,
+                "schedule": { "period": "week", "interval": 1 },
+                "todayCount": 1,
+                "isCompletedToday": true,
+                "periodProgress": 3,
+                "periodTarget": 5,
+                "progressPercent": 60,
+                "unit": "天",
+                "canCheckIn": false,
+                "streak": {
+                  "completedStreak": 2,
+                  "effectiveSteps": 2,
+                  "bonusPoints": 2,
+                  "effectiveKarmaPoints": 7
+                },
+                "todayCheckInIds": ["act-ci-11111111-2222-4333-8444-555555555555"],
+                "activeTimer": null
+              },
+              "karma": { "total": 325, "today": 19 }
+            },
+            "feedback": {
+              "level": "success",
+              "title": "阅读 20 分钟已打卡",
+              "message": "Karma +7（含连胜 +2），当前进度 3/5 天",
+              "karmaDelta": 7,
+              "undoable": true,
+              "undoExecutionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000001"
+            },
+            "executedAt": "2026-12-15T03:21:00.000Z"
+          }
+        }
+      }
+    },
+    "habitIncrementApplied": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.increment",
+          "version": 1,
+          "idempotencyKey": "android-widget-20261215-0002",
+          "input": {
+            "habitId": "habit-water",
+            "delta": 2
+          },
+          "context": {
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000002",
+            "actionId": "habit.increment",
+            "version": 1,
+            "kind": "mutation",
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 44,
+            "result": {
+              "delta": 2,
+              "checkIns": [
+                {
+                  "id": "act-ci-22222222-2222-4333-8444-555555555551",
+                  "habitId": "habit-water",
+                  "occurredAt": "2026-12-15T03:22:00.000Z",
+                  "karmaPoints": 2,
+                  "tagIds": []
+                },
+                {
+                  "id": "act-ci-22222222-2222-4333-8444-555555555552",
+                  "habitId": "habit-water",
+                  "occurredAt": "2026-12-15T03:22:00.000Z",
+                  "karmaPoints": 2,
+                  "tagIds": []
+                }
+              ],
+              "habitProgress": {
+                "id": "habit-water",
+                "name": "喝水",
+                "planId": "plan-daily",
+                "iconId": "life.cup",
+                "habitType": "counter",
+                "allowMultipleCheckInsPerDay": true,
+                "dayStartHour": 0,
+                "schedule": { "period": "day", "interval": 1 },
+                "todayCount": 5,
+                "isCompletedToday": true,
+                "periodProgress": 5,
+                "periodTarget": 6,
+                "progressPercent": 83.33,
+                "unit": "次",
+                "canCheckIn": true,
+                "streak": {
+                  "completedStreak": 0,
+                  "effectiveSteps": 0,
+                  "bonusPoints": 0,
+                  "effectiveKarmaPoints": 2
+                },
+                "todayCheckInIds": [
+                  "ci-w1",
+                  "ci-w2",
+                  "ci-w3",
+                  "act-ci-22222222-2222-4333-8444-555555555551",
+                  "act-ci-22222222-2222-4333-8444-555555555552"
+                ],
+                "activeTimer": null
+              },
+              "karma": { "total": 329, "today": 23 }
+            },
+            "feedback": {
+              "level": "success",
+              "title": "喝水 +2",
+              "message": "Karma +4，今日已完成 5 次",
+              "karmaDelta": 4,
+              "undoable": true,
+              "undoExecutionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000002"
+            },
+            "executedAt": "2026-12-15T03:22:00.000Z"
+          }
+        }
+      }
+    },
+    "undoExecution": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/executions/act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000002/undo",
+        "body": {
+          "idempotencyKey": "android-widget-undo-20261215-0002",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000003",
+            "targetExecutionId": "act_exec_9a1b2c3d-4e5f-4a6b-8c7d-000000000002",
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 45,
+            "deletedCheckInIds": [
+              "act-ci-22222222-2222-4333-8444-555555555551",
+              "act-ci-22222222-2222-4333-8444-555555555552"
+            ],
+            "karmaDelta": -4,
+            "karma": { "total": 325, "today": 19 },
+            "feedback": {
+              "level": "info",
+              "title": "已撤销操作",
+              "message": "已回退 2 条打卡记录，Karma -4",
+              "karmaDelta": -4,
+              "undoable": false,
+              "undoExecutionId": null
+            },
+            "executedAt": "2026-12-15T03:23:00.000Z"
+          }
+        }
+      }
+    },
+    "errorIdempotencyHashConflict": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "ios-shortcut-20261215-0001",
+          "input": {
+            "habitId": "habit-other"
+          }
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 40900,
+          "msg": "幂等键冲突：相同 idempotencyKey 对应不同请求参数",
+          "data": null
+        }
+      }
+    },
+    "errorHabitTypeIncompatible": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "req-type-mismatch-0001",
+          "input": {
+            "habitId": "habit-water"
+          }
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 40900,
+          "msg": "计数习惯请使用 habit.increment",
+          "data": null
+        }
+      }
+    },
+    "errorReadOnlyDeviceForbidden": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "headers": {
+          "Authorization": "Bearer kl_dev_<readonly_token>"
+        },
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "readonly-device-0001",
+          "input": {
+            "habitId": "habit-read"
+          }
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 40300,
+          "msg": "缺少所需操作权限：actions:habit:write",
+          "data": null
+        }
+      }
+    },
+    "offlineCheckInApplied": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "hub-off-20261212-0001",
+          "input": {
+            "habitId": "habit-read",
+            "occurredAt": "2026-12-12T10:30:00.000Z"
+          },
+          "context": {
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "executionId": "act_exec_off-1111-2222-3333-444444444444",
+            "actionId": "habit.checkIn",
+            "version": 1,
+            "kind": "mutation",
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 46,
+            "result": {
+              "checkIn": {
+                "id": "act-ci-off-1111",
+                "habitId": "habit-read",
+                "occurredAt": "2026-12-12T10:30:00.000Z",
+                "karmaPoints": 5,
+                "tagIds": ["tag-reading"]
+              },
+              "habitProgress": {
+                "id": "habit-read",
+                "name": "阅读 20 分钟",
+                "planId": "plan-daily",
+                "iconId": "life.book_open",
+                "habitType": "single",
+                "allowMultipleCheckInsPerDay": false,
+                "dayStartHour": 0,
+                "schedule": { "period": "week", "interval": 1 },
+                "todayCount": 0,
+                "isCompletedToday": false,
+                "periodProgress": 2,
+                "periodTarget": 5,
+                "progressPercent": 40,
+                "unit": "天",
+                "canCheckIn": true,
+                "streak": {
+                  "completedStreak": 2,
+                  "effectiveSteps": 2,
+                  "bonusPoints": 2,
+                  "effectiveKarmaPoints": 7
+                },
+                "todayCheckInIds": [],
+                "activeTimer": null
+              },
+              "karma": { "total": 323, "today": 12 }
+            },
+            "feedback": {
+              "level": "success",
+              "title": "阅读 20 分钟已打卡",
+              "message": "Karma +5，当前进度 2/5 天",
+              "karmaDelta": 5,
+              "undoable": true,
+              "undoExecutionId": "act_exec_off-1111-2222-3333-444444444444"
+            },
+            "executedAt": "2026-12-15T03:30:00.000Z"
+          }
+        }
+      }
+    },
+    "offlineCheckInExpired400": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "hub-off-expired-0001",
+          "input": {
+            "habitId": "habit-read",
+            "occurredAt": "2026-11-20T10:30:00.000Z"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 40000,
+          "msg": "离线事件超出允许的 14 天有效期",
+          "data": null
+        }
+      }
+    },
+    "offlineCheckInFuture400": {
+      "request": {
+        "method": "POST",
+        "path": "/api/actions/execute",
+        "body": {
+          "actionId": "habit.checkIn",
+          "version": 1,
+          "idempotencyKey": "hub-off-future-0001",
+          "input": {
+            "habitId": "habit-read",
+            "occurredAt": "2026-12-15T05:00:00.000Z"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 40000,
+          "msg": "时间异常（晚于服务端时间超过 5 分钟）",
+          "data": null
+        }
+      }
+    },
+    "rateLimited429": {
+      "response": {
+        "status": 429,
+        "headers": {
+          "Retry-After": "38"
+        },
+        "body": {
+          "code": 42900,
+          "msg": "请求过于频繁，请稍后再试",
+          "data": {
+            "retryAfter": 38
+          }
+        }
+      }
+    }
+  }
+}

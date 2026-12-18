@@ -1,0 +1,795 @@
+openapi: 3.1.0
+info:
+  title: Karma Loop Device API (KL-D01)
+  version: 1.0.0
+  description: >
+    面向 Karma Hub (ESP32-S3) 等外部实体设备的最小闭环 HTTP/JSON 契约。
+    统一响应信封为 `{ code, msg, data }`，所有积分与周期进度均由服务端权威计算。
+servers:
+  - url: https://karma.kindring.cn
+    description: 云端生产环境
+  - url: http://192.168.2.5:4273
+    description: 局域网 Staging 环境
+
+components:
+  securitySchemes:
+    UserSession:
+      type: http
+      scheme: bearer
+      description: 已登录用户会话（Web Cookie `kl_session` 或 App `Authorization: Bearer <sessionToken>`）。禁止 Device Token 使用。
+    DeviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: kl_dev_token
+      description: 设备专用最小权限凭证 `Authorization: Bearer kl_dev_<64hex>`。
+
+  schemas:
+    EnvelopeBase:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+          example: 0
+        msg:
+          type: string
+          example: ok
+
+    ErrorResponse:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+          enum: [40000, 40001, 40100, 40300, 40400, 40900, 40901, 42900, 50000]
+        msg:
+          type: string
+        data:
+          nullable: true
+
+    HabitSchedule:
+      type: object
+      required: [period, interval]
+      properties:
+        period:
+          type: string
+          enum: [day, week, month]
+        interval:
+          type: integer
+          minimum: 1
+
+    DeviceActiveTimer:
+      type: object
+      required: [id, title, startedAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        habitId:
+          type: string
+          nullable: true
+        visionId:
+          type: string
+          nullable: true
+        startedAt:
+          type: string
+          format: date-time
+        autoEndAt:
+          type: string
+          format: date-time
+          nullable: true
+        expectedDurationMinutes:
+          type: integer
+          nullable: true
+
+    DeviceTodayHabit:
+      type: object
+      required:
+        - id
+        - name
+        - planId
+        - iconId
+        - habitType
+        - allowMultipleCheckInsPerDay
+        - schedule
+        - todayCount
+        - isCompletedToday
+        - periodProgress
+        - periodTarget
+        - unit
+        - canCheckIn
+        - streak
+        - todayCheckInIds
+        - activeTimer
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        planId:
+          type: string
+          nullable: true
+        iconId:
+          type: string
+          nullable: true
+          description: 保持与现有 Habit.iconId 一致，如 life.book_open 或 star-gold
+        habitType:
+          type: string
+          enum: [single, counter, timed]
+        allowMultipleCheckInsPerDay:
+          type: boolean
+        schedule:
+          $ref: '#/components/schemas/HabitSchedule'
+        todayCount:
+          type: integer
+          minimum: 0
+        isCompletedToday:
+          type: boolean
+        periodProgress:
+          type: integer
+          minimum: 0
+        periodTarget:
+          type: integer
+          minimum: 1
+        unit:
+          type: string
+          enum: [天, 次]
+        canCheckIn:
+          type: boolean
+        streak:
+          type: object
+          required: [completedStreak, bonusPoints, effectiveKarmaPoints]
+          properties:
+            completedStreak:
+              type: integer
+              minimum: 0
+            bonusPoints:
+              type: integer
+              minimum: 0
+            effectiveKarmaPoints:
+              type: integer
+        todayCheckInIds:
+          type: array
+          items:
+            type: string
+        activeTimer:
+          oneOf:
+            - $ref: '#/components/schemas/DeviceActiveTimer'
+            - type: 'null'
+
+    CheckInRecord:
+      type: object
+      required: [id, habitId, occurredAt, karmaPoints, tagIds]
+      properties:
+        id:
+          type: string
+        habitId:
+          type: string
+        occurredAt:
+          type: string
+          format: date-time
+        karmaPoints:
+          type: integer
+        note:
+          type: string
+          nullable: true
+        tagIds:
+          type: array
+          items:
+            type: string
+
+    KarmaSummary:
+      type: object
+      required: [total, today]
+      properties:
+        total:
+          type: integer
+        today:
+          type: integer
+
+    DeviceBindingItem:
+      type: object
+      required: [deviceId, deviceName, scopes, timezone, createdAt]
+      properties:
+        deviceId:
+          type: string
+        deviceName:
+          type: string
+        scopes:
+          type: array
+          items:
+            type: string
+            enum: [device:read, device:checkin, device:timer]
+        timezone:
+          type: string
+          example: Asia/Shanghai
+        hardwareId:
+          type: string
+          nullable: true
+        firmwareVersion:
+          type: string
+          nullable: true
+        lastUsedAt:
+          type: string
+          format: date-time
+          nullable: true
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        revokedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+paths:
+  /api/device/pair/code:
+    post:
+      summary: 生成一次性 6 位设备配对码（用户态）
+      security:
+        - UserSession: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deviceName:
+                  type: string
+                  minLength: 1
+                  maxLength: 40
+                  default: Karma Hub
+                scopes:
+                  type: array
+                  items:
+                    type: string
+                    enum: [device:read, device:checkin, device:timer]
+                timezone:
+                  type: string
+                  default: Asia/Shanghai
+                  example: Asia/Shanghai
+      responses:
+        '201':
+          description: 配对码生成成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [pairCode, expiresAt, expiresInSeconds, deviceName, scopes, timezone]
+                        properties:
+                          pairCode:
+                            type: string
+                            example: K7M4P9
+                          expiresAt:
+                            type: string
+                            format: date-time
+                          expiresInSeconds:
+                            type: integer
+                            example: 300
+                          deviceName:
+                            type: string
+                          scopes:
+                            type: array
+                            items:
+                              type: string
+                          timezone:
+                            type: string
+                            example: Asia/Shanghai
+        '401':
+          description: 未登录或误用 Device Token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: 生成配对码过于频繁
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/device/pair/claim:
+    post:
+      summary: 设备凭配对码换取独立长期凭证（公开，受严格限流）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pairCode]
+              properties:
+                pairCode:
+                  type: string
+                  pattern: '^[23456789A-HJ-NP-Z]{6}$'
+                hardwareId:
+                  type: string
+                  maxLength: 64
+                firmwareVersion:
+                  type: string
+                  maxLength: 32
+                deviceName:
+                  type: string
+                  maxLength: 40
+      responses:
+        '201':
+          description: 配对成功（deviceToken 仅此一次返回明文）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [deviceId, deviceName, deviceToken, accountFingerprint, scopes, timezone, tzOffsetMinutes, pairedAt, expiresAt]
+                        properties:
+                          deviceId:
+                            type: string
+                          deviceName:
+                            type: string
+                          deviceToken:
+                            type: string
+                            description: 以 kl_dev_ 开头的 71 位凭证
+                          accountFingerprint:
+                            type: string
+                            pattern: '^acc_[0-9a-f]{16}$'
+                            description: 稳定、不可逆、无 PII 的账户指纹，供重配后校验是否仍属原账户
+                          scopes:
+                            type: array
+                            items:
+                              type: string
+                          timezone:
+                            type: string
+                            example: Asia/Shanghai
+                          tzOffsetMinutes:
+                            type: integer
+                            example: 480
+                          pairedAt:
+                            type: string
+                            format: date-time
+                          expiresAt:
+                            type: string
+                            format: date-time
+        '400':
+          description: 配对码无效、已过期或已被使用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: 配对失败次数过多，已限流
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/device/bindings:
+    get:
+      summary: 查看当前账号已绑定的设备列表（用户态）
+      security:
+        - UserSession: []
+      responses:
+        '200':
+          description: 设备列表
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [devices]
+                        properties:
+                          devices:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/DeviceBindingItem'
+
+  /api/device/bindings/{deviceId}:
+    delete:
+      summary: 吊销指定设备凭证（用户态）
+      security:
+        - UserSession: []
+      parameters:
+        - name: deviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 吊销成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [deviceId, revokedAt]
+                        properties:
+                          deviceId:
+                            type: string
+                          revokedAt:
+                            type: string
+                            format: date-time
+
+  /api/device/today:
+    get:
+      summary: 获取今日习惯、进度、积分与当前计时状态（设备态，支持 ETag / 304 与可选分页）
+      security:
+        - DeviceBearer: []
+      parameters:
+        - name: timezone
+          in: query
+          required: false
+          description: 标准 IANA 时区，默认回退至设备配对时区（Asia/Shanghai）
+          schema:
+            type: string
+            example: Asia/Shanghai
+        - name: planId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+        - name: If-None-Match
+          in: header
+          required: false
+          description: 上次响应的弱 ETag；命中时返回 304 Not Modified
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 今日习惯与状态汇总
+          headers:
+            ETag:
+              description: 弱 ETag（与 userId/revision/dateKey/timezone/planId/offset/limit 绑定）
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required:
+                          - apiVersion
+                          - serverTime
+                          - dateKey
+                          - timezone
+                          - tzOffsetMinutes
+                          - revision
+                          - karma
+                          - activePlanId
+                          - plans
+                          - habits
+                          - paging
+                          - activeTimers
+                        properties:
+                          apiVersion:
+                            type: string
+                            example: kl-d01.v1
+                          serverTime:
+                            type: string
+                            format: date-time
+                          dateKey:
+                            type: string
+                            example: '2026-12-14'
+                          timezone:
+                            type: string
+                            example: Asia/Shanghai
+                          tzOffsetMinutes:
+                            type: integer
+                            example: 480
+                          revision:
+                            type: integer
+                          karma:
+                            $ref: '#/components/schemas/KarmaSummary'
+                          activePlanId:
+                            type: string
+                          plans:
+                            type: array
+                            items:
+                              type: object
+                              required: [id, name]
+                              properties:
+                                id:
+                                  type: string
+                                name:
+                                  type: string
+                                schedule:
+                                  $ref: '#/components/schemas/HabitSchedule'
+                          habits:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/DeviceTodayHabit'
+                          paging:
+                            type: object
+                            required: [total, offset, limit, hasMore, nextOffset]
+                            properties:
+                              total:
+                                type: integer
+                              offset:
+                                type: integer
+                              limit:
+                                type: integer
+                              hasMore:
+                                type: boolean
+                              nextOffset:
+                                type: integer
+                                nullable: true
+                          activeTimers:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/DeviceActiveTimer'
+        '304':
+          description: 数据未变化（If-None-Match 命中 ETag，空响应体）
+        '401':
+          description: 设备凭证无效、过期或已吊销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/device/checkins:
+    post:
+      summary: 幂等原子打卡 / 多次计数（设备态）
+      security:
+        - DeviceBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [clientMutationId, habitId]
+              properties:
+                clientMutationId:
+                  type: string
+                  minLength: 8
+                  maxLength: 64
+                  pattern: '^[A-Za-z0-9._:-]+$'
+                habitId:
+                  type: string
+                occurredAt:
+                  type: string
+                  format: date-time
+                  description: 可选；须位于 [now - 14天, now + 5分钟]
+                tzOffsetMinutes:
+                  type: integer
+                  minimum: -720
+                  maximum: 840
+                note:
+                  type: string
+                  maxLength: 200
+      responses:
+        '201':
+          description: 打卡成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [status, idempotentReplay, revision, checkIn, habitProgress, karma]
+                        properties:
+                          status:
+                            type: string
+                            enum: [applied, duplicate]
+                          idempotentReplay:
+                            type: boolean
+                          revision:
+                            type: integer
+                          checkIn:
+                            $ref: '#/components/schemas/CheckInRecord'
+                          habitProgress:
+                            $ref: '#/components/schemas/DeviceTodayHabit'
+                          karma:
+                            $ref: '#/components/schemas/KarmaSummary'
+        '200':
+          description: 命中 clientMutationId 幂等重放，返回原结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvelopeBase'
+        '409':
+          description: 单次习惯今日已完成打卡
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/device/checkins/{id}:
+    delete:
+      summary: 撤销指定打卡记录（设备态）
+      security:
+        - DeviceBearer: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: clientMutationId
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 8
+            maxLength: 64
+        - name: tzOffsetMinutes
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: -720
+            maximum: 840
+      responses:
+        '200':
+          description: 撤销成功或幂等重放
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [status, idempotentReplay, revision, deletedCheckInId, karma]
+                        properties:
+                          status:
+                            type: string
+                            enum: [applied, duplicate]
+                          idempotentReplay:
+                            type: boolean
+                          revision:
+                            type: integer
+                          deletedCheckInId:
+                            type: string
+                          karma:
+                            $ref: '#/components/schemas/KarmaSummary'
+        '404':
+          description: 打卡记录不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/device/sync/batch:
+    post:
+      summary: 断网离线操作队列批量补传（设备态）
+      security:
+        - DeviceBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutations]
+              properties:
+                tzOffsetMinutes:
+                  type: integer
+                  minimum: -720
+                  maximum: 840
+                mutations:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    oneOf:
+                      - type: object
+                        required: [clientMutationId, type, habitId]
+                        properties:
+                          clientMutationId:
+                            type: string
+                            minLength: 8
+                            maxLength: 64
+                          type:
+                            type: string
+                            const: checkin.create
+                          habitId:
+                            type: string
+                          occurredAt:
+                            type: string
+                            format: date-time
+                          note:
+                            type: string
+                            maxLength: 200
+                      - type: object
+                        required: [clientMutationId, type, checkInId]
+                        properties:
+                          clientMutationId:
+                            type: string
+                            minLength: 8
+                            maxLength: 64
+                          type:
+                            type: string
+                            const: checkin.delete
+                          checkInId:
+                            type: string
+      responses:
+        '200':
+          description: 批量处理完成（单条失败不阻断其余合法项）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/EnvelopeBase'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [revision, summary, results, karma]
+                        properties:
+                          revision:
+                            type: integer
+                          summary:
+                            type: object
+                            required: [applied, duplicate, rejected]
+                            properties:
+                              applied:
+                                type: integer
+                              duplicate:
+                                type: integer
+                              rejected:
+                                type: integer
+                          results:
+                            type: array
+                            items:
+                              type: object
+                              required: [clientMutationId, status]
+                              properties:
+                                clientMutationId:
+                                  type: string
+                                status:
+                                  type: string
+                                  enum: [applied, duplicate, rejected]
+                                checkInId:
+                                  type: string
+                                  nullable: true
+                                errorCode:
+                                  type: integer
+                                  nullable: true
+                                reason:
+                                  type: string
+                                  nullable: true
+                          karma:
+                            $ref: '#/components/schemas/KarmaSummary'

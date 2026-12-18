@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "packId": "ink-sketch-minimal",
+  "name": "极简淡墨手账（风格对照 · 部分覆盖）",
+  "version": "0.1.0-demo",
+  "author": "Karma Loop Studio",
+  "style": "细炭墨线 + 单色轻淡彩",
+  "description": "第二风格对照包。刻意仅覆盖通用成长（全 6 阶）、饮水（缺 Stage 4/5）与完成印章，用于现场验证多风格对比及缺失阶段/缺失资产自动回退至默认包。",
+  "assets": {
+    "habit.hydration": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "刻意省略 Stage 4 与 Stage 5，验证阶段级回退至默认包",
+      "stages": {
+        "1": "assets/habit-hydration-s1.svg",
+        "2": "assets/habit-hydration-s2.svg",
+        "3": "assets/habit-hydration-s3.svg",
+        "6": "assets/habit-hydration-s6.svg"
+      }
+    },
+    "growth.generic": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "全 6 阶段淡墨风格对照",
+      "stages": {
+        "1": "assets/growth-generic-s1.svg",
+        "2": "assets/growth-generic-s2.svg",
+        "3": "assets/growth-generic-s3.svg",
+        "4": "assets/growth-generic-s4.svg",
+        "5": "assets/growth-generic-s5.svg",
+        "6": "assets/growth-generic-s6.svg"
+      }
+    },
+    "status.completed": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "src": "assets/status-completed.svg"
+    }
+  }
+}

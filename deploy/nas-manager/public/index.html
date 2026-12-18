@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karma Loop Manager — NAS 备份与运维中心</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #fffdf9;
+      --border: #e4dfd5;
+      --text: #2c2a26;
+      --muted: #6f6a60;
+      --accent: #3d6b52;
+      --accent-soft: #e6f0ea;
+      --danger: #b53f37;
+      --danger-soft: #fceceb;
+      --warn: #9a6710;
+      --warn-soft: #fdf5e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 15px; margin: 0 0 12px; }
+    .sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stat { background: #faf8f3; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 16px; font-weight: 700; margin-top: 4px; word-break: break-all; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+    label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; background: #fff; color: var(--text); width: 100%; font-family: inherit;
+    }
+    button, .btn {
+      cursor: pointer; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); padding: 8px 13px; font-size: 13px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.warn { background: var(--warn-soft); color: var(--warn); border-color: #ecd49d; }
+    button.danger { background: var(--danger-soft); color: var(--danger); border-color: #f0c2be; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .badge-ok { background: var(--accent-soft); color: var(--accent); }
+    .badge-err { background: var(--danger-soft); color: var(--danger); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-muted { background: #efece5; color: var(--muted); }
+    .alert { padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+    .alert-err { background: var(--danger-soft); color: var(--danger); border: 1px solid #f0c2be; }
+    .alert-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid #c7dfd1; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .table-wrap { overflow-x: auto; }
+    .auth-box { max-width: 380px; margin: 72px auto; }
+    .hidden { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(44, 42, 38, 0.05);
+    }
+    .quick-nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+      margin-right: 2px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .quick-nav a:hover, .quick-nav a.active {
+      background: var(--accent-soft);
+      border-color: rgba(61, 107, 82, 0.35);
+      color: var(--accent);
+    }
+    .card[id], [id^="sec-"] { scroll-margin-top: 68px; }
+    .seg-tabs {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #f3f0e9;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-tabs button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+    .seg-tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="auth-view" class="card auth-box hidden">
+      <h1 id="auth-title">Karma Loop Manager</h1>
+      <p class="sub" id="auth-desc">NAS 本地备份与运维控制面板（无 docker.sock、最小权限只读拉取）</p>
+      <div id="auth-error" class="alert alert-err hidden" style="margin-top:12px;"></div>
+      <form id="auth-form" style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <div class="field">
+          <label for="auth-password">管理密码</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="至少 8 位字符" required />
+        </div>
+        <button id="auth-submit" class="primary" type="submit">登录</button>
+      </form>
+    </div>
+
+    <div id="app-view" class="hidden">
+      <header>
+        <div>
+          <h1>Karma Loop Manager V1.3</h1>
+          <p class="sub">UGREEN NAS 一致性备份校验、本地/云端程序版本热切换与 App 发版中心 · 零 SSH / 零 docker.sock</p>
+        </div>
+        <div class="row">
+          <button id="btn-refresh" type="button">刷新状态</button>
+          <button id="btn-logout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <nav class="quick-nav" id="quick-nav" aria-label="管理区域快速导航">
+        <span class="quick-nav-label">快速导航</span>
+        <a href="#sec-overview">概览与健康</a>
+        <a href="#sec-cloud-images">云端 Docker 镜像</a>
+        <a href="#sec-programs">程序版本仓库</a>
+        <a href="#sec-programs-switch">切换本地/云端版本</a>
+        <a href="#sec-backup">手动备份与同步</a>
+        <a href="#sec-settings">连接与凭据</a>
+        <a href="#sec-apks">Android APK</a>
+        <a href="#sec-archives">历史归档</a>
+        <a href="#sec-runs">执行日志</a>
+      </nav>
+
+      <div id="flash-msg" class="alert hidden"></div>
+      <div id="failure-banner" class="alert alert-err hidden"></div>
+
+      <section class="card" id="sec-overview">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">服务健康与备份概览</h2>
+          <button id="btn-health" type="button">立即检测健康</button>
+        </div>
+        <div class="grid">
+          <div class="stat">
+            <div class="stat-label">目标生产服务状态</div>
+            <div class="stat-val" id="stat-health">未检测</div>
+            <div class="sub" id="stat-health-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">本地测试版（Staging :4273）</div>
+            <div class="stat-val" id="stat-staging">检测中…</div>
+            <div class="sub" id="stat-staging-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">最近成功备份</div>
+            <div class="stat-val" id="stat-success">暂无</div>
+            <div class="sub" id="stat-success-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">本地历史归档</div>
+            <div class="stat-val" id="stat-archives">0 份</div>
+            <div class="sub" id="stat-archives-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">定时自动备份</div>
+            <div class="stat-val" id="stat-schedule">未配置</div>
+            <div class="sub" id="stat-schedule-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-cloud-images">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;">云端 Docker 镜像托管更新与磁盘治理</h2>
+            <p class="sub">通过云端独立宿主机 Updater 服务一键推送归档镜像、切换/回滚容器版本并自动清理冗余旧镜像（默认保留最近 3 个）</p>
+          </div>
+          <div class="row">
+            <button id="btn-cloud-img-prune" class="warn" type="button">清理云端旧镜像</button>
+            <button id="btn-cloud-img-refresh" type="button">刷新镜像与磁盘</button>
+          </div>
+        </div>
+        <div class="grid" style="margin-bottom:14px;">
+          <div class="stat">
+            <div class="stat-label">云端运行镜像</div>
+            <div class="stat-val" id="cloud-img-active">未检测</div>
+            <div class="sub" id="cloud-img-prev"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">云服务器磁盘余量</div>
+            <div class="stat-val" id="cloud-disk-free">-</div>
+            <div class="sub" id="cloud-disk-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Docker 镜像占用</div>
+            <div class="stat-val" id="cloud-docker-df">-</div>
+            <div class="sub" id="cloud-docker-meta"></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:13px; margin:0 0 8px;">1. NAS 本地已归档 Docker 镜像（一键推送至云端并切换）</h3>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>版本号 / 归档文件名</th>
+                <th>大小 / 构建时间</th>
+                <th>SHA-256</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="local-docker-images-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">正在读取 NAS 镜像归档…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:13px; margin:0 0 8px;">2. 云端已加载的 karma-loop 镜像（支持一键切换 / 回滚）</h3>
+        <div id="cloud-img-status" class="sub" style="margin-bottom:8px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>标签</th>
+                <th>镜像大小 / 创建时间</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="cloud-docker-images-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">正在读取云端已加载镜像…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="sec-programs">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;">服务器与本地程序版本管理（云端 + NAS Staging）</h2>
+            <p class="sub">集中管理程序版本包（<span class="mono">manager/programs/</span>）；本地测试版直接基于挂载目录热部署与切换（无需发版令牌），云端通过发版接口推送</p>
+          </div>
+          <div class="row">
+            <a class="btn" id="btn-open-staging" href="#" target="_blank" rel="noopener">打开本地测试版 (:4273)</a>
+            <button id="btn-staging-refresh" type="button">刷新版本状态</button>
+          </div>
+        </div>
+        <div class="grid" style="margin-bottom:14px;">
+          <div class="stat">
+            <div class="stat-label">云服务器当前运行版本</div>
+            <div class="stat-val" id="prog-cloud-ver">检测中…</div>
+            <div class="sub" id="prog-cloud-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">本地测试版（:4273）当前版本</div>
+            <div class="stat-val" id="stg-health">检测中…</div>
+            <div class="sub" id="stg-health-meta"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">本地测试库概况</div>
+            <div class="stat-val" id="stg-db">-</div>
+            <div class="sub" id="stg-db-meta"></div>
+          </div>
+        </div>
+
+        <form id="prog-upload-form" style="display:flex; flex-direction:column; gap:10px; padding:12px; background:#faf8f3; border:1px solid var(--border); border-radius:10px; margin-bottom:14px;">
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="prog-file">上传程序版本包入库（.klpkg.gz，也可本地执行 pnpm release:program --version vX.Y.Z 自动入库）</label>
+              <input id="prog-file" type="file" accept=".gz,.klpkg.gz,application/gzip" required />
+            </div>
+            <div class="field" style="max-width:170px;">
+              <label for="prog-version">版本号</label>
+              <input id="prog-version" type="text" placeholder="v0.1.19-landing" required />
+            </div>
+            <div class="field" style="flex:2;">
+              <label for="prog-notes">更新说明（可选）</label>
+              <input id="prog-notes" type="text" maxlength="300" placeholder="例如：公开官网改造与路由守卫" />
+            </div>
+            <button id="btn-prog-upload" class="primary" type="submit" style="align-self:flex-end;">上传入库</button>
+          </div>
+        </form>
+
+        <h3 style="font-size:13px; margin:0 0 8px;">1. Manager 本地程序版本包仓库（一键推送至本地测试版或云服务器）</h3>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>程序版本 / 包文件名</th>
+                <th>包大小 / 打包时间</th>
+                <th>说明与 SHA-256</th>
+                <th>推送部署</th>
+              </tr>
+            </thead>
+            <tbody id="local-programs-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无本地程序版本包</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="sec-programs-switch" class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="font-size:13px; margin:0;">2. 切换目标环境实际运行版本（即时升级 / 回滚）</h3>
+          <div class="row">
+            <div class="seg-tabs" role="tablist" aria-label="切换版本目标环境">
+              <button type="button" id="tab-prog-staging" class="active" data-prog-target-tab="staging">本地测试版 (Staging)</button>
+              <button type="button" id="tab-prog-production" data-prog-target-tab="production">云服务器 (生产)</button>
+            </div>
+            <select id="prog-target" class="hidden" aria-hidden="true">
+              <option value="staging" selected>staging</option>
+              <option value="production">production</option>
+            </select>
+            <button id="btn-prog-refresh" type="button">刷新已安装版本</button>
+          </div>
+        </div>
+        <div id="prog-status" class="sub" style="margin-bottom:8px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>版本号 / Release ID</th>
+                <th>模式 / Git Commit</th>
+                <th>部署时间与说明</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="prog-releases-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">正在读取目标环境已安装版本…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="sec-backup">
+        <h2>手动备份操作</h2>
+        <div class="row">
+          <div class="field" style="flex:2;">
+            <label for="backup-note">本次备注（可选）</label>
+            <input id="backup-note" type="text" maxlength="120" placeholder="例如：v0.1.2 升级前快照" />
+          </div>
+          <button id="btn-backup-auto" class="primary" type="button" style="align-self:flex-end;">立即备份（无变更跳过）</button>
+          <button id="btn-backup-force" type="button" style="align-self:flex-end;">强制全量备份</button>
+          <button id="btn-backup-preupgrade" class="warn" type="button" style="align-self:flex-end;">升级前保护备份（锁定）</button>
+          <button id="btn-pull-sync-staging" class="primary hidden" type="button" style="align-self:flex-end; background:#2b5978; border-color:#2b5978;">拉取云端最新并同步至本地测试版</button>
+        </div>
+      </section>
+
+      <section class="card" id="sec-settings">
+        <h2>服务器连接、凭据与保留策略配置</h2>
+        <form id="settings-form" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="cfg-url">生产服务地址（HTTPS）</label>
+              <input id="cfg-url" type="url" placeholder="https://karma.kindring.cn" required />
+            </div>
+            <div class="field" style="flex:2;">
+              <label for="cfg-token">独立备份凭据 KARMA_BACKUP_API_TOKEN（留空保持不变）</label>
+              <input id="cfg-token" type="password" placeholder=">= 32 位只读/创建备份令牌" autocomplete="off" />
+              <span class="sub" id="cfg-token-hint"></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="cfg-release-token">独立 App 发版凭据 KARMA_RELEASE_API_TOKEN（留空保持不变）</label>
+              <input id="cfg-release-token" type="password" placeholder=">= 32 位专用 APK 发版令牌（与备份凭据隔离）" autocomplete="off" />
+              <span class="sub" id="cfg-release-token-hint"></span>
+            </div>
+            <div class="field" style="flex:2;">
+              <label for="cfg-updater-token">云端镜像更新凭据 KARMA_UPDATER_TOKEN（留空保持不变）</label>
+              <input id="cfg-updater-token" type="password" placeholder=">= 48 位独立云端 Updater 令牌" autocomplete="off" />
+              <span class="sub" id="cfg-updater-token-hint"></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field" style="max-width:180px;">
+              <label for="cfg-auto">自动备份开关</label>
+              <label style="display:flex; align-items:center; gap:6px; font-weight:400; color:var(--text); padding:7px 0;">
+                <input id="cfg-auto" type="checkbox" /> 启用定时拉取
+              </label>
+            </div>
+            <div class="field" style="max-width:160px;">
+              <label for="cfg-interval">检查周期（分钟）</label>
+              <input id="cfg-interval" type="number" min="5" max="10080" value="60" />
+            </div>
+            <div class="field" style="max-width:110px;">
+              <label for="cfg-hourly">小时保留</label>
+              <input id="cfg-hourly" type="number" min="1" value="24" />
+            </div>
+            <div class="field" style="max-width:110px;">
+              <label for="cfg-daily">日保留</label>
+              <input id="cfg-daily" type="number" min="1" value="14" />
+            </div>
+            <div class="field" style="max-width:110px;">
+              <label for="cfg-weekly">周保留</label>
+              <input id="cfg-weekly" type="number" min="1" value="8" />
+            </div>
+            <div class="field" style="max-width:110px;">
+              <label for="cfg-monthly">月保留</label>
+              <input id="cfg-monthly" type="number" min="1" value="12" />
+            </div>
+          </div>
+          <div class="row">
+            <button id="btn-save-settings" class="primary" type="submit">保存配置</button>
+            <button id="btn-clear-token" class="danger" type="button">清除备份凭据</button>
+            <button id="btn-clear-release-token" class="danger" type="button">清除发版凭据</button>
+          </div>
+        </form>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="cfg-feedback-email">应用意见反馈接收邮箱（用户在设置页点击反馈将打开此邮箱）</label>
+              <input id="cfg-feedback-email" type="email" placeholder="2460131004@qq.com" value="2460131004@qq.com" />
+            </div>
+            <button id="btn-save-feedback-staging" type="button" style="align-self:flex-end;">保存到本地测试版</button>
+            <button id="btn-save-feedback-prod" class="primary" type="button" style="align-self:flex-end;">保存到云服务器</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-apks">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">Android 正式签名 APK 仓库与推送发布</h2>
+            <p class="sub">正式签名包集中托管于 NAS Manager（<span class="mono">manager/apks/</span>）；由 Manager 校验 SHA-256 后一键推送发布到测试版或云端，网页端将自动提示新版 App</p>
+          </div>
+          <button id="btn-local-apks-refresh" type="button">刷新本地包</button>
+        </div>
+
+        <form id="release-upload-form" style="display:flex; flex-direction:column; gap:10px; padding:12px; background:#faf8f3; border:1px solid var(--border); border-radius:10px; margin-bottom:14px;">
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="rel-file">入库新 APK 到 Manager 本地仓库（也可本地执行 pnpm app:release / pnpm app:push 自动同步）</label>
+              <input id="rel-file" type="file" accept=".apk,application/vnd.android.package-archive" required />
+            </div>
+            <div class="field" style="max-width:140px;">
+              <label for="rel-version">版本号</label>
+              <input id="rel-version" type="text" placeholder="1.0.0" required />
+            </div>
+            <div class="field" style="max-width:120px;">
+              <label for="rel-code">versionCode</label>
+              <input id="rel-code" type="number" min="1" placeholder="1" required />
+            </div>
+            <div class="field" style="max-width:130px;">
+              <label for="rel-channel">渠道</label>
+              <select id="rel-channel">
+                <option value="stable">正式版 (stable)</option>
+                <option value="beta">测试版 (beta)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field" style="flex:3;">
+              <label for="rel-notes">更新说明（可选，推送发布时随包展示在网页端下载页与新版提示）</label>
+              <input id="rel-notes" type="text" maxlength="500" placeholder="例如：优化记账体验，修复同步细节" />
+            </div>
+            <button id="btn-rel-upload" class="primary" type="submit" style="align-self:flex-end;">上传入库到 Manager</button>
+          </div>
+        </form>
+
+        <h3 style="font-size:13px; margin:0 0 8px;">1. Manager 本地已归档正式签名 APK（点击即可推送发布）</h3>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>版本 / 签名类型</th>
+                <th>文件大小 / 归档时间</th>
+                <th>更新说明与 SHA-256</th>
+                <th>推送发布与管理</th>
+              </tr>
+            </thead>
+            <tbody id="local-apks-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无本地归档 APK</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="font-size:13px; margin:0;">2. 线上已发布版本（支持一键回滚推荐版本或下架）</h3>
+          <div class="row">
+            <select id="rel-target" style="width:auto; min-width:150px;">
+              <option value="production">查看：云端生产</option>
+              <option value="staging" id="rel-target-staging" class="hidden">查看：本地 Staging</option>
+            </select>
+            <button id="btn-rel-refresh" type="button">刷新线上列表</button>
+          </div>
+        </div>
+        <div id="rel-status" class="sub" style="margin-bottom:8px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>版本 / 渠道</th>
+                <th>包大小 / 发布时间</th>
+                <th>更新说明与 SHA-256</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="releases-body">
+              <tr><td colspan="4" style="text-align:center; color:var(--muted);">正在加载已发布版本…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="sec-archives">
+        <h2>历史归档列表（已通过 SHA-256 与 SQLite 完整性校验）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>归档时间 / 版本</th>
+                <th>来源与备注</th>
+                <th>校验结果</th>
+                <th>保护与保留层级</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="archives-body">
+              <tr><td colspan="5" style="text-align:center; color:var(--muted);">暂无归档</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="sec-runs">
+        <h2>最近任务执行日志</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>执行时间</th>
+                <th>触发方式</th>
+                <th>结果</th>
+                <th>耗时</th>
+                <th>详情 / 失败原因</th>
+              </tr>
+            </thead>
+            <tbody id="runs-body">
+              <tr><td colspan="5" style="text-align:center; color:var(--muted);">暂无执行记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let authNeedsSetup = false;
+    let stagingSyncEnabled = false;
+
+    function fmtBytes(n) {
+      if (!Number.isFinite(n)) return '-';
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+    function fmtTime(iso) {
+      if (!iso) return '-';
+      try { return new Date(iso).toLocaleString('zh-CN'); } catch { return iso; }
+    }
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function flash(msg, isError = false) {
+      const el = $('flash-msg');
+      el.textContent = msg;
+      el.className = 'alert ' + (isError ? 'alert-err' : 'alert-ok');
+    }
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        ...options,
+        headers: {
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {}),
+        },
+      });
+      const json = await res.json().catch(() => ({ ok: false, error: '响应解析失败' }));
+      if (!res.ok || json.ok === false) {
+        if (res.status === 401 && !path.startsWith('/api/auth/')) {
+          await checkAuth();
+        }
+        throw new Error(json.error || ('HTTP ' + res.status));
+      }
+      return json;
+    }
+
+    async function checkAuth() {
+      const st = await api('/api/auth/status');
+      authNeedsSetup = st.needsSetup;
+      if (!st.authenticated) {
+        $('app-view').classList.add('hidden');
+        $('auth-view').classList.remove('hidden');
+        $('auth-title').textContent = st.needsSetup ? '初始化管理员密码' : '登录 Karma Loop Manager';
+        $('auth-submit').textContent = st.needsSetup ? '保存密码并进入' : '登录';
+        return;
+      }
+      $('auth-view').classList.add('hidden');
+      $('app-view').classList.remove('hidden');
+      await refreshAll();
+    }
+
+    async function refreshAll() {
+      const [ovRes, arRes, runRes] = await Promise.all([
+        api('/api/overview'),
+        api('/api/archives'),
+        api('/api/runs'),
+      ]);
+      renderOverview(ovRes.data);
+      renderArchives(arRes.data);
+      renderRuns(runRes.data);
+      await Promise.all([
+        refreshStagingStatus(true),
+        refreshLocalPrograms(true),
+        refreshProgramReleases(true),
+        refreshLocalApks(true),
+        refreshReleases(true),
+        refreshFeedbackEmail(),
+        refreshCloudImages(true),
+      ]);
+    }
+
+    async function refreshLocalPrograms(silent = false) {
+      const body = $('local-programs-body');
+      try {
+        const res = await api('/api/local-programs');
+        const list = res.data || [];
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无本地程序包（本地运行 pnpm release:program --version vX.Y.Z 自动打包入库）</td></tr>';
+          return;
+        }
+        body.innerHTML = list.map((item) => {
+          const dep = item.deployedTargets || {};
+          const badges = [
+            dep.staging ? '<span class="badge badge-ok">已部署本地</span>' : '',
+            dep.production ? '<span class="badge badge-ok">已部署云端</span>' : '',
+          ].filter(Boolean).join(' ');
+          return `<tr>
+            <td>
+              <div><strong>${esc(item.version)}</strong> ${badges}</div>
+              <div class="mono sub">${esc(item.fileName)}</div>
+            </td>
+            <td>
+              <div>${fmtBytes(item.sizeBytes)}</div>
+              <div class="sub">${fmtTime(item.builtAt)}</div>
+            </td>
+            <td>
+              <div>${esc(item.notes || '无说明')}</div>
+              <div class="mono sub">SHA256: ${esc((item.sha256 || '').slice(0, 18))}…</div>
+            </td>
+            <td>
+              <div class="row" style="gap:6px;">
+                <button type="button" data-prog-deploy="${esc(item.fileName)}" data-target="staging">部署到本地测试版</button>
+                <button type="button" class="primary" data-prog-deploy="${esc(item.fileName)}" data-target="production">部署到云服务器</button>
+                <button type="button" class="danger" data-prog-local-del="${esc(item.fileName)}">删除</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      } catch (err) {
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">读取本地程序包失败</td></tr>';
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    async function refreshProgramReleases(silent = false) {
+      const target = $('prog-target').value === 'staging' ? 'staging' : 'production';
+      const body = $('prog-releases-body');
+      const status = $('prog-status');
+      try {
+        const res = await api(`/api/program-releases?target=${encodeURIComponent(target)}`);
+        const d = res.data;
+        if (target === 'production') {
+          $('prog-cloud-ver').innerHTML = `<span class="badge badge-ok">${esc(d.activeVersion || '-')}</span>`;
+          $('prog-cloud-meta').textContent = `${d.baseUrl} · ${d.activeReleaseId || 'builtin'}`;
+        }
+        status.textContent = `当前目标：${d.baseUrl} · 当前运行版本：${d.activeVersion}（${d.activeReleaseId || 'builtin'}）${d.supervisorActive ? ' · 支持热切换' : ' · 仅查看（未启用 Supervisor）'}`;
+        const list = d.releases || [];
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无已安装版本</td></tr>';
+          return;
+        }
+        body.innerHTML = list.map((r) => `<tr>
+          <td>
+            <div><strong>${esc(r.version)}</strong> ${r.isActive ? '<span class="badge badge-ok">当前运行</span>' : ''} ${r.isBuiltin ? '<span class="badge badge-muted">基础镜像</span>' : ''}</div>
+            <div class="mono sub">${esc(r.id)}</div>
+          </td>
+          <td>${esc(r.mode || '-')} · <span class="mono">${esc(r.gitCommit || '-')}</span></td>
+          <td>
+            <div>${esc(r.notes || '无说明')}</div>
+            <div class="sub">${r.createdAt ? fmtTime(r.createdAt) : '容器内置'}</div>
+          </td>
+          <td>
+            <div class="row" style="gap:6px;">
+              ${r.isActive
+                ? '<span class="sub">正在运行</span>'
+                : `<button type="button" data-prog-activate="${esc(r.id)}">切换到此版本</button>`}
+              ${r.isActive || r.isBuiltin ? '' : `<button type="button" class="danger" data-prog-del="${esc(r.id)}">删除</button>`}
+            </div>
+          </td>
+        </tr>`).join('');
+      } catch (err) {
+        status.textContent = `读取目标版本列表失败：${err.message}`;
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">无法读取目标环境版本列表（请确认目标已升级至 v0.1.6+ 且已保存发版凭据）</td></tr>';
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    async function refreshStagingStatus(silent = false) {
+      const openBtn = $('btn-open-staging');
+      openBtn.href = `${location.protocol}//${location.hostname}:4273`;
+      try {
+        const res = await api('/api/staging/status');
+        const st = res.data;
+        if (!st || !st.enabled) {
+          $('stat-staging').innerHTML = '<span class="badge badge-muted">未启用</span>';
+          $('stat-staging-meta').textContent = '';
+          return;
+        }
+        const h = st.health || {};
+        if (h.ok) {
+          const badge = '<span class="badge badge-ok">在线</span> ' + esc(h.imageVersion || '');
+          $('stat-staging').innerHTML = badge;
+          $('stat-staging-meta').textContent = `${h.latencyMs}ms · ${h.stagingReleaseId || 'builtin'}`;
+          $('stg-health').innerHTML = badge;
+          $('stg-health-meta').textContent = `${h.stagingReleaseId || 'builtin'} · ${h.latencyMs}ms`;
+        } else {
+          $('stat-staging').innerHTML = '<span class="badge badge-err">离线/异常</span>';
+          $('stat-staging-meta').textContent = h.error || '不可达';
+          $('stg-health').innerHTML = '<span class="badge badge-err">离线/异常</span>';
+          $('stg-health-meta').textContent = h.error || '不可达';
+        }
+
+        const db = st.dbStats;
+        if (db?.exists && !db.error) {
+          $('stg-db').textContent = `账号 ${db.userCount} / 数据 ${db.accountDataCount}`;
+          $('stg-db-meta').textContent = db.latestUpdatedAt ? `最新记录：${fmtTime(db.latestUpdatedAt)}` : '暂无记录';
+        } else if (db?.error) {
+          $('stg-db').textContent = '读取异常';
+          $('stg-db-meta').textContent = db.error;
+        } else {
+          $('stg-db').textContent = '尚未初始化';
+          $('stg-db-meta').textContent = '可点击下方“拉取云端最新并同步至本地测试版”';
+        }
+      } catch (err) {
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    async function refreshLocalApks(silent = false) {
+      const body = $('local-apks-body');
+      try {
+        const res = await api('/api/local-apks');
+        const list = res.data || [];
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">Manager 本地仓库暂无 APK（可在上方上传或本地执行 pnpm app:release / pnpm app:push）</td></tr>';
+          return;
+        }
+        const maxCode = list.reduce((m, item) => Math.max(m, Number(item.versionCode) || 0), 0);
+        if (!$('rel-code').value) $('rel-code').value = String(maxCode + 1);
+        body.innerHTML = list.map((item) => {
+          const pub = item.publishedTargets || {};
+          const badges = [
+            item.buildType === 'debug'
+              ? '<span class="badge badge-warn">Debug</span>'
+              : '<span class="badge badge-ok">正式签名</span>',
+            `<span class="badge badge-muted">${item.channel === 'beta' ? '测试版' : '正式版'}</span>`,
+            pub.staging ? '<span class="badge badge-ok">已推测试版</span>' : '',
+            pub.production ? '<span class="badge badge-ok">已推云端</span>' : '',
+          ].filter(Boolean).join(' ');
+          return `<tr>
+            <td>
+              <div><strong>v${esc(item.versionName)}</strong> (code ${esc(item.versionCode)})</div>
+              <div style="margin-top:4px;">${badges}</div>
+              <div class="mono sub">${esc(item.fileName)}</div>
+            </td>
+            <td>
+              <div>${fmtBytes(item.sizeBytes)}</div>
+              <div class="sub">${fmtTime(item.builtAt)}</div>
+            </td>
+            <td>
+              <div>${esc(item.releaseNotes || '无更新说明')}</div>
+              <div class="mono sub">SHA256: ${esc((item.sha256 || '').slice(0, 20))}…</div>
+            </td>
+            <td>
+              <div class="row" style="gap:6px;">
+                ${stagingSyncEnabled ? `<button type="button" data-local-publish="${esc(item.fileName)}" data-target="staging" data-notes="${esc(item.releaseNotes || '')}">推送到 Staging</button>` : ''}
+                <button type="button" class="primary" data-local-publish="${esc(item.fileName)}" data-target="production" data-notes="${esc(item.releaseNotes || '')}">推送发布到云端</button>
+                <a class="btn" href="/api/local-apks/${encodeURIComponent(item.fileName)}/download">下载</a>
+                <button type="button" class="danger" data-local-delete="${esc(item.fileName)}">删除</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      } catch (err) {
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">读取本地 APK 仓库失败</td></tr>';
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin);
+    }
+
+    function currentReleaseTarget() {
+      return $('rel-target').value === 'staging' ? 'staging' : 'production';
+    }
+
+    async function refreshReleases(silent = false) {
+      const target = currentReleaseTarget();
+      const body = $('releases-body');
+      const status = $('rel-status');
+      try {
+        const res = await api(`/api/app-releases?target=${encodeURIComponent(target)}`);
+        const list = res.data.releases || [];
+        status.textContent = `当前目标：${res.data.baseUrl} · 共 ${list.length} 个已发布版本`;
+        const maxCode = list.reduce((m, item) => Math.max(m, Number(item.versionCode) || 0), 0);
+        if (!$('rel-code').value) $('rel-code').value = String(maxCode + 1);
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">该环境尚未发布 Android 安装包</td></tr>';
+          return;
+        }
+        body.innerHTML = list.map((item) => `<tr>
+          <td>
+            <div><strong>v${esc(item.versionName)}</strong> (code ${esc(item.versionCode)})</div>
+            <div style="margin-top:4px;">
+              ${item.isLatest ? '<span class="badge badge-ok">当前最新</span> ' : ''}
+              <span class="badge ${item.channel === 'beta' ? 'badge-warn' : 'badge-muted'}">${item.channel === 'beta' ? '测试版' : '正式版'}</span>
+            </div>
+          </td>
+          <td>
+            <div>${fmtBytes(item.sizeBytes)}</div>
+            <div class="sub">${fmtTime(item.publishedAt)}</div>
+          </td>
+          <td>
+            <div>${esc(item.releaseNotes || '无更新说明')}</div>
+            <div class="mono sub">SHA256: ${esc((item.sha256 || '').slice(0, 20))}…</div>
+          </td>
+          <td>
+            <div class="row" style="gap:6px;">
+              <a class="btn" href="/api/app-releases/${encodeURIComponent(item.id)}/download?target=${encodeURIComponent(target)}">下载</a>
+              ${item.isLatest ? '' : `<button type="button" data-rel-latest="${esc(item.id)}">设为最新</button>`}
+              <button type="button" class="danger" data-rel-delete="${esc(item.id)}">删除</button>
+            </div>
+          </td>
+        </tr>`).join('');
+      } catch (err) {
+        status.textContent = `读取发版列表失败：${err.message}`;
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无法读取目标环境发版列表（请先确认服务已升级并支持发版接口）</td></tr>';
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    function renderOverview(data) {
+      const s = data.settings;
+      const sum = data.summary;
+      stagingSyncEnabled = Boolean(data.capabilities?.stagingSyncEnabled);
+      $('btn-pull-sync-staging').classList.toggle('hidden', !stagingSyncEnabled);
+      $('rel-target-staging').classList.toggle('hidden', !stagingSyncEnabled);
+      const h = s.lastHealth;
+      if (!h) {
+        $('stat-health').innerHTML = '<span class="badge badge-muted">未检测</span>';
+        $('stat-health-meta').textContent = s.targetUrl || '请先配置生产服务地址';
+      } else if (h.ok) {
+        $('stat-health').innerHTML = '<span class="badge badge-ok">在线</span> ' + esc(h.imageVersion || h.version || '');
+        $('stat-health-meta').textContent = `${h.latencyMs}ms · ${fmtTime(h.checkedAt)}`;
+        $('prog-cloud-ver').innerHTML = '<span class="badge badge-ok">' + esc(h.imageVersion || h.version || '在线') + '</span>';
+        $('prog-cloud-meta').textContent = `${s.targetUrl || ''} · ${h.latencyMs}ms`;
+      } else {
+        $('stat-health').innerHTML = '<span class="badge badge-err">异常</span>';
+        $('stat-health-meta').textContent = `${h.error || '不可达'} · ${fmtTime(h.checkedAt)}`;
+      }
+
+      if (sum.lastSuccess) {
+        $('stat-success').textContent = sum.lastSuccess.status === 'skipped' ? '已是最新（跳过）' : (sum.lastSuccess.archiveId || '已归档');
+        $('stat-success-meta').textContent = `${fmtTime(sum.lastSuccess.startedAt)}${sum.lastSuccess.sizeBytes ? ' · ' + fmtBytes(sum.lastSuccess.sizeBytes) : ''}`;
+      } else {
+        $('stat-success').textContent = '暂无';
+        $('stat-success-meta').textContent = '';
+      }
+
+      $('stat-archives').textContent = `${sum.archiveCount} 份（锁定 ${sum.protectedCount}）`;
+      $('stat-archives-meta').textContent = `总占用 ${fmtBytes(sum.totalArchiveBytes)}`;
+
+      $('stat-schedule').textContent = s.autoEnabled ? `每 ${s.intervalMinutes} 分钟` : '已暂停';
+      $('stat-schedule-meta').textContent = `GFS ${s.retention.hourly}h / ${s.retention.daily}d / ${s.retention.weekly}w / ${s.retention.monthly}m`;
+
+      const banner = $('failure-banner');
+      if (sum.hasActiveFailureAlert && sum.lastFailure) {
+        banner.textContent = `最近一次备份失败（${fmtTime(sum.lastFailure.startedAt)}）：${sum.lastFailure.error || '未知错误'}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      $('cfg-url').value = s.targetUrl || '';
+      $('cfg-token').value = '';
+      $('cfg-token-hint').textContent = s.hasBackupToken ? `当前已加密保存：${s.backupTokenMasked}` : '当前未配置备份凭据';
+      $('cfg-release-token').value = '';
+      $('cfg-release-token-hint').textContent = s.hasReleaseToken ? `当前已加密保存：${s.releaseTokenMasked}` : '当前未配置发版凭据（配置后可在下方上传/管理 APK）';
+      $('cfg-updater-token').value = '';
+      $('cfg-updater-token-hint').textContent = s.hasUpdaterToken ? `当前已加密保存：${s.updaterTokenMasked}` : '当前未配置云端 Updater 凭据';
+      $('cfg-auto').checked = Boolean(s.autoEnabled);
+      $('cfg-interval').value = s.intervalMinutes;
+      $('cfg-hourly').value = s.retention.hourly;
+      $('cfg-daily').value = s.retention.daily;
+      $('cfg-weekly').value = s.retention.weekly;
+      $('cfg-monthly').value = s.retention.monthly;
+    }
+
+    function renderArchives(list) {
+      const body = $('archives-body');
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">暂无历史归档</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map((item) => {
+        const tiers = (item.retentionTiers || []).map((t) =>
+          `<span class="badge ${t === 'protected' ? 'badge-warn' : 'badge-muted'}">${esc(t)}</span>`
+        ).join(' ');
+        const integrity = item.integrity?.ok
+          ? `<span class="badge badge-ok">PRAGMA ok</span> 账号 ${item.integrity.userCount} / 数据 ${item.integrity.accountDataCount}`
+          : '<span class="badge badge-err">未通过</span>';
+        return `<tr>
+          <td>
+            <div class="mono"><strong>${esc(item.id)}</strong></div>
+            <div class="sub">${fmtTime(item.archivedAt)} · ${fmtBytes(item.sizeBytes)}</div>
+          </td>
+          <td>
+            <div>${esc(item.sourceImageVersion || '-')} · ${esc(item.trigger)}</div>
+            <div class="sub">${esc(item.note || '无备注')}</div>
+          </td>
+          <td>
+            <div>${integrity}</div>
+            <div class="mono sub">SHA256: ${esc((item.sha256 || '').slice(0, 16))}…</div>
+          </td>
+          <td>
+            <div>${item.protected ? '<span class="badge badge-warn">已锁定保护</span>' : '<span class="badge badge-muted">普通</span>'}</div>
+            <div style="margin-top:4px;">${tiers}</div>
+          </td>
+          <td>
+            <div class="row" style="gap:6px;">
+              ${stagingSyncEnabled ? `<button type="button" data-sync-staging="${esc(item.id)}">同步至测试版</button>` : ''}
+              <a class="btn" href="/api/archives/${encodeURIComponent(item.id)}/download">下载</a>
+              <button type="button" data-protect="${esc(item.id)}" data-next="${item.protected ? '0' : '1'}">${item.protected ? '取消锁定' : '锁定保护'}</button>
+              ${item.protected ? '' : `<button type="button" class="danger" data-delete="${esc(item.id)}">删除</button>`}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderRuns(runs) {
+      const body = $('runs-body');
+      if (!runs.length) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">暂无执行记录</td></tr>';
+        return;
+      }
+      body.innerHTML = runs.slice(0, 50).map((r) => {
+        const badge = r.status === 'archived'
+          ? '<span class="badge badge-ok">已归档</span>'
+          : r.status === 'synced-staging'
+            ? '<span class="badge badge-ok">已同步测试版</span>'
+            : r.status === 'skipped'
+              ? '<span class="badge badge-muted">无变化跳过</span>'
+              : '<span class="badge badge-err">失败</span>';
+        const detail = r.status === 'failed'
+          ? esc(r.error || '未知错误')
+          : r.status === 'synced-staging'
+            ? `归档 ${esc(r.archiveId || '')} -> Staging（账号 ${r.userCount ?? '-'} / 数据 ${r.accountDataCount ?? '-'}）`
+            : r.status === 'skipped'
+              ? `复用归档 ${esc(r.existingArchiveId || r.backupId || '')}`
+              : `版本 ${esc(r.archiveId || '')} · ${fmtBytes(r.sizeBytes)}${r.prunedCount ? ` · GFS清理 ${r.prunedCount} 份` : ''}`;
+        return `<tr>
+          <td>${fmtTime(r.startedAt)}</td>
+          <td>${esc(r.trigger)}</td>
+          <td>${badge}</td>
+          <td>${r.durationMs ?? '-'} ms</td>
+          <td class="mono">${detail}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    $('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('auth-error').classList.add('hidden');
+      try {
+        await api(authNeedsSetup ? '/api/auth/setup' : '/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ password: $('auth-password').value }),
+        });
+        $('auth-password').value = '';
+        await checkAuth();
+      } catch (err) {
+        $('auth-error').textContent = err.message;
+        $('auth-error').classList.remove('hidden');
+      }
+    });
+
+    $('btn-logout').addEventListener('click', async () => {
+      await api('/api/auth/logout', { method: 'POST' });
+      await checkAuth();
+    });
+
+    $('btn-refresh').addEventListener('click', async () => {
+      try { await refreshAll(); flash('状态已刷新'); } catch (e) { flash(e.message, true); }
+    });
+
+    $('btn-health').addEventListener('click', async () => {
+      try {
+        const res = await api('/api/health-check', { method: 'POST' });
+        await refreshAll();
+        flash(res.data.ok ? `健康检查正常（${res.data.imageVersion || 'ok'}，${res.data.latencyMs}ms）` : `健康检查失败：${res.data.error}`, !res.data.ok);
+      } catch (e) { flash(e.message, true); }
+    });
+
+    async function triggerBackup(opts) {
+      try {
+        flash('正在执行备份与完整性校验…');
+        const res = await api('/api/backups/run', {
+          method: 'POST',
+          body: JSON.stringify({ ...opts, note: $('backup-note').value }),
+        });
+        $('backup-note').value = '';
+        await refreshAll();
+        const r = res.data;
+        if (r.status === 'failed') flash(`备份失败：${r.error}`, true);
+        else if (r.status === 'skipped') flash('生产数据无变化，已跳过重复下载');
+        else flash(`归档完成并通过校验：${r.archiveId}${r.protected ? '（已锁定保护）' : ''}`);
+      } catch (e) { flash(e.message, true); }
+    }
+
+    $('btn-backup-auto').addEventListener('click', () => triggerBackup({ trigger: 'manual', force: false, protect: false }));
+    $('btn-backup-force').addEventListener('click', () => triggerBackup({ trigger: 'manual', force: true, protect: false }));
+    $('btn-backup-preupgrade').addEventListener('click', () => triggerBackup({ trigger: 'pre-upgrade', force: true, protect: true }));
+
+    $('btn-pull-sync-staging').addEventListener('click', async () => {
+      if (!confirm('将先从云端拉取最新一致性备份，再安全替换本地测试版（karma-loop-staging :4273）数据库并自动重启测试版（不影响云端生产）。是否继续？')) return;
+      try {
+        flash('正在拉取云端最新数据并同步至本地测试版…');
+        const res = await api('/api/staging/pull-and-sync', {
+          method: 'POST',
+          body: JSON.stringify({ force: false, note: $('backup-note').value }),
+        });
+        $('backup-note').value = '';
+        await refreshAll();
+        const { backupRun, syncRun } = res.data;
+        if (backupRun?.status === 'failed') {
+          flash(`拉取云端备份失败：${backupRun.error}`, true);
+        } else if (syncRun) {
+          flash(`已安全同步归档 ${syncRun.archiveId} 至本地测试版（账号 ${syncRun.userCount} / 数据 ${syncRun.accountDataCount}），测试版已重启就绪`);
+        }
+      } catch (e) { flash(e.message, true); }
+    });
+
+    $('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/settings', {
+          method: 'PUT',
+          body: JSON.stringify({
+            targetUrl: $('cfg-url').value,
+            backupToken: $('cfg-token').value || undefined,
+            releaseToken: $('cfg-release-token').value || undefined,
+            updaterToken: $('cfg-updater-token').value || undefined,
+            autoEnabled: $('cfg-auto').checked,
+            intervalMinutes: Number($('cfg-interval').value),
+            retention: {
+              hourly: Number($('cfg-hourly').value),
+              daily: Number($('cfg-daily').value),
+              weekly: Number($('cfg-weekly').value),
+              monthly: Number($('cfg-monthly').value),
+            },
+          }),
+        });
+        await refreshAll();
+        flash('配置已加密保存');
+      } catch (err) { flash(err.message, true); }
+    });
+
+    $('btn-clear-token').addEventListener('click', async () => {
+      if (!confirm('确认清除已保存的备份凭据？')) return;
+      try {
+        await api('/api/settings', { method: 'PUT', body: JSON.stringify({ clearBackupToken: true }) });
+        await refreshAll();
+        flash('已清除备份凭据');
+      } catch (e) { flash(e.message, true); }
+    });
+
+    $('btn-clear-release-token').addEventListener('click', async () => {
+      if (!confirm('确认清除已保存的 App 发版凭据？')) return;
+      try {
+        await api('/api/settings', { method: 'PUT', body: JSON.stringify({ clearReleaseToken: true }) });
+        await refreshAll();
+        flash('已清除 App 发版凭据');
+      } catch (e) { flash(e.message, true); }
+    });
+
+    async function refreshFeedbackEmail() {
+      try {
+        const res = await api('/api/app-config?target=staging');
+        if (res.data?.feedbackEmail) $('cfg-feedback-email').value = res.data.feedbackEmail;
+      } catch {}
+    }
+
+    async function saveFeedbackEmail(target) {
+      const email = $('cfg-feedback-email').value.trim();
+      if (!email) { flash('请输入有效的反馈邮箱', true); return; }
+      const label = target === 'production' ? '云服务器' : '本地测试版';
+      try {
+        const res = await api('/api/app-config', {
+          method: 'PUT',
+          body: JSON.stringify({ target, feedbackEmail: email }),
+        });
+        $('cfg-feedback-email').value = res.data.feedbackEmail;
+        flash(`已将${label}反馈邮箱更新为 ${res.data.feedbackEmail}`);
+      } catch (err) {
+        flash(err.message, true);
+      }
+    }
+
+    $('btn-save-feedback-staging').addEventListener('click', () => void saveFeedbackEmail('staging'));
+    $('btn-save-feedback-prod').addEventListener('click', () => void saveFeedbackEmail('production'));
+
+    async function refreshCloudImages(silent = false) {
+      const localBody = $('local-docker-images-body');
+      const cloudBody = $('cloud-docker-images-body');
+      const statusEl = $('cloud-img-status');
+      try {
+        const lRes = await api('/api/cloud-updater/local-images');
+        const localList = lRes.data || [];
+        if (!localList.length) {
+          localBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">暂无本地归档镜像（运行 node deploy/build-and-archive.mjs 归档到 NAS）</td></tr>';
+        } else {
+          localBody.innerHTML = localList.map((item) => `<tr>
+            <td><div><strong>${esc(item.version)}</strong></div><div class="mono sub">${esc(item.fileName)}</div></td>
+            <td><div>${fmtBytes(item.sizeBytes)}</div><div class="sub">${fmtTime(item.builtAt)}</div></td>
+            <td class="mono sub">${esc((item.sha256 || '').slice(0, 18))}…</td>
+            <td><button type="button" class="primary" data-cloud-img-deploy="${esc(item.folder)}">推送到云端并切换</button></td>
+          </tr>`).join('');
+        }
+      } catch (err) {
+        localBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">读取本地镜像列表失败</td></tr>';
+      }
+
+      try {
+        const cRes = await api('/api/cloud-updater/status');
+        const d = cRes.data;
+        $('cloud-img-active').innerHTML = `<span class="badge badge-ok">${esc(d.activeVersion || '-')}</span>`;
+        $('cloud-img-prev').textContent = d.previousVersion ? `回滚保护版本：${d.previousVersion}` : '暂无上一回滚版本';
+        if (d.disk?.totalBytes) {
+          $('cloud-disk-free').textContent = `${(d.disk.freeBytes / (1024 ** 3)).toFixed(1)} GB 可用`;
+          $('cloud-disk-meta').textContent = `总计 ${(d.disk.totalBytes / (1024 ** 3)).toFixed(0)} GB · 已用 ${d.disk.usedPercent}%`;
+        }
+        const imgDf = (d.dockerDf || []).find((x) => x.Type === 'Images');
+        if (imgDf) {
+          $('cloud-docker-df').textContent = `${imgDf.Size}（${imgDf.TotalCount} 个）`;
+          $('cloud-docker-meta').textContent = `可回收 ${imgDf.Reclaimable} · 默认保留最近 ${d.keepImages} 个`;
+        }
+        statusEl.textContent = d.busy ? '云端正在执行更新任务…' : `保留策略：自动保留最近 ${d.keepImages} 个 karma-loop 镜像`;
+        const imgs = d.images || [];
+        if (!imgs.length) {
+          cloudBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">云端暂无已加载 karma-loop 镜像</td></tr>';
+        } else {
+          cloudBody.innerHTML = imgs.map((img) => `<tr>
+            <td><strong>${esc(img.tag)}</strong></td>
+            <td><div>${esc(img.size)}</div><div class="sub">${esc(img.createdAt)}</div></td>
+            <td>
+              ${img.isActive ? '<span class="badge badge-ok">当前运行</span> ' : ''}
+              ${img.isRollbackTarget ? '<span class="badge badge-warn">回滚保护</span>' : ''}
+              ${!img.isActive && !img.isRollbackTarget ? '<span class="badge badge-muted">历史镜像</span>' : ''}
+            </td>
+            <td>${img.isActive ? '<span class="sub">运行中</span>' : `<button type="button" data-cloud-img-switch="${esc(img.tag)}">切换到此镜像</button>`}</td>
+          </tr>`).join('');
+        }
+      } catch (err) {
+        statusEl.textContent = err.message;
+        cloudBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">暂未连接云端 Updater（请先在「连接与凭据」保存 KARMA_UPDATER_TOKEN）</td></tr>';
+        if (!silent) flash(err.message, true);
+      }
+    }
+
+    $('btn-cloud-img-refresh').addEventListener('click', () => void refreshCloudImages(false));
+    $('btn-cloud-img-prune').addEventListener('click', async () => {
+      if (!confirm('确认清理云端超额旧镜像与悬空层？（当前运行版本与上一回滚版本受保护，绝不触碰数据库与卷）')) return;
+      try {
+        flash('正在清理云端冗余旧镜像…');
+        const res = await api('/api/cloud-updater/prune', { method: 'POST', body: JSON.stringify({ keepCount: 3 }) });
+        await refreshCloudImages(true);
+        const n = (res.data?.removed || []).length;
+        flash(`云端镜像清理完成：已清理 ${n} 个旧镜像并回收悬空层`);
+      } catch (err) { flash(err.message, true); }
+    });
+    $('local-docker-images-body').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cloud-img-deploy]');
+      if (!btn) return;
+      const folder = btn.dataset.cloudImgDeploy;
+      if (!confirm(`确认将镜像 ${folder} 推送到云服务器并切换？（将先自动全量备份，失败自动回滚，完成后自动清理旧镜像）`)) return;
+      btn.disabled = true;
+      try {
+        flash(`正在上传并部署镜像 ${folder} 到云服务器（约 30-90 秒，请勿关闭页面）…`);
+        const res = await api('/api/cloud-updater/deploy', { method: 'POST', body: JSON.stringify({ folder }) });
+        await Promise.all([refreshAll(), refreshCloudImages(true)]);
+        flash(`云端已成功切换至 ${res.data.version}！（自动清理旧镜像 ${(res.data.pruneResult?.removed || []).length} 个）`);
+      } catch (err) { flash(err.message, true); } finally { btn.disabled = false; }
+    });
+    $('cloud-docker-images-body').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cloud-img-switch]');
+      if (!btn) return;
+      const version = btn.dataset.cloudImgSwitch;
+      if (!confirm(`确认将云服务器切换/回滚至已加载镜像 ${version}？`)) return;
+      btn.disabled = true;
+      try {
+        flash(`正在切换云服务器至 ${version}…`);
+        const res = await api('/api/cloud-updater/switch', { method: 'POST', body: JSON.stringify({ version }) });
+        await Promise.all([refreshAll(), refreshCloudImages(true)]);
+        flash(`云服务器已切换至 ${res.data.version}`);
+      } catch (err) { flash(err.message, true); } finally { btn.disabled = false; }
+    });
+
+    $('btn-staging-refresh').addEventListener('click', () => {
+      void Promise.all([refreshStagingStatus(false), refreshLocalPrograms(false), refreshProgramReleases(false)]);
+    });
+
+    function setProgramTarget(nextTarget) {
+      const target = nextTarget === 'production' ? 'production' : 'staging';
+      $('prog-target').value = target;
+      $('tab-prog-staging').classList.toggle('active', target === 'staging');
+      $('tab-prog-production').classList.toggle('active', target === 'production');
+    }
+
+    $('tab-prog-staging').addEventListener('click', () => {
+      setProgramTarget('staging');
+      void refreshProgramReleases(false);
+    });
+    $('tab-prog-production').addEventListener('click', () => {
+      setProgramTarget('production');
+      void refreshProgramReleases(false);
+    });
+    $('prog-target').addEventListener('change', () => {
+      setProgramTarget($('prog-target').value);
+      void refreshProgramReleases(false);
+    });
+    $('btn-prog-refresh').addEventListener('click', () => void refreshProgramReleases(false));
+
+    $('prog-file').addEventListener('change', () => {
+      const file = $('prog-file').files?.[0];
+      if (!file) return;
+      const m = file.name.match(/karma-loop-program-([0-9A-Za-z._-]+)\.klpkg\.gz$/i);
+      if (m && !$('prog-version').value.trim()) $('prog-version').value = m[1];
+    });
+
+    $('prog-upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = $('prog-file').files?.[0];
+      if (!file) { flash('请先选择 .klpkg.gz 程序包文件', true); return; }
+      const version = $('prog-version').value.trim();
+      const notes = $('prog-notes').value.trim();
+      const btn = $('btn-prog-upload');
+      btn.disabled = true;
+      try {
+        flash(`正在上传程序包 ${file.name} 到 Manager 仓库…`);
+        const headers = {
+          'Content-Type': 'application/gzip',
+          'X-Program-Filename': encodeURIComponent(file.name),
+          'X-Program-Version': encodeURIComponent(version),
+        };
+        if (notes) headers['X-Program-Notes-Base64'] = toBase64Utf8(notes);
+        const res = await fetch('/api/local-programs', {
+          method: 'POST',
+          headers,
+          body: file,
+        });
+        const json = await res.json().catch(() => ({ ok: false, error: '响应解析失败' }));
+        if (!res.ok || json.ok === false) throw new Error(json.error || ('HTTP ' + res.status));
+        $('prog-file').value = '';
+        $('prog-version').value = '';
+        $('prog-notes').value = '';
+        await refreshLocalPrograms(true);
+        flash(`程序包 ${json.data.fileName} 已入库，可点击下方按钮推送至本地测试版或云服务器`);
+      } catch (err) {
+        flash(err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('quick-nav').addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      $('quick-nav').querySelectorAll('a').forEach((a) => a.classList.toggle('active', a === link));
+    });
+
+    $('local-programs-body').addEventListener('click', async (e) => {
+      const depBtn = e.target.closest('[data-prog-deploy]');
+      if (depBtn) {
+        const fileName = depBtn.dataset.progDeploy;
+        const target = depBtn.dataset.target === 'production' ? 'production' : 'staging';
+        const label = target === 'production' ? '云服务器（生产环境）' : '本地测试版（Staging）';
+        if (!confirm(`确认将程序包 ${fileName} 部署并切换到「${label}」？（不会改动数据库，启动失败会自动回滚）`)) return;
+        depBtn.disabled = true;
+        try {
+          flash(`正在将 ${fileName} 推送部署到${label}…`);
+          const res = await api(`/api/local-programs/${encodeURIComponent(fileName)}/deploy`, {
+            method: 'POST',
+            body: JSON.stringify({ target, activate: true }),
+          });
+          setProgramTarget(target);
+          await Promise.all([refreshStagingStatus(true), refreshLocalPrograms(true), refreshProgramReleases(true)]);
+          flash(`部署成功！${label} 已运行 ${res.data.health?.imageVersion || res.data.release.version}`);
+        } catch (err) {
+          flash(err.message, true);
+        } finally {
+          depBtn.disabled = false;
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-prog-local-del]');
+      if (delBtn) {
+        const fileName = delBtn.dataset.progLocalDel;
+        if (!confirm(`确认从 Manager 仓库删除本地程序包 ${fileName}？`)) return;
+        try {
+          await api(`/api/local-programs/${encodeURIComponent(fileName)}`, { method: 'DELETE' });
+          await refreshLocalPrograms(true);
+          flash(`已删除本地程序包 ${fileName}`);
+        } catch (err) { flash(err.message, true); }
+      }
+    });
+
+    $('prog-releases-body').addEventListener('click', async (e) => {
+      const target = $('prog-target').value === 'staging' ? 'staging' : 'production';
+      const label = target === 'production' ? '云服务器' : '本地测试版';
+      const actBtn = e.target.closest('[data-prog-activate]');
+      if (actBtn) {
+        const releaseId = actBtn.dataset.progActivate;
+        if (!confirm(`确认将「${label}」实际运行版本切换至 ${releaseId}？（数据库不受影响，启动失败将自动回滚）`)) return;
+        actBtn.disabled = true;
+        try {
+          flash(`正在切换${label}运行版本至 ${releaseId}…`);
+          const res = await api(`/api/program-releases/${encodeURIComponent(releaseId)}/activate?target=${encodeURIComponent(target)}`, {
+            method: 'POST',
+            body: '{}',
+          });
+          await Promise.all([refreshStagingStatus(true), refreshProgramReleases(true)]);
+          flash(`${label}已切换至 ${res.data.health?.imageVersion || res.data.activated.version}`);
+        } catch (err) {
+          flash(err.message, true);
+        } finally {
+          actBtn.disabled = false;
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-prog-del]');
+      if (delBtn) {
+        const releaseId = delBtn.dataset.progDel;
+        if (!confirm(`确认删除${label}上的历史版本 ${releaseId}？`)) return;
+        try {
+          await api(`/api/program-releases/${encodeURIComponent(releaseId)}?target=${encodeURIComponent(target)}`, {
+            method: 'DELETE',
+          });
+          await refreshProgramReleases(true);
+          flash(`已删除历史版本 ${releaseId}`);
+        } catch (err) { flash(err.message, true); }
+      }
+    });
+
+    $('btn-local-apks-refresh').addEventListener('click', () => void refreshLocalApks(false));
+
+    $('rel-target').addEventListener('change', () => {
+      void refreshReleases(false);
+    });
+
+    $('btn-rel-refresh').addEventListener('click', () => void refreshReleases(false));
+
+    $('rel-file').addEventListener('change', () => {
+      const file = $('rel-file').files?.[0];
+      if (!file) return;
+      const vMatch = file.name.match(/v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z._-]+)?)/i);
+      if (vMatch && !$('rel-version').value.trim()) $('rel-version').value = vMatch[1];
+      const cMatch = file.name.match(/-c(\d+)/i);
+      if (cMatch) $('rel-code').value = cMatch[1];
+    });
+
+    $('release-upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = $('rel-file').files?.[0];
+      if (!file) { flash('请先选择 APK 文件', true); return; }
+      const versionName = $('rel-version').value.trim();
+      const versionCode = Number($('rel-code').value);
+      const channel = $('rel-channel').value === 'beta' ? 'beta' : 'stable';
+      const notes = $('rel-notes').value.trim();
+      const btn = $('btn-rel-upload');
+      btn.disabled = true;
+      try {
+        flash(`正在将 v${versionName} 入库到 Manager 本地仓库并计算 SHA-256…`);
+        const headers = {
+          'Content-Type': 'application/vnd.android.package-archive',
+          'X-Apk-Filename': encodeURIComponent(file.name),
+          'X-Release-Version-Name': encodeURIComponent(versionName),
+          'X-Release-Version-Code': String(versionCode),
+          'X-Release-Channel': channel,
+          'X-Release-Build-Type': file.name.toLowerCase().includes('debug') ? 'debug' : 'release',
+        };
+        if (notes) headers['X-Release-Notes-Base64'] = toBase64Utf8(notes);
+        const res = await fetch('/api/local-apks', {
+          method: 'POST',
+          headers,
+          body: file,
+        });
+        const json = await res.json().catch(() => ({ ok: false, error: '响应解析失败' }));
+        if (!res.ok || json.ok === false) throw new Error(json.error || ('HTTP ' + res.status));
+        $('rel-file').value = '';
+        $('rel-version').value = '';
+        $('rel-code').value = String((json.data?.versionCode || versionCode) + 1);
+        $('rel-notes').value = '';
+        await refreshLocalApks(true);
+        flash(`已入库到 Manager：${json.data.fileName}，可在下方一键推送发布到 Staging 或云端`);
+      } catch (err) {
+        flash(err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('local-apks-body').addEventListener('click', async (e) => {
+      const pubBtn = e.target.closest('[data-local-publish]');
+      if (pubBtn) {
+        const fileName = pubBtn.dataset.localPublish;
+        const target = pubBtn.dataset.target === 'staging' ? 'staging' : 'production';
+        const targetLabel = target === 'staging' ? '本地测试版 Staging' : '云端生产服务';
+        const notes = prompt(`确认由 Manager 将 ${fileName} 推送发布到「${targetLabel}」？\n可确认或修改本次更新说明（取消则中止发布）：`, pubBtn.dataset.notes || '');
+        if (notes === null) return;
+        pubBtn.disabled = true;
+        try {
+          flash(`Manager 正在校验 SHA-256 并推送 ${fileName} 到 ${targetLabel}…`);
+          const res = await api(`/api/local-apks/${encodeURIComponent(fileName)}/publish`, {
+            method: 'POST',
+            body: JSON.stringify({ target, notes, setLatest: true }),
+          });
+          $('rel-target').value = target;
+          await Promise.all([refreshLocalApks(true), refreshReleases(true)]);
+          flash(`推送发布成功！${targetLabel} 已切换最新版 v${res.data.release.versionName}（SHA-256 已双向核验一致）`);
+        } catch (err) {
+          flash(err.message, true);
+        } finally {
+          pubBtn.disabled = false;
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-local-delete]');
+      if (delBtn) {
+        const fileName = delBtn.dataset.localDelete;
+        if (!confirm(`确认从 Manager 本地仓库删除 ${fileName}？（不影响线上已发布版本）`)) return;
+        try {
+          await api(`/api/local-apks/${encodeURIComponent(fileName)}`, { method: 'DELETE' });
+          await refreshLocalApks(true);
+          flash(`已从 Manager 仓库删除 ${fileName}`);
+        } catch (err) { flash(err.message, true); }
+      }
+    });
+
+    $('releases-body').addEventListener('click', async (e) => {
+      const target = currentReleaseTarget();
+      const latestBtn = e.target.closest('[data-rel-latest]');
+      if (latestBtn) {
+        try {
+          const res = await api(`/api/app-releases/${encodeURIComponent(latestBtn.dataset.relLatest)}/set-latest?target=${encodeURIComponent(target)}`, {
+            method: 'POST',
+            body: '{}',
+          });
+          await refreshReleases(true);
+          flash(`已将 v${res.data.release.versionName} 设为当前推荐下载版本`);
+        } catch (err) { flash(err.message, true); }
+        return;
+      }
+      const delBtn = e.target.closest('[data-rel-delete]');
+      if (delBtn) {
+        if (!confirm(`确认删除版本 ${delBtn.dataset.relDelete}？删除后无法恢复。`)) return;
+        try {
+          await api(`/api/app-releases/${encodeURIComponent(delBtn.dataset.relDelete)}?target=${encodeURIComponent(target)}`, {
+            method: 'DELETE',
+          });
+          await refreshReleases(true);
+          flash('已删除历史安装包');
+        } catch (err) { flash(err.message, true); }
+      }
+    });
+
+    $('archives-body').addEventListener('click', async (e) => {
+      const sBtn = e.target.closest('[data-sync-staging]');
+      if (sBtn) {
+        if (!confirm(`确认将归档 ${sBtn.dataset.syncStaging} 安全写入本地测试版（karma-loop-staging）并自动重启测试版？旧测试库会留存为 .prev。`)) return;
+        try {
+          flash(`正在将归档 ${sBtn.dataset.syncStaging} 同步至本地测试版…`);
+          const res = await api('/api/staging/sync', {
+            method: 'POST',
+            body: JSON.stringify({ archiveId: sBtn.dataset.syncStaging }),
+          });
+          await refreshAll();
+          flash(`已同步归档 ${res.data.archiveId} 至本地测试版（账号 ${res.data.userCount} / 数据 ${res.data.accountDataCount}）`);
+        } catch (err) { flash(err.message, true); }
+        return;
+      }
+      const pBtn = e.target.closest('[data-protect]');
+      if (pBtn) {
+        try {
+          await api(`/api/archives/${encodeURIComponent(pBtn.dataset.protect)}/protect`, {
+            method: 'POST',
+            body: JSON.stringify({ protected: pBtn.dataset.next === '1' }),
+          });
+          await refreshAll();
+          flash(pBtn.dataset.next === '1' ? '已锁定为重要备份，免受自动清理' : '已取消锁定保护');
+        } catch (err) { flash(err.message, true); }
+        return;
+      }
+      const dBtn = e.target.closest('[data-delete]');
+      if (dBtn) {
+        if (!confirm(`确认删除归档 ${dBtn.dataset.delete}？`)) return;
+        try {
+          await api(`/api/archives/${encodeURIComponent(dBtn.dataset.delete)}`, { method: 'DELETE' });
+          await refreshAll();
+          flash('归档已删除');
+        } catch (err) { flash(err.message, true); }
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>

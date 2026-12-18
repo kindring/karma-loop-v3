@@ -1,0 +1,943 @@
+openapi: 3.1.0
+info:
+  title: Karma Loop Actions API (KL-A01 / KL-A02)
+  version: 1.1.0
+  description: >
+    Karma Loop 统一动作语义层（KL-A01）Phase 1 HTTP/JSON 契约。
+    统一响应信封为 `{ code, msg, data }`，复用现有用户会话与 KL-D01 设备凭证，
+    核心领域计算统一委托至 `shared/habit-domain.mjs` 与 `server/habit-service.mjs`。
+servers:
+  - url: https://karma.kindring.cn
+    description: 云端生产环境
+  - url: http://192.168.2.5:4273
+    description: 局域网 Staging 环境
+
+components:
+  securitySchemes:
+    UserSession:
+      type: http
+      scheme: bearer
+      description: 已登录用户会话（Web Cookie `kl_session` 或 App `Authorization: Bearer <sessionToken>`），默认具备 `actions:read` 与 `actions:habit:write`。
+    DeviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: kl_dev_token
+      description: KL-D01 设备专用凭证 `Authorization: Bearer kl_dev_<64hex>`，按设备原 scopes 严格映射为 `actions:read` / `actions:habit:write`。
+
+  parameters:
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: 幂等键（8–64 位 `[A-Za-z0-9._:-]`），当请求体未提供 `idempotencyKey` 时作为回退。
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._:-]{8,64}$'
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+          enum: [40000, 40100, 40300, 40400, 40900, 40901, 42900, 50000]
+        msg:
+          type: string
+        data:
+          nullable: true
+
+    ActionDescriptor:
+      type: object
+      required:
+        - actionId
+        - version
+        - title
+        - description
+        - kind
+        - executionTarget
+        - requiredScopes
+        - idempotency
+        - confirmation
+        - undoable
+        - authorized
+        - inputSchema
+        - outputSchema
+      properties:
+        actionId:
+          type: string
+          enum:
+            - habit.listToday
+            - habit.getProgress
+            - habit.checkIn
+            - habit.increment
+            - habit.undoCheckIn
+            - timer.listActive
+            - habit.startTimer
+            - event.startTimer
+            - timer.finish
+            - timer.pause
+            - timer.resume
+            - timer.postpone
+            - timer.cancel
+            - event.create
+            - event.listToday
+            - event.delete
+            - transaction.create
+            - transaction.listToday
+            - tag.list
+            - stats.summary
+        version:
+          type: integer
+          minimum: 1
+          example: 1
+        title:
+          type: string
+        description:
+          type: string
+        kind:
+          type: string
+          enum: [query, mutation, navigation]
+        executionTarget:
+          type: string
+          enum: [server, client, hybrid]
+        requiredScopes:
+          type: array
+          items:
+            type: string
+            enum: [actions:read, actions:habit:write, actions:timer:write]
+        idempotency:
+          type: string
+          enum: [none, required]
+        confirmation:
+          type: string
+          enum: [none, optional, required]
+        undoable:
+          type: boolean
+        authorized:
+          type: boolean
+          description: 当前认证主体是否具备执行该动作所需的全部 Scope。
+        inputSchema:
+          type: object
+        outputSchema:
+          type: object
+
+    HabitSchedule:
+      type: object
+      required: [period, interval]
+      properties:
+        period:
+          type: string
+          enum: [day, week, month]
+        interval:
+          type: integer
+          minimum: 1
+
+    ActionActiveTimer:
+      type: object
+      required: [id, title, startedAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        habitId:
+          type: string
+          nullable: true
+        visionId:
+          type: string
+          nullable: true
+        startedAt:
+          type: string
+          format: date-time
+        autoEndAt:
+          type: string
+          format: date-time
+          nullable: true
+        expectedDurationMinutes:
+          type: integer
+          nullable: true
+
+    ActionTodayHabit:
+      type: object
+      required:
+        - id
+        - name
+        - planId
+        - iconId
+        - habitType
+        - allowMultipleCheckInsPerDay
+        - dayStartHour
+        - schedule
+        - todayCount
+        - isCompletedToday
+        - periodProgress
+        - periodTarget
+        - progressPercent
+        - unit
+        - canCheckIn
+        - streak
+        - todayCheckInIds
+        - activeTimer
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        planId:
+          type: string
+          nullable: true
+        iconId:
+          type: string
+          nullable: true
+        habitType:
+          type: string
+          enum: [single, counter, timed]
+        allowMultipleCheckInsPerDay:
+          type: boolean
+        dayStartHour:
+          type: integer
+          minimum: 0
+          maximum: 23
+        schedule:
+          $ref: '#/components/schemas/HabitSchedule'
+        todayCount:
+          type: integer
+          minimum: 0
+        isCompletedToday:
+          type: boolean
+        periodProgress:
+          type: integer
+          minimum: 0
+        periodTarget:
+          type: integer
+          minimum: 0
+        progressPercent:
+          type: number
+          minimum: 0
+          maximum: 100
+        unit:
+          type: string
+          enum: [天, 次]
+        canCheckIn:
+          type: boolean
+          description: 当前 Actions 是否允许直接执行 habit.checkIn / habit.increment；timed 习惯恒为 false（请使用 habit.startTimer）。
+        canStartTimer:
+          type: boolean
+          description: 当前是否允许对该计时习惯发起 habit.startTimer（timed 习惯支持同日多次计时，仅当前无进行中计时器时为 true）。
+        buttonText:
+          type: string
+          description: 服务端建议按钮文案（如 开始 / 进行中 / 已暂停 / ＋1 / 完成打卡 / 再记录一次 / 今日已完成）。
+        streak:
+          type: object
+          required: [completedStreak, effectiveSteps, bonusPoints, effectiveKarmaPoints]
+          properties:
+            completedStreak:
+              type: integer
+              minimum: 0
+            effectiveSteps:
+              type: integer
+              minimum: 0
+            bonusPoints:
+              type: integer
+              minimum: 0
+            effectiveKarmaPoints:
+              type: integer
+        todayCheckInIds:
+          type: array
+          items:
+            type: string
+        activeTimer:
+          oneOf:
+            - $ref: '#/components/schemas/ActionActiveTimer'
+            - type: 'null'
+
+    PlanProgressSummary:
+      type: object
+      required: [planId, name, totalHabits, completedHabits, overallPercent]
+      properties:
+        planId:
+          type: string
+        name:
+          type: string
+        totalHabits:
+          type: integer
+          minimum: 0
+        completedHabits:
+          type: integer
+          minimum: 0
+        overallPercent:
+          type: integer
+          minimum: 0
+          maximum: 100
+
+    CheckInRecord:
+      type: object
+      required: [id, habitId, occurredAt, karmaPoints, tagIds]
+      properties:
+        id:
+          type: string
+        habitId:
+          type: string
+        occurredAt:
+          type: string
+          format: date-time
+        karmaPoints:
+          type: integer
+        note:
+          type: string
+          nullable: true
+        tagIds:
+          type: array
+          items:
+            type: string
+
+    KarmaSummary:
+      type: object
+      required: [total, today]
+      properties:
+        total:
+          type: integer
+        today:
+          type: integer
+
+    ActionFeedback:
+      type: object
+      required: [level, title, message, undoable]
+      properties:
+        level:
+          type: string
+          enum: [success, info, warning]
+        title:
+          type: string
+        message:
+          type: string
+        karmaDelta:
+          type: integer
+          nullable: true
+        undoable:
+          type: boolean
+        undoExecutionId:
+          type: string
+          nullable: true
+
+    ActionExecuteRequest:
+      type: object
+      required: [actionId]
+      properties:
+        actionId:
+          type: string
+          enum:
+            - habit.listToday
+            - habit.getProgress
+            - habit.checkIn
+            - habit.increment
+            - habit.undoCheckIn
+            - timer.listActive
+            - habit.startTimer
+            - event.startTimer
+            - timer.finish
+            - timer.pause
+            - timer.resume
+            - timer.postpone
+            - timer.cancel
+            - event.create
+            - event.listToday
+            - event.delete
+            - transaction.create
+            - transaction.listToday
+            - tag.list
+            - stats.summary
+        version:
+          type: integer
+          minimum: 1
+          default: 1
+        idempotencyKey:
+          type: string
+          pattern: '^[A-Za-z0-9._:-]{8,64}$'
+          description: mutation 类动作必填（也可通过 `Idempotency-Key` 请求头传递）。
+        input:
+          type: object
+          default: {}
+          description: 具体动作的输入参数，按各动作 `inputSchema` 校验。
+        context:
+          type: object
+          properties:
+            timezone:
+              type: string
+              example: Asia/Shanghai
+              description: 标准 IANA 时区，优先级低于 `input.timezone`，高于主体默认时区。
+            clientRequestId:
+              type: string
+              maxLength: 64
+
+    ActionExecuteResultData:
+      type: object
+      required:
+        - executionId
+        - actionId
+        - version
+        - kind
+        - status
+        - idempotentReplay
+        - revision
+        - result
+        - feedback
+        - executedAt
+      properties:
+        executionId:
+          type: string
+          nullable: true
+          description: mutation 类动作返回持久化执行 ID（`act_exec_<uuid>`）；query 类动作为 `null`。
+        actionId:
+          type: string
+        version:
+          type: integer
+        kind:
+          type: string
+          enum: [query, mutation]
+        status:
+          type: string
+          enum: [succeeded, applied, replayed]
+        idempotentReplay:
+          type: boolean
+        revision:
+          type: integer
+        result:
+          type: object
+        feedback:
+          $ref: '#/components/schemas/ActionFeedback'
+        executedAt:
+          type: string
+          format: date-time
+
+    ActionExecutionRecord:
+      type: object
+      required:
+        - executionId
+        - actionId
+        - version
+        - actorType
+        - source
+        - status
+        - revision
+        - undoable
+        - result
+        - feedback
+        - createdAt
+        - expiresAt
+      properties:
+        executionId:
+          type: string
+        actionId:
+          type: string
+        version:
+          type: integer
+        actorType:
+          type: string
+          enum: [user, device]
+        source:
+          type: string
+          enum: [web, native-app, device]
+        status:
+          type: string
+          enum: [applied, undone]
+        revision:
+          type: integer
+        undoable:
+          type: boolean
+        undoneAt:
+          type: string
+          format: date-time
+          nullable: true
+        undoneByExecutionId:
+          type: string
+          nullable: true
+        result:
+          type: object
+        feedback:
+          $ref: '#/components/schemas/ActionFeedback'
+        createdAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+
+    ListTodayActionResult:
+      type: object
+      required:
+        - serverTime
+        - dateKey
+        - timezone
+        - tzOffsetMinutes
+        - revision
+        - karma
+        - activePlanId
+        - plans
+        - planProgress
+        - habits
+        - paging
+        - activeTimers
+      properties:
+        serverTime:
+          type: string
+          format: date-time
+        dateKey:
+          type: string
+        timezone:
+          type: string
+        tzOffsetMinutes:
+          type: integer
+        revision:
+          type: integer
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+        activePlanId:
+          type: string
+        plans:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              schedule:
+                $ref: '#/components/schemas/HabitSchedule'
+        planProgress:
+          oneOf:
+            - $ref: '#/components/schemas/PlanProgressSummary'
+            - type: 'null'
+        habits:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionTodayHabit'
+        paging:
+          type: object
+          required: [total, offset, limit, hasMore, nextOffset]
+          properties:
+            total:
+              type: integer
+            offset:
+              type: integer
+            limit:
+              type: integer
+            hasMore:
+              type: boolean
+            nextOffset:
+              type: integer
+              nullable: true
+        activeTimers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionActiveTimer'
+
+    GetProgressActionResult:
+      type: object
+      required:
+        - serverTime
+        - dateKey
+        - timezone
+        - tzOffsetMinutes
+        - revision
+        - habit
+        - planSummary
+        - karma
+      properties:
+        serverTime:
+          type: string
+          format: date-time
+        dateKey:
+          type: string
+        timezone:
+          type: string
+        tzOffsetMinutes:
+          type: integer
+        revision:
+          type: integer
+        habit:
+          $ref: '#/components/schemas/ActionTodayHabit'
+        planSummary:
+          oneOf:
+            - $ref: '#/components/schemas/PlanProgressSummary'
+            - type: 'null'
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+
+    CheckInActionResult:
+      type: object
+      required: [checkIn, habitProgress, karma]
+      properties:
+        checkIn:
+          $ref: '#/components/schemas/CheckInRecord'
+        habitProgress:
+          $ref: '#/components/schemas/ActionTodayHabit'
+          description: 首次执行与幂等重放均必填（重放时返回首次落盘的历史快照）。
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+
+    IncrementActionResult:
+      type: object
+      required: [delta, checkIns, habitProgress, karma]
+      properties:
+        delta:
+          type: integer
+          minimum: 1
+          maximum: 20
+        checkIns:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckInRecord'
+        habitProgress:
+          $ref: '#/components/schemas/ActionTodayHabit'
+          description: 首次执行与幂等重放均必填（重放时返回首次落盘的历史快照）。
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+
+    UndoCheckInActionResult:
+      type: object
+      required: [deletedCheckInId, habitId, karmaDelta, habitProgress, karma]
+      properties:
+        deletedCheckInId:
+          type: string
+        habitId:
+          type: string
+        karmaDelta:
+          type: integer
+        habitProgress:
+          oneOf:
+            - $ref: '#/components/schemas/ActionTodayHabit'
+            - type: 'null'
+          description: 对应习惯已归档或已删除时为 null。
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+
+    ActionUndoRequest:
+      type: object
+      properties:
+        idempotencyKey:
+          type: string
+          pattern: '^[A-Za-z0-9._:-]{8,64}$'
+          description: 可选（强烈建议固件/离线客户端必传，也可通过 Idempotency-Key 头传递）；传入时支持 30 天幂等重放，不传时超时重试将返回 409。
+        timezone:
+          type: string
+          example: Asia/Shanghai
+
+    ActionUndoResultData:
+      type: object
+      required:
+        - executionId
+        - targetExecutionId
+        - status
+        - idempotentReplay
+        - revision
+        - deletedCheckInIds
+        - karmaDelta
+        - karma
+        - feedback
+        - executedAt
+      properties:
+        executionId:
+          type: string
+        targetExecutionId:
+          type: string
+        status:
+          type: string
+          enum: [applied, replayed]
+        idempotentReplay:
+          type: boolean
+        revision:
+          type: integer
+        deletedCheckInIds:
+          type: array
+          items:
+            type: string
+        karmaDelta:
+          type: integer
+        karma:
+          $ref: '#/components/schemas/KarmaSummary'
+        feedback:
+          $ref: '#/components/schemas/ActionFeedback'
+        executedAt:
+          type: string
+          format: date-time
+
+paths:
+  /api/actions:
+    get:
+      summary: 获取当前调用方有权执行的已注册动作目录
+      description: 要求有效认证，并严格按当前主体的逻辑 Scope 过滤，仅返回当前调用方有权执行的动作子集（最小暴露原则）。
+      security:
+        - UserSession: []
+        - DeviceBearer: []
+      responses:
+        '200':
+          description: 动作目录
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    type: object
+                    required: [apiVersion, actions]
+                    properties:
+                      apiVersion:
+                        type: string
+                        example: kl-a01.v1
+                      actions:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ActionDescriptor'
+        '401':
+          description: 未登录或设备凭证无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 缺少 `actions:read` 权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/actions/{id}:
+    get:
+      summary: 获取单个动作定义与 Schema
+      description: 要求有效认证且当前主体具备该动作所需的全部 Scope，否则返回 `403 / 40300`。
+      security:
+        - UserSession: []
+        - DeviceBearer: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: habit.checkIn
+      responses:
+        '200':
+          description: 动作元数据
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    type: object
+                    required: [apiVersion, action]
+                    properties:
+                      apiVersion:
+                        type: string
+                        example: kl-a01.v1
+                      action:
+                        $ref: '#/components/schemas/ActionDescriptor'
+        '404':
+          description: 动作不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/actions/execute:
+    post:
+      summary: 统一执行指定动作
+      description: >
+        按“动作查找 → 版本校验 → 身份与权限校验 → 输入校验 → 幂等判断 → 调用业务服务 →
+        记录执行结果 → 返回结构化反馈”统一管线执行。
+      security:
+        - UserSession: []
+        - DeviceBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionExecuteRequest'
+      responses:
+        '200':
+          description: 查询成功或变更动作幂等重放成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    $ref: '#/components/schemas/ActionExecuteResultData'
+        '201':
+          description: 变更动作首次执行并提交成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    $ref: '#/components/schemas/ActionExecuteResultData'
+        '400':
+          description: 参数、版本、时区、幂等键或离线时间窗校验失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证或凭证失效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 设备或主体缺少所需 Scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 动作、习惯或打卡记录不存在（含跨账号隔离返回）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 幂等键冲突、习惯类型不兼容或普通习惯当日已完成打卡
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: 触发限流（附 Retry-After 头及 data.retryAfter 秒数）
+          headers:
+            Retry-After:
+              description: 建议退避等待的秒数（正整数）
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/actions/executions/{id}:
+    get:
+      summary: 查询当前账号下的变更执行记录
+      security:
+        - UserSession: []
+        - DeviceBearer: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: act_exec_2d6b4c8a-0f1d-4d6e-9c10-1234567890ab
+      responses:
+        '200':
+          description: 执行记录详情
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    $ref: '#/components/schemas/ActionExecutionRecord'
+        '404':
+          description: 记录不存在、已过期或不属于当前账号
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/actions/executions/{id}/undo:
+    post:
+      summary: 精准撤销指定的可撤销执行记录
+      security:
+        - UserSession: []
+        - DeviceBearer: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionUndoRequest'
+      responses:
+        '200':
+          description: 撤销成功或幂等重放成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code:
+                    type: integer
+                    example: 0
+                  msg:
+                    type: string
+                    example: ok
+                  data:
+                    $ref: '#/components/schemas/ActionUndoResultData'
+        '403':
+          description: 缺少 `actions:habit:write` 权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 执行记录不存在或不属于当前账号
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 执行记录不可撤销、已撤销、目标记录已不存在或幂等键冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

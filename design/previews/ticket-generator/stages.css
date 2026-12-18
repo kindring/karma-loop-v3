@@ -1,0 +1,13 @@
+.preview-toolbar { position: fixed; z-index: 60; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; font: 12px/1.4 system-ui, sans-serif; }
+.preview-toolbar > div { display: flex; gap: 4px; padding: 3px; border-radius: 7px; background: rgb(255 255 255 / .88); }
+.preview-toolbar button, .preview-toolbar select { border: 0; border-radius: 5px; background: transparent; padding: 5px 7px; color: #30363a; cursor: pointer; }
+.preview-toolbar button[aria-pressed="true"] { background: #e4e9e8; font-weight: 700; }
+:root[data-preview-narrow="true"] .record-detail-shadow { width: 288px; }
+
+:root[data-preview-stage="wireframe"], :root[data-preview-stage="type"] { --color-page: #e8e8e8; --color-card: #fff; --color-accent: #555; --color-accent-strong: #333; --color-accent-soft: #eee; --color-text-primary: #333; --color-text-secondary: #666; --color-border: #aaa; }
+:root[data-preview-stage="wireframe"] .record-detail-paper, :root[data-preview-stage="type"] .record-detail-paper { background-color: #fff; background-image: none; }
+:root[data-preview-stage="wireframe"] .record-detail-paper *, :root[data-preview-stage="wireframe"] .record-detail-paper { color: transparent !important; }
+:root[data-preview-stage="wireframe"] .record-ticket-ornament, :root[data-preview-stage="wireframe"] .record-ticket-ornament * { color: #666 !important; opacity: 1; }
+:root[data-preview-stage="wireframe"] .record-detail-paper [aria-hidden="true"]:not(.record-ticket-ornament) { opacity: 0; }
+:root[data-preview-stage="type"] .record-detail-paper [aria-hidden="true"]:not(.record-ticket-ornament), :root[data-preview-stage="paper"] .record-detail-paper [aria-hidden="true"]:not(.record-ticket-ornament) { opacity: 0; }
+:root[data-preview-stage="paper"] .record-detail-paper { background-image: url('/journal_card_assets/08-paper-grain-tile.svg'); }

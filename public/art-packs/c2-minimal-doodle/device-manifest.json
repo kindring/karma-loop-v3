@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "packId": "c2-minimal-doodle",
+  "packName": "绒边蜡笔手账（P0 24/24 全齐 + 20 P1）",
+  "version": "1.1.0-chunky44",
+  "format": "png",
+  "alpha": true,
+  "sizes": [
+    48,
+    64,
+    96
+  ],
+  "iconCount": 44,
+  "generatedAt": "2026-12-14T04:08:23.126Z",
+  "icons": {
+    "life.alarm_clock": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-alarm-clock.png",
+            "bytes": 3684,
+            "sha256": "96829438a700bd82e80bf31771ce9a3c2645217ecb3987507a5e60bfa4668d9b"
+          },
+          "64": {
+            "path": "device-png/64/life-alarm-clock.png",
+            "bytes": 5665,
+            "sha256": "13186c585fc947bcf12351dfd7f49b5964aa647047f8be24a0469ca33ac4167a"
+          },
+          "96": {
+            "path": "device-png/96/life-alarm-clock.png",
+            "bytes": 10569,
+            "sha256": "6e058c4cdd3302e53356fdb871f8c12c41ccc81eb53e345a71164b99413443ba"
+          }
+        }
+      }
+    },
+    "life.guitar_note": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-guitar-note.png",
+            "bytes": 2705,
+            "sha256": "3e310eb6a5e31907ba5b893d9558a0daedbeef5a2c920a17f9530778459eb09b"
+          },
+          "64": {
+            "path": "device-png/64/life-guitar-note.png",
+            "bytes": 4098,
+            "sha256": "4643a9161f5d95120c6d5a9a46f998ea9c5f0473a445dd8d941ac5899db6536e"
+          },
+          "96": {
+            "path": "device-png/96/life-guitar-note.png",
+            "bytes": 7824,
+            "sha256": "e8f0d1f72e764200ae52655072e7281f70ec1ab9235265f59d1829d6a867ffc6"
+          }
+        }
+      }
+    },
+    "life.laptop_desk": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-laptop-desk.png",
+            "bytes": 2743,
+            "sha256": "e9b33fc099de5fb991234e15224d3f8546c4f4765c70c881cb0b2f9cb6f531e5"
+          },
+          "64": {
+            "path": "device-png/64/life-laptop-desk.png",
+            "bytes": 4361,
+            "sha256": "ed0ccab525587231b30231bc57cacfe68fe4b2d149582f38a7258d46ce4e86c8"
+          },
+          "96": {
+            "path": "device-png/96/life-laptop-desk.png",
+            "bytes": 8903,
+            "sha256": "53538623d76b535885afa073133175cf8edb18ee28b490841c2a65c98ed3766e"
+          }
+        }
+      }
+    },
+    "life.toothbrush": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-toothbrush.png",
+            "bytes": 2812,
+            "sha256": "47663f68148eae8fcb2bbd80a3ab99d9cf548e68ab683dd0935d2ec4958bcca7"
+          },
+          "64": {
+            "path": "device-png/64/life-toothbrush.png",
+            "bytes": 4046,
+            "sha256": "e34822807d584364390474fb15dedf9becc9377a6d1e5c8faa418e32121c3678"
+          },
+          "96": {
+            "path": "device-png/96/life-toothbrush.png",
+            "bytes": 7323,
+            "sha256": "d57ae4892bc846078def11e69d7efa2c619d6c3e650293c764e7fd530b12246c"
+          }
+        }
+      }
+    },
+    "life.journal_heart": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-journal-heart.png",
+            "bytes": 2715,
+            "sha256": "93c03dcf3be94147c76944039f68d81349c60a682e261d56ef4af3abe117f031"
+          },
+          "64": {
+            "path": "device-png/64/life-journal-heart.png",
+            "bytes": 4147,
+            "sha256": "afe6f87fcb0c8af483acb909db659a1c09e90fea4073ac1646a4f6aa2e0e0af5"
+          },
+          "96": {
+            "path": "device-png/96/life-journal-heart.png",
+            "bytes": 8514,
+            "sha256": "7c0eddb418213c7abe1275ba5b7e5cd6a3d6134f74802caf9e08430f6087a2b9"
+          }
+        }
+      }
+    },
+    "life.letter_envelope": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-letter-envelope.png",
+            "bytes": 2880,
+            "sha256": "666808c9d11d41f0883dffae4e4f60a812c2ddf85c1724854175ab4c5d542ce8"
+          },
+          "64": {
+            "path": "device-png/64/life-letter-envelope.png",
+            "bytes": 4435,
+            "sha256": "c366ba72aae3fed72592f80ace0c1c9f801fffe43c1e6a2fde91616b722abb4b"
+          },
+          "96": {
+            "path": "device-png/96/life-letter-envelope.png",
+            "bytes": 8685,
+            "sha256": "2195de419b8484de1441c52b5635cf8424fffeba7ea60097f55422346ee262dd"
+          }
+        }
+      }
+    },
+    "life.receipt_book": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-receipt-book.png",
+            "bytes": 2889,
+            "sha256": "19e0551696381c989429530c4c5131597c48f9022500d4c0c587033a912bebf9"
+          },
+          "64": {
+            "path": "device-png/64/life-receipt-book.png",
+            "bytes": 4655,
+            "sha256": "743d66ff01cf95c46f5fdace47a71d12cc53b78ba1f6b129738e5c091a43a61e"
+          },
+          "96": {
+            "path": "device-png/96/life-receipt-book.png",
+            "bytes": 8815,
+            "sha256": "f5c1388ca71bce3a9cd078b08e4bdb239a450d021177642ed8a23ff810ed2113"
+          }
+        }
+      }
+    },
+    "life.bicycle": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-bicycle.png",
+            "bytes": 4220,
+            "sha256": "93fc356f451bf499ede3436f3b2b20eceec572ec7a518f11b80a983c3e6e1d98"
+          },
+          "64": {
+            "path": "device-png/64/life-bicycle.png",
+            "bytes": 6729,
+            "sha256": "ed27ba7a539b10e4f13283f33cb371dc5f5f7ec3f9d7f5c1bf1f73f2e1f1018b"
+          },
+          "96": {
+            "path": "device-png/96/life-bicycle.png",
+            "bytes": 12896,
+            "sha256": "beca2acaabbcc8e3c513e95d5dc7ad981486e6d27f8cb17d1fb68809e455863f"
+          }
+        }
+      }
+    },
+    "life.broom_tidy": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-broom-tidy.png",
+            "bytes": 2487,
+            "sha256": "96bce490b8d7390be87602841402907d77f05b964afc160291479c95811f95cc"
+          },
+          "64": {
+            "path": "device-png/64/life-broom-tidy.png",
+            "bytes": 3798,
+            "sha256": "5879799c131243d68eeb6e4dd2b3a83e9ff9deb3700965a8d91529467ae54ea6"
+          },
+          "96": {
+            "path": "device-png/96/life-broom-tidy.png",
+            "bytes": 7059,
+            "sha256": "da620781eeea7752951d7a31f7eeb756f115722c2000c2cdd4bcfe0f9b978f75"
+          }
+        }
+      }
+    },
+    "life.camera_film": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-camera-film.png",
+            "bytes": 3964,
+            "sha256": "2709466a642316ccbf04eb734ba5866925a4f7414f86d0b36d6f1c115f65cc6a"
+          },
+          "64": {
+            "path": "device-png/64/life-camera-film.png",
+            "bytes": 6332,
+            "sha256": "d041d08871cf4c8f2ff631c3f95d43bbe5d98281f3c1c9e9ff1e402864f88324"
+          },
+          "96": {
+            "path": "device-png/96/life-camera-film.png",
+            "bytes": 12715,
+            "sha256": "0814e8445644da738a868f310eed6d427943f1f176f8a0d48fbca3f1b752f7f2"
+          }
+        }
+      }
+    },
+    "life.coffee_drip": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-coffee-drip.png",
+            "bytes": 2935,
+            "sha256": "f66068fa032323e708c09791e0e9ae5546159bb64a97316ce1a3e0d8abbed79c"
+          },
+          "64": {
+            "path": "device-png/64/life-coffee-drip.png",
+            "bytes": 4540,
+            "sha256": "4fda9174ac9dedcffff0bb1b8117beeddc6db2fc78d5c395241f480af7078d40"
+          },
+          "96": {
+            "path": "device-png/96/life-coffee-drip.png",
+            "bytes": 8502,
+            "sha256": "499ff7aa67e1ebd4114db7fad8d4a39084de7376e296969f222f9dae075a95bc"
+          }
+        }
+      }
+    },
+    "life.cooking_pot": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-cooking-pot.png",
+            "bytes": 3469,
+            "sha256": "d155a5a443e18a8afe34ec9f2d2ae721820ca56e48d4319c26457d36c575f4fe"
+          },
+          "64": {
+            "path": "device-png/64/life-cooking-pot.png",
+            "bytes": 5473,
+            "sha256": "07a4332ce5ce5a462790379ac5bbd002ad3e8a6a1633b9409005899837c9126a"
+          },
+          "96": {
+            "path": "device-png/96/life-cooking-pot.png",
+            "bytes": 10385,
+            "sha256": "5f4fb8a09a83bdddc8cfd58809e8cc43428e52730967f1103b813432af0206fc"
+          }
+        }
+      }
+    },
+    "life.dumbbell": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-dumbbell.png",
+            "bytes": 3579,
+            "sha256": "cced215216a7cc936bcafa147e15e19a116dc11c017b855bd1f375fd89875c53"
+          },
+          "64": {
+            "path": "device-png/64/life-dumbbell.png",
+            "bytes": 5615,
+            "sha256": "fbabd726ff4708ad3fd53c040d627d35b288324b24440478381c70c9f94053ae"
+          },
+          "96": {
+            "path": "device-png/96/life-dumbbell.png",
+            "bytes": 10556,
+            "sha256": "d995bf6ed0670eff36124047ed2dfb02fc2bfe03e1fa9c957f1a2007387965ad"
+          }
+        }
+      }
+    },
+    "life.gift_parcel": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-gift-parcel.png",
+            "bytes": 3696,
+            "sha256": "332a94472c9470767c3eadc8c0cbebce4d61c97f16228ce1f4e049f4a2dac29c"
+          },
+          "64": {
+            "path": "device-png/64/life-gift-parcel.png",
+            "bytes": 5757,
+            "sha256": "ef3ad73e5ffe224a9ba32beeb0ec4e74898f5414225a4daa162bb76d0b0b397a"
+          },
+          "96": {
+            "path": "device-png/96/life-gift-parcel.png",
+            "bytes": 11274,
+            "sha256": "8caa6242f074e922e7e499e39000373cdf5e60795ac328985f7ff8706950176d"
+          }
+        }
+      }
+    },
+    "life.headphones_study": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-headphones-study.png",
+            "bytes": 4144,
+            "sha256": "fd199908880792fdd43fdeb966862c0f5c54d0e68e12c63be8eb8237a7220266"
+          },
+          "64": {
+            "path": "device-png/64/life-headphones-study.png",
+            "bytes": 6410,
+            "sha256": "c4dd5fea406f1e09393f2190e6eab5493df89271ac429e4c888fde35eaeef364"
+          },
+          "96": {
+            "path": "device-png/96/life-headphones-study.png",
+            "bytes": 12082,
+            "sha256": "0b648860a6765202354f896ce592543e5e4d0b380d1ae01406fbd8fbb9320983"
+          }
+        }
+      }
+    },
+    "life.healthy_bowl": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-healthy-bowl.png",
+            "bytes": 4355,
+            "sha256": "058d1f55ffab4a264e23c17f568d5d8c6ad023120427773d628979f018da8ca6"
+          },
+          "64": {
+            "path": "device-png/64/life-healthy-bowl.png",
+            "bytes": 6874,
+            "sha256": "cd2d8b20e8aaacd83aa0762ce497f297b1b6fd9e94d4d044e8d7fb7724a80ec5"
+          },
+          "96": {
+            "path": "device-png/96/life-healthy-bowl.png",
+            "bytes": 13297,
+            "sha256": "2d1c2aa792c6430c50d9be49e267d435ea57ac06a75f782643c950333f13504c"
+          }
+        }
+      }
+    },
+    "life.paintbrush": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-paintbrush.png",
+            "bytes": 4290,
+            "sha256": "067fc56a6a1a94bb38579a38facabfbc60c659f4d961402326bc0a180c181579"
+          },
+          "64": {
+            "path": "device-png/64/life-paintbrush.png",
+            "bytes": 6783,
+            "sha256": "7ab99cae75079b701d4d845d5475bd40c27ee755bc56feb1469b22062199777a"
+          },
+          "96": {
+            "path": "device-png/96/life-paintbrush.png",
+            "bytes": 12753,
+            "sha256": "a3eeeb084d214f839a5daffb6b7c6c0612718f2b12a47fdfadd93f22ddab00bc"
+          }
+        }
+      }
+    },
+    "life.piggy_jar": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-piggy-jar.png",
+            "bytes": 3363,
+            "sha256": "4d411ae9155d963c349a49c7f0d9d60f62cb165c942e759acc9aa0843e9c8391"
+          },
+          "64": {
+            "path": "device-png/64/life-piggy-jar.png",
+            "bytes": 5302,
+            "sha256": "628df3b4507b61b0edbc65ca5a18c49b976876742863199702b77d84ac67ccd3"
+          },
+          "96": {
+            "path": "device-png/96/life-piggy-jar.png",
+            "bytes": 10412,
+            "sha256": "0f3ef251e282b2584858ccbc8524e7e45c2e255057c88e5840fb71b870000adc"
+          }
+        }
+      }
+    },
+    "life.potted_plant": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-potted-plant.png",
+            "bytes": 3344,
+            "sha256": "979a9907600b9b6bd4b3d6202dd636fc7fb7a01acbfd526c5e195a4d202b2e9c"
+          },
+          "64": {
+            "path": "device-png/64/life-potted-plant.png",
+            "bytes": 5262,
+            "sha256": "6502f1f337e90c907ab2f751d94056ea10b1b47f8bb2a8fc3a2d54e520022f5c"
+          },
+          "96": {
+            "path": "device-png/96/life-potted-plant.png",
+            "bytes": 10109,
+            "sha256": "2558540a5a898f01732424d387a1808f2da444a6b5cf5ea3b090c915f43abcf4"
+          }
+        }
+      }
+    },
+    "life.watering_can": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-watering-can.png",
+            "bytes": 3560,
+            "sha256": "da15f27a67348564c3b92edfc57b0e26c1eacbd11e3b4c24318363a959df7430"
+          },
+          "64": {
+            "path": "device-png/64/life-watering-can.png",
+            "bytes": 5532,
+            "sha256": "fd7077c65a8b4d03ec1844f098373465ed5ce241b2926b62a3c536ab72207433"
+          },
+          "96": {
+            "path": "device-png/96/life-watering-can.png",
+            "bytes": 10446,
+            "sha256": "554f0c0180a6685e50d2107003bf5c6e68bd8d3c216070e9ff072ab0a55fe0be"
+          }
+        }
+      }
+    },
+    "life.yoga_mat": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-yoga-mat.png",
+            "bytes": 2898,
+            "sha256": "45f1a5b0aa9b81e95501549261884ab06ad5fa84a22787a59f20d3024c173859"
+          },
+          "64": {
+            "path": "device-png/64/life-yoga-mat.png",
+            "bytes": 4604,
+            "sha256": "8b0c87bdceee9d4a56dc62bf6dfe62c87c700fa60b25a1fd45f6181cee9c56e2"
+          },
+          "96": {
+            "path": "device-png/96/life-yoga-mat.png",
+            "bytes": 8730,
+            "sha256": "89eb4397b653be1479c64df244bafc9cfc81cdef167baf73c98357ed94014da5"
+          }
+        }
+      }
+    },
+    "life.book_open": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-book-open.png",
+            "bytes": 2910,
+            "sha256": "b465425b4875499b3bcea0984d2e3c5fa91436a82ed83800e2e633e2c428e2e4"
+          },
+          "64": {
+            "path": "device-png/64/life-book-open.png",
+            "bytes": 4486,
+            "sha256": "f30f50f76e30a046018ecf72fea1357feafd844054ce560bf0c4980d881680aa"
+          },
+          "96": {
+            "path": "device-png/96/life-book-open.png",
+            "bytes": 8661,
+            "sha256": "01ffc635f9786f08eedb44ed96963bce6121a80cfc8163385bd10c79e7efc7a6"
+          }
+        }
+      }
+    },
+    "life.notebook_pen": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-notebook-pen.png",
+            "bytes": 3535,
+            "sha256": "f72dd0b1fdbbae0f3ea8b4f188e95da8e748126587a77bf54dc4a576eda3b232"
+          },
+          "64": {
+            "path": "device-png/64/life-notebook-pen.png",
+            "bytes": 5387,
+            "sha256": "2b6337f1a5ce1481496391530366251831fb6408d711f47198fe09136190c1e2"
+          },
+          "96": {
+            "path": "device-png/96/life-notebook-pen.png",
+            "bytes": 10385,
+            "sha256": "684a67a42a1ff81993bdb40776ee9bcc196b029f5ba19f3fa2b82eb79f365f4a"
+          }
+        }
+      }
+    },
+    "life.flashcards": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-flashcards.png",
+            "bytes": 3402,
+            "sha256": "e75d50aa05b23fcdd48848af2f64ef2637974050ec427e9e312fd9d80bdad016"
+          },
+          "64": {
+            "path": "device-png/64/life-flashcards.png",
+            "bytes": 5281,
+            "sha256": "dde9ff2badd3a8f88d1c6e500bb866b8d6b3a9523f9108acf1938d68839cb8cd"
+          },
+          "96": {
+            "path": "device-png/96/life-flashcards.png",
+            "bytes": 9843,
+            "sha256": "adf778b400299dd094815d407716b0ae023dfd6bdbeaa1ea7996024f204048d9"
+          }
+        }
+      }
+    },
+    "life.water_glass": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-water-glass.png",
+            "bytes": 3248,
+            "sha256": "4981f7d0a58a60df4bee8bbc70b9686fe21385cc9e078546c8dcbd71abffac04"
+          },
+          "64": {
+            "path": "device-png/64/life-water-glass.png",
+            "bytes": 4949,
+            "sha256": "b62e5884cd7fda873ea6cf5d6fa944357a0c3022bb6a92ed3ace39193ec5b3b7"
+          },
+          "96": {
+            "path": "device-png/96/life-water-glass.png",
+            "bytes": 9497,
+            "sha256": "7f76f0e189007bf9c78ad8c6e03836b0d0bce59b8d9ef834b6994086eeaba52b"
+          }
+        }
+      }
+    },
+    "life.apple_fruit": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-apple-fruit.png",
+            "bytes": 3553,
+            "sha256": "e4a1ce2483f2be9f93d959c9d42b41740234e24980ce541ca55532b2b71f5d34"
+          },
+          "64": {
+            "path": "device-png/64/life-apple-fruit.png",
+            "bytes": 5545,
+            "sha256": "59c6459bee935b63c663a240ff8452b83eb82d4616be2cc904f69cb2fd592893"
+          },
+          "96": {
+            "path": "device-png/96/life-apple-fruit.png",
+            "bytes": 10562,
+            "sha256": "2e34ff6746648e015f676a4ac31bef792fb05cb4246fff4ffa2ba6e22e64b123"
+          }
+        }
+      }
+    },
+    "life.sneaker": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-sneaker.png",
+            "bytes": 2868,
+            "sha256": "4af07d8397ba7eb72f4bd5ad2d35cd39902abbf38c3fafda6f4bc537fc0bfffa"
+          },
+          "64": {
+            "path": "device-png/64/life-sneaker.png",
+            "bytes": 4444,
+            "sha256": "c61122fd8dc12596e5e5a570cc6a306b26bdd41e8ccfd533cc60bd382d02bebf"
+          },
+          "96": {
+            "path": "device-png/96/life-sneaker.png",
+            "bytes": 8322,
+            "sha256": "db19a41d1d2ab6958c84bab9199a90db47cfeebb6640b910753383a00f80830c"
+          }
+        }
+      }
+    },
+    "life.lamp_warm": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-lamp-warm.png",
+            "bytes": 3043,
+            "sha256": "6205d56016b37ca2dd9908be4a263a77348564bf5eca9751540bbe5d7296bd46"
+          },
+          "64": {
+            "path": "device-png/64/life-lamp-warm.png",
+            "bytes": 4574,
+            "sha256": "471f1f82728a58ce616c9471dfa393b4d13ed3f18d376e7410f2d8f526a7b1ed"
+          },
+          "96": {
+            "path": "device-png/96/life-lamp-warm.png",
+            "bytes": 8435,
+            "sha256": "3def52e1ec687f36c1da640c5792c313c80cbb60ab7aaefa4e81078f6a1bc51d"
+          }
+        }
+      }
+    },
+    "life.tomato_timer": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-tomato-timer.png",
+            "bytes": 3729,
+            "sha256": "ecdd6658ff9e684553106e10ccab9f4348b7fcd12eeed58542def1e6e90a0737"
+          },
+          "64": {
+            "path": "device-png/64/life-tomato-timer.png",
+            "bytes": 5906,
+            "sha256": "a2f5dfef296a852c53e1c689b6302992bf60617466bbf6f917d59080b7adaeaa"
+          },
+          "96": {
+            "path": "device-png/96/life-tomato-timer.png",
+            "bytes": 11459,
+            "sha256": "f6229a8ccff4804c98e247725e727407576343d1b5da9f0728c79c8bf21bdf29"
+          }
+        }
+      }
+    },
+    "life.meditation_leaf": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-meditation-leaf.png",
+            "bytes": 3494,
+            "sha256": "c1e169bc2256024b105f860a84d3ea43406c7821719247ceec8cc8552c648f86"
+          },
+          "64": {
+            "path": "device-png/64/life-meditation-leaf.png",
+            "bytes": 5408,
+            "sha256": "c04157d90820bd059142dd7170863dd34d28339185d030f46268ab9282be64e0"
+          },
+          "96": {
+            "path": "device-png/96/life-meditation-leaf.png",
+            "bytes": 9924,
+            "sha256": "fb3f85a13624e92a40564c772e4edfa564f216a2e514027bfaf55f1f03ec8626"
+          }
+        }
+      }
+    },
+    "life.paw_pet": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-paw-pet.png",
+            "bytes": 3758,
+            "sha256": "a336021b179ecb9565d370d854503b150940dbe3e6506b4be67c37c413e0f983"
+          },
+          "64": {
+            "path": "device-png/64/life-paw-pet.png",
+            "bytes": 5791,
+            "sha256": "f5c6b36ebedc26ceda43c78df02888a28081e39f0de2effb101049ed403401fa"
+          },
+          "96": {
+            "path": "device-png/96/life-paw-pet.png",
+            "bytes": 10963,
+            "sha256": "58f50ced6d854e46c3d6dd2304dd653362d3eca4bf3f71f216969317a8ee7c85"
+          }
+        }
+      }
+    },
+    "life.briefcase": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-briefcase.png",
+            "bytes": 3664,
+            "sha256": "6142e52a82ef428f78f509981be2f746f470249165caaed3cc569c5dfdc8680e"
+          },
+          "64": {
+            "path": "device-png/64/life-briefcase.png",
+            "bytes": 5860,
+            "sha256": "c7230545739f8964e287cf9dd2bf81398e55d792cfcd75144f235d2c6be84309"
+          },
+          "96": {
+            "path": "device-png/96/life-briefcase.png",
+            "bytes": 11674,
+            "sha256": "696fa6540e287a5ff13aebb205e83e4645c6d5d56d8b7bc883daae26304b5b96"
+          }
+        }
+      }
+    },
+    "life.incense_candle": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-incense-candle.png",
+            "bytes": 3363,
+            "sha256": "8f04e2ebd316ac160126230970dee56bba8792e29a2965bbde85227a4a7a9ba5"
+          },
+          "64": {
+            "path": "device-png/64/life-incense-candle.png",
+            "bytes": 5386,
+            "sha256": "5169ace05bfd862d2beb518cad53865b14f06e9c5653549130e85fd96073d44f"
+          },
+          "96": {
+            "path": "device-png/96/life-incense-candle.png",
+            "bytes": 10265,
+            "sha256": "078c974dc9da863abaafcca2aa4d7ba2352c67cddf3746763d9d4d62b5c0b538"
+          }
+        }
+      }
+    },
+    "life.no_screen": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-no-screen.png",
+            "bytes": 3359,
+            "sha256": "7cae8df95b78958c9c01b5caf27928dc456fe13b0e102fd83292bf75875c0a24"
+          },
+          "64": {
+            "path": "device-png/64/life-no-screen.png",
+            "bytes": 5387,
+            "sha256": "c5635bd0ae1f42606a92f3171e54b42c4d4a83dfa459c1336f2bab4ca4a86749"
+          },
+          "96": {
+            "path": "device-png/96/life-no-screen.png",
+            "bytes": 10425,
+            "sha256": "5287274231efd911cfdcf21cf32caf29ba5582f7aab06eaf8de4328c55472209"
+          }
+        }
+      }
+    },
+    "life.tea_cup": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-tea-cup.png",
+            "bytes": 3714,
+            "sha256": "9057109db6c62d1351c623890db0dd48f6053df1722ac0cf3e14f6822c8d5c99"
+          },
+          "64": {
+            "path": "device-png/64/life-tea-cup.png",
+            "bytes": 5661,
+            "sha256": "e60211e688e427c51390b53128cd0a0a52fe278374e7822b84b97be2bb0fcd55"
+          },
+          "96": {
+            "path": "device-png/96/life-tea-cup.png",
+            "bytes": 10870,
+            "sha256": "f685d1f009780fe91a73fb5eb842a1ed1ce15a422debc251d8f708546b14205d"
+          }
+        }
+      }
+    },
+    "life.pillow_cloud": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-pillow-cloud.png",
+            "bytes": 3520,
+            "sha256": "d340d9a6b1e062b48c4563d5c0c0d99de0d174c6388a57618d3c38cb3ec91b20"
+          },
+          "64": {
+            "path": "device-png/64/life-pillow-cloud.png",
+            "bytes": 5464,
+            "sha256": "e12576ef0505400ac41d586f97d0904fa087f97776c4f7f2853e8a0a3ab495c6"
+          },
+          "96": {
+            "path": "device-png/96/life-pillow-cloud.png",
+            "bytes": 10451,
+            "sha256": "22e4adcb94cb38f80623dd2fcd8e6ee4146c7d8e43b26830b212190e662bf35d"
+          }
+        }
+      }
+    },
+    "life.hot_bath": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-hot-bath.png",
+            "bytes": 3479,
+            "sha256": "386f53d44d863e33ed361ff967cd603a7c6d9a7860e69c2e7cdbd02967f8dd13"
+          },
+          "64": {
+            "path": "device-png/64/life-hot-bath.png",
+            "bytes": 5324,
+            "sha256": "4e3769e8b21ddaefe5eec5e675f57adfb292e23d7f86c70d54f08c7b1cbafca0"
+          },
+          "96": {
+            "path": "device-png/96/life-hot-bath.png",
+            "bytes": 10064,
+            "sha256": "1c772ffb893508174c738ac2fad216b88e87d7d8d1ae953de89d4d192c8a1459"
+          }
+        }
+      }
+    },
+    "life.laundry_basket": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-laundry-basket.png",
+            "bytes": 4276,
+            "sha256": "59d739009a025cda1c6929281f2e61511304aa487495f6e94266f91a7232bfea"
+          },
+          "64": {
+            "path": "device-png/64/life-laundry-basket.png",
+            "bytes": 6768,
+            "sha256": "d8f18ba885ef196eabddcd7ef22fa35e1857e672911e284334c6812eb2d538b0"
+          },
+          "96": {
+            "path": "device-png/96/life-laundry-basket.png",
+            "bytes": 13022,
+            "sha256": "38ea09aa6f8abff98ee0659f347c24013c2ca7eb48e41d9f4bb1ceb1c2ba0cb8"
+          }
+        }
+      }
+    },
+    "life.two_mugs": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-two-mugs.png",
+            "bytes": 3494,
+            "sha256": "9e61af230467585d9370d843cb2a19230b03d9adf12f3c697926f5f9a1f5913e"
+          },
+          "64": {
+            "path": "device-png/64/life-two-mugs.png",
+            "bytes": 5438,
+            "sha256": "24169814c75f09dab09eb83e465266f635470bc20a6140a3be617b1371b0f91d"
+          },
+          "96": {
+            "path": "device-png/96/life-two-mugs.png",
+            "bytes": 10338,
+            "sha256": "601dc7eee1f3fe23c99938689292d4d6503cc025fe048d5d83c1bdc8785937be"
+          }
+        }
+      }
+    },
+    "life.sprout_seed": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-sprout-seed.png",
+            "bytes": 3821,
+            "sha256": "da1143b22629bec4fe4136b246b4c20f45f0b4467c059d469f9eb8cb1bc3e8a6"
+          },
+          "64": {
+            "path": "device-png/64/life-sprout-seed.png",
+            "bytes": 5989,
+            "sha256": "3da558bc44a24179c78f7bdb263f76a341818a92213dc0f97d094a1d9b15da38"
+          },
+          "96": {
+            "path": "device-png/96/life-sprout-seed.png",
+            "bytes": 11404,
+            "sha256": "0804db8431114e4be242b31be460878b18f8bc5e5dae5a7b65cd23507f94128f"
+          }
+        }
+      }
+    },
+    "life.fountain_pen": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-fountain-pen.png",
+            "bytes": 4094,
+            "sha256": "e799e1fc0a0155eea76a68639d522455b68abdf530f7e59b8ac06eb1dd80e949"
+          },
+          "64": {
+            "path": "device-png/64/life-fountain-pen.png",
+            "bytes": 6390,
+            "sha256": "92578dc1fa1f1264f0424068e91c58492d3087106bc011481cd7a80a18bd61b2"
+          },
+          "96": {
+            "path": "device-png/96/life-fountain-pen.png",
+            "bytes": 12328,
+            "sha256": "929596f61e82c6c69fe75ff9abee36fe96516b6bba31ee2ee29a1b35b549ed31"
+          }
+        }
+      }
+    },
+    "life.vitamin_bottle": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-vitamin-bottle.png",
+            "bytes": 3731,
+            "sha256": "8adcffb16a957efa1f338284ba2cdd484cbba86fd28e5f5fec2a13954c99bdab"
+          },
+          "64": {
+            "path": "device-png/64/life-vitamin-bottle.png",
+            "bytes": 5967,
+            "sha256": "0b32fd2605d2ab3c28ba84137a4c4038775123848e7887d7eb25359adfa94aa0"
+          },
+          "96": {
+            "path": "device-png/96/life-vitamin-bottle.png",
+            "bytes": 11793,
+            "sha256": "442f0c5618c1dcee825a4af9f590386c5adbb8147b0140a61d68c70d384210a2"
+          }
+        }
+      }
+    },
+    "life.desk_tray": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-desk-tray.png",
+            "bytes": 3834,
+            "sha256": "a796320e3e7b145aca13a7967a981abe5b5e39bf36c9793051b93fb7b46ee645"
+          },
+          "64": {
+            "path": "device-png/64/life-desk-tray.png",
+            "bytes": 6043,
+            "sha256": "e3c433bff051a598814cdc4f0ed79eef40f04a54c92b49b62a4ceed83e980ebf"
+          },
+          "96": {
+            "path": "device-png/96/life-desk-tray.png",
+            "bytes": 11765,
+            "sha256": "29a19b9f92b6a7608b933f26b4282f29dbed009e750edd3cf86746a9a3ec8b91"
+          }
+        }
+      }
+    },
+    "life.lunch_box": {
+      "variants": {
+        "default": {
+          "48": {
+            "path": "device-png/48/life-lunch-box.png",
+            "bytes": 3798,
+            "sha256": "1d4e8b9259d1ec94bb0902cf256d597dd316b08607009c1ac768a748a9ea667a"
+          },
+          "64": {
+            "path": "device-png/64/life-lunch-box.png",
+            "bytes": 5958,
+            "sha256": "4f74a126c4157268f827974fde6172ab583316f08dfff854ee94ddcc93fb6940"
+          },
+          "96": {
+            "path": "device-png/96/life-lunch-box.png",
+            "bytes": 11505,
+            "sha256": "53bbe97a444f1f930dce2e0dcabcf6d7383f673ec90e1787f889001654c013a9"
+          }
+        }
+      }
+    }
+  }
+}

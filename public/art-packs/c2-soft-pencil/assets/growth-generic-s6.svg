@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <circle cx="64" cy="62" r="52" fill="#fff4cf" opacity="0.88"/>
+      <circle cx="64" cy="62" r="52" fill="url(#hl)"/>
+      <path d="M38 74h52l-2.2 7.5H40.2L38 74Z" fill="#eba77d"/>
+      <path d="M42 81.5h44l-5 25c-.8 3.8-3.4 5.5-7 5.5H54c-3.6 0-6.2-1.7-7-5.5l-5-25Z" fill="#e0966b"/>
+      <path d="M42 81.5h44l-5 25c-.8 3.8-3.4 5.5-7 5.5H54c-3.6 0-6.2-1.7-7-5.5l-5-25Z" fill="url(#hl)"/>
+      <!-- Rich leaves -->
+      <path d="M64 73c-20-2-32-13-30-26 17 0 28 9 30 26Z" fill="#88c77a"/>
+      <path d="M64 70c3-17 15-27 31-26-2 16-13 25-31 26Z" fill="#b1de9a"/>
+      <!-- Radiant full bloom flower -->
+      <g transform="translate(64 38)">
+        <circle cx="0" cy="-14" r="9.5" fill="#ffad92"/>
+        <circle cx="13" cy="-5" r="9.5" fill="#ffbe9f"/>
+        <circle cx="8" cy="11" r="9.5" fill="#ffad92"/>
+        <circle cx="-8" cy="11" r="9.5" fill="#ffbe9f"/>
+        <circle cx="-13" cy="-5" r="9.5" fill="#ffad92"/>
+        <circle cx="0" cy="0" r="10.5" fill="#ffd55f"/>
+        <circle cx="0" cy="0" r="10.5" fill="url(#hl)"/>
+      </g>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M38.5 74.5h50.5l-1.8 6.8H40.8" stroke="#a86747" stroke-width="2.3"/>
+      <path d="M42.5 82l4.8 24.2c.8 3.6 3.2 5.3 6.8 5.3h19.8c3.6 0 6-1.7 6.8-5.3l4.4-21.8" stroke="#a86747" stroke-width="2.4"/>
+      <path d="M64 74V50" stroke="#558255" stroke-width="2.4"/>
+      <circle cx="64" cy="38" r="10.2" stroke="#b88332" stroke-width="2.1"/>
+      <path d="M55 24a9 9 0 0 1 18 0M78 30a9 9 0 0 1 2 15M48 45a9 9 0 0 1 2-15" stroke="#c06b57" stroke-width="2.1"/>
+      <path d="M24 34v7m-3.5-3.5h7M102 26v7m-3.5-3.5h7M106 54v5m-2.5-2.5h5" stroke="#e4a24a" stroke-width="2.2"/>
+    </g>
+</svg>

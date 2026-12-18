@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="72" rx="45" ry="37" fill="#fde5dc"/>
+      <ellipse cx="64" cy="72" rx="45" ry="37" fill="url(#hl)"/>
+      <rect x="32" y="54" width="64" height="46" rx="8" fill="#f3d2a4" transform="translate(1 0.8)"/>
+      <rect x="32" y="54" width="64" height="46" rx="8" fill="url(#hl)"/>
+      <rect x="28" y="43" width="72" height="15" rx="6" fill="#fae2be"/>
+      <rect x="58.4" y="43" width="11.2" height="57.6" rx="3" fill="#f7967d"/>
+      <rect x="32" y="72" width="64" height="9.6" fill="#f7967d" opacity="0.82"/>
+      <path d="M64 43.6c-9-13-23-12-22-3 1 6.4 11 7 22 3Z" fill="#f7967d"/>
+      <path d="M64 43.6c9-13 23-12 22-3-1 6.4-11 7-22 3Z" fill="#ffad94"/>
+      <path d="M68 43c6-11 14-16.4 21.6-16-1.6 8.8-9 14.8-21.6 16Z" fill="#92cc82"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M32.4 58.4v34.8a7.6 7.6 0 0 0 7.6 7.6h48a7.6 7.6 0 0 0 7.6-7.6V59" stroke="#a86747" stroke-width="2.5"/>
+      <path d="M28.8 50.8V48a5.2 5.2 0 0 1 5.2-5.2h59.6a5.2 5.2 0 0 1 5.2 5.2v4.4a5.2 5.2 0 0 1-5.2 5.2H35" stroke="#a86747" stroke-width="2.4"/>
+      <path d="M63 43.2c-8-11.6-21-11-20.4-2.8.8 5.6 10 6.4 20.4 2.8ZM65 43.2c8-11.6 21-11 20.4-2.8-.8 5.6-10 6.4-20.4 2.8Z" stroke="#b8634d" stroke-width="2.2"/>
+    </g>
+</svg>

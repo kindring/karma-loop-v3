@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Frame Preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 18px 16px 24px;
+        background: #ece9e2;
+        font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+        color: #2c3530;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid #d8d3c9;
+      }
+      .badge-ok { color: #2d7350; }
+      .badge-err { color: #b65d54; }
+      .device {
+        border-radius: 26px;
+        padding: 8px;
+        background: #ffffff;
+        border: 1px solid #d5d0c6;
+        box-shadow: 0 12px 28px rgba(37, 48, 42, 0.12);
+      }
+      iframe {
+        display: block;
+        border: 0;
+        border-radius: 18px;
+        background: #f4f5f0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="meta">
+      <span id="label" class="badge"></span>
+      <span id="overflow" class="badge">检测布局中…</span>
+    </div>
+    <div class="device">
+      <iframe id="frame" title="移动端预览"></iframe>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search)
+      const w = Number(params.get('w') || 375)
+      const h = Number(params.get('h') || 812)
+      const target = params.get('target') || 'view=today&theme=classic-green&stroke=hand&paper=grain&icon=sticker&feedback=illustration'
+      const title = params.get('title') || `Mobile ${w}×${h}`
+      document.getElementById('label').textContent = `${title} · ${w}×${h}px`
+      const frame = document.getElementById('frame')
+      frame.style.width = `${w}px`
+      frame.style.height = `${h}px`
+      frame.src = `./index.html?${target}`
+      frame.addEventListener('load', () => {
+        setTimeout(() => {
+          try {
+            const doc = frame.contentDocument
+            const win = frame.contentWindow
+            const sw = doc.documentElement.scrollWidth
+            const iw = win.innerWidth
+            const ok = sw <= iw
+            const el = document.getElementById('overflow')
+            el.textContent = ok
+              ? `无横向溢出 (${sw}px / ${iw}px)`
+              : `存在横向溢出 (${sw}px > ${iw}px)`
+            el.className = `badge ${ok ? 'badge-ok' : 'badge-err'}`
+          } catch (e) {
+            document.getElementById('overflow').textContent = '无法读取 iframe 宽度'
+          }
+        }, 700)
+      })
+    </script>
+  </body>
+</html>

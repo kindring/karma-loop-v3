@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="70" rx="45" ry="36" fill="#d6ecfd"/>
+      <ellipse cx="64" cy="70" rx="45" ry="36" fill="url(#hl)"/>
+      <path d="M37 34h54l-6 66c-.8 5-4 8-9 8H52c-5 0-8.2-3-9-8l-6-66Z" fill="#ffffff"/>
+      <path d="M40 58c12 5 36-4 48 0l-3.6 40c-.6 4-3.4 6.8-7.6 6.8H51.2c-4.2 0-7-2.8-7.6-6.8L40 58Z" fill="#83c4f5" transform="translate(0.8 0.5)"/>
+      <path d="M40 58c12 5 36-4 48 0l-3.6 40c-.6 4-3.4 6.8-7.6 6.8H51.2c-4.2 0-7-2.8-7.6-6.8L40 58Z" fill="url(#hl)"/>
+      <circle cx="75" cy="74" r="13.5" fill="#ffd45e"/>
+      <circle cx="75" cy="74" r="8.5" fill="#fff4c9"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M37.5 35l5.6 64c.8 5 4 8 9 8h24c5 0 8.2-3 9-8l5.2-54" stroke="#5382a8" stroke-width="2.5"/>
+      <path d="M38 34.5h34" stroke="#79a5c7" stroke-width="1.9"/>
+      <path d="M41 58.5c12 4.5 34-4.2 46 0" stroke="#79a5c7" stroke-width="1.8"/>
+      <circle cx="75" cy="74" r="13" stroke="#c7953c" stroke-width="1.8" stroke-dasharray="28 6"/>
+      <path d="M48 46l2.2 34" stroke="#ffffff" stroke-width="3.8" opacity="0.9"/>
+    </g>
+</svg>

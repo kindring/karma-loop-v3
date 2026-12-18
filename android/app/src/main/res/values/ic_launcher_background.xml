@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FFF1DC</color>
+    <color name="karma_splash_bg">#F4F5F0</color>
+    <color name="colorPrimary">#5E7D68</color>
+    <color name="colorPrimaryDark">#3F5F4A</color>
+    <color name="colorAccent">#5E7D68</color>
+</resources>

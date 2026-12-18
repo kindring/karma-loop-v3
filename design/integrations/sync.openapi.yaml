@@ -1,0 +1,230 @@
+openapi: 3.1.0
+info:
+  title: Karma Loop Sync API (KL-S01)
+  version: 1.0.0-stage1b
+  description: >
+    Lightweight multi-device invalidation and cursor polling contracts for Karma Loop v3.
+    SSE (/api/sync/events) is strictly a data-invalidation notification channel;
+    Cursor (/api/sync/cursor) is a read-only, cache-backed lightweight state check for constrained devices.
+    All business reads/writes remain on HTTP Actions API and Data Diff API.
+
+servers:
+  - url: http://192.168.2.5:4273
+    description: NAS Staging (LAN)
+
+components:
+  securitySchemes:
+    UserSessionCookie:
+      type: apiKey
+      in: cookie
+      name: kl_session
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: User native session Bearer token or Device Token (kl_dev_*, requires device:read)
+  schemas:
+    SyncCursorData:
+      type: object
+      required:
+        - revision
+        - dateKey
+        - timezone
+        - dayStartHour
+        - activeTimersCount
+        - pendingAutoSettleCount
+        - nextAutoEndAt
+        - timersStateHash
+      properties:
+        revision:
+          type: integer
+          minimum: 0
+        dateKey:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+        timezone:
+          type: string
+          example: Asia/Shanghai
+        dayStartHour:
+          type: integer
+          minimum: 0
+          maximum: 23
+        activeTimersCount:
+          type: integer
+          minimum: 0
+          description: Timers currently running or paused and not past autoEndAt.
+        pendingAutoSettleCount:
+          type: integer
+          minimum: 0
+          description: Non-paused timers whose autoEndAt <= nowMs awaiting lazy settlement (Cursor never writes).
+        nextAutoEndAt:
+          type: [string, 'null']
+          format: date-time
+          description: Earliest autoEndAt among running (non-paused) timers, or null.
+        timersStateHash:
+          type: string
+          description: Deterministic 12-char hex digest of active & pending-auto-settle timer states.
+    SyncCursorResponse:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+          enum: [0]
+        msg:
+          type: string
+          example: ok
+        data:
+          $ref: '#/components/schemas/SyncCursorData'
+    SseConnectedPayload:
+      type: object
+      required: [revision]
+      properties:
+        revision:
+          type: integer
+          minimum: 0
+    SseSyncEventPayload:
+      type: object
+      required: [revision, changedDomains]
+      properties:
+        revision:
+          type: integer
+          minimum: 0
+        changedDomains:
+          type: array
+          items:
+            type: string
+          description: Open list of invalidated domains (e.g. timer, habit, event, transaction, vision, karma, tag, shop, settings, all).
+    ApiError:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+
+paths:
+  /api/sync/cursor:
+    get:
+      summary: Read lightweight sync cursor with multi-dimensional ETag
+      description: >
+        Read-only endpoint backed by an in-memory LRU summary cache. On cache hit, reads only
+        account_data.revision without parsing account_data.payload. ETag excludes serverTime
+        so unchanged state reliably returns 304 Not Modified (empty body; HTTP/TLS headers still apply).
+      security:
+        - UserSessionCookie: []
+        - BearerAuth: []
+      parameters:
+        - name: timezone
+          in: query
+          required: false
+          schema:
+            type: string
+          description: IANA timezone (defaults to device bound timezone or Asia/Shanghai).
+        - name: dayStartHour
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 23
+            default: 0
+        - name: If-None-Match
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current cursor state
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: Weak ETag covering revision, dateKey, timezone, dayStartHour, custom habit boundaries, and timersStateHash.
+            Cache-Control:
+              schema:
+                type: string
+                example: private, no-cache
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncCursorResponse'
+        '304':
+          description: Not Modified (empty response body; state unchanged)
+        '400':
+          description: Invalid timezone or dayStartHour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Unauthenticated (uniform error; does not leak account existence)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: Device token lacks device:read scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/sync/events:
+    get:
+      summary: Subscribe to account-isolated SSE invalidation stream
+      description: >
+        Server-Sent Events stream delivering lightweight invalidation notifications after SQLite COMMIT.
+        Emits `event: connected` immediately with current revision, `event: sync` on subsequent writes,
+        and `: ping` heartbeat comments every 25s. Enforces per-user limit (10, FIFO eviction),
+        configurable global limit (default 150, returns 503 + Retry-After), and 64 KiB slow-client drop.
+      security:
+        - UserSessionCookie: []
+        - BearerAuth: []
+      parameters:
+        - name: Last-Event-ID
+          in: header
+          required: false
+          schema:
+            type: string
+          description: Advisory last seen revision; if behind server revision, an immediate `sync` event is emitted.
+        - name: sinceRevision
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+          description: Optional fallback query param when Last-Event-ID header cannot be set.
+      responses:
+        '200':
+          description: text/event-stream invalidation feed
+          headers:
+            X-Accel-Buffering:
+              schema:
+                type: string
+                example: 'no'
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: Global SSE connection limit reached or server shutting down
+          headers:
+            Retry-After:
+              schema:
+                type: string
+                example: '5'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'

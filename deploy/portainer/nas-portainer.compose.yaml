@@ -1,0 +1,27 @@
+# Karma Loop 远程运维中心 — UGREEN NAS 端 Portainer Server（独立编排）
+# 安全约束：
+# 1. 与现有 NAS Karma Loop 现网容器完全独立，不触碰 X:\docker\karma-loop。
+# 2. 仅开放 HTTPS 管理口 9443，严禁通过路由器端口转发、FRP 或公网反代暴露 9443。
+# 3. 首次启动后请在 5 分钟内打开 https://<NAS内网IP>:9443 完成管理员账号初始化。
+
+services:
+  portainer:
+    image: portainer/portainer-ce:${PORTAINER_VERSION:-2.45.4-alpine}
+    container_name: karma-ops-portainer
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      # 与远程云服务器 Portainer Agent 保持一致的共享认证密钥
+      AGENT_SECRET: ${AGENT_SECRET:?请在 .env 中配置至少 32 位随机 AGENT_SECRET}
+    ports:
+      # 如需更严格隔离，可将 PORTAINER_BIND_HOST 设为 NAS 局域网 IP 或 Tailscale IP
+      - "${PORTAINER_BIND_HOST:-0.0.0.0}:${PORTAINER_HTTPS_PORT:-9443}:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - "${PORTAINER_DATA_DIR:-./portainer-data}:/data"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

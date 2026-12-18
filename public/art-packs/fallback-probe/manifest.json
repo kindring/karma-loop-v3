@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "packId": "fallback-probe",
+  "name": "缺失与断链回退验证包",
+  "version": "0.1.0-probe",
+  "author": "Karma Loop QA",
+  "style": "QA 回退探针",
+  "description": "仅含 1 阶成长占位与 1 条故意指向 404 的损坏路径，用于验证默认包回退、无默认包功能图标回退以及运行时 <img> onError 兜底。",
+  "assets": {
+    "growth.generic": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "仅保留 Stage 1，Stage 2–6 触发回退",
+      "stages": {
+        "1": "assets/growth-generic-s1.svg"
+      }
+    },
+    "status.completed": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "note": "故意指向不存在的 404 文件，验证运行时 onError 自动回退功能图标",
+      "src": "assets/broken-404-probe.svg"
+    }
+  }
+}

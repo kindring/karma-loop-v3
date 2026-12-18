@@ -1,0 +1,48 @@
+# Karma Loop — UGREEN NAS 独立恢复演练环境（按需启动，绝不接触生产库）
+# 用法：
+# 1. 将待验证的备份快照解压为 ./data/karma-loop.sqlite（权限匹配 KARMA_UID:KARMA_GID）。
+# 2. 在 UGOS Docker 导入本项目启动，访问 http://<NAS-IP>:4373 核对历史数据。
+# 3. 演练结束后直接停止并清理本目录临时副本即可。
+
+services:
+  karma-loop-restore:
+    image: ${KARMA_IMAGE:-karma-loop}:${KARMA_IMAGE_VERSION:-v0.1.0-staging}
+    container_name: ${KARMA_CONTAINER_NAME:-karma-loop-restore}
+    restart: "no"
+    init: true
+    stop_grace_period: 15s
+    user: "${KARMA_UID:-1000}:${KARMA_GID:-1000}"
+    env_file:
+      - path: ${KARMA_ENV_FILE:-.env}
+        required: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      KARMA_DATA_FILE: /app/data/karma-loop.sqlite
+      KARMA_BACKUP_DIR: /app/backups
+      KARMA_BACKUP_INTERVAL_MINUTES: "0"
+      KARMA_IMAGE_VERSION: ${KARMA_IMAGE_VERSION:-v0.1.0-staging}
+    ports:
+      # 默认 4373，仅限局域网恢复演练
+      - "${KARMA_BIND_HOST:-0.0.0.0}:${KARMA_HOST_PORT:-4373}:4173"
+    volumes:
+      - "${KARMA_DATA_DIR:-./data}:/app/data"
+      - "${KARMA_BACKUP_HOST_DIR:-./backups}:/app/backups"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,17 @@
+:root {
+  --sd-bg: #f8f6f2;
+  --sd-surface: #fff;
+  --sd-ink: #383632;
+  --sd-muted: #69655e;
+  --sd-border: #e5dfd6;
+  --sd-yellow: #f6ca83;
+  --sd-pink: #f5b8bf;
+  --sd-green: #dce8be;
+  --sd-blue: #cde2f3;
+  --sd-purple: #ddd3ea;
+  --sd-oat: #f1dec8;
+  --sd-radius: 16px;
+  --sd-space: 4px;
+  --sd-target: 44px;
+  --sd-font: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}

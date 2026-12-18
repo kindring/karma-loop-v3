@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "packId": "c2-minimal-doodle",
+  "name": "绒边蜡笔手账（P0 24/24 全齐 + 20 P1）",
+  "version": "1.1.0-chunky44",
+  "author": "Karma Loop Studio",
+  "style": "绒边软蜡笔极简 2D 扁平手账（无圆底托）",
+  "description": "圆润胖乎乎的极简 2D 手账图标风格：纯平柔和马卡龙粉彩填色、毛绒绒的同色系粗蜡笔轮廓、零黑线、零复杂投影，在 24px 列表尺寸下极度治愈清爽。",
+  "isDefault": false,
+  "assets": {
+    "life.alarm_clock": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-alarm-clock.png）",
+      "src": "assets/life-alarm-clock.webp"
+    },
+    "life.guitar_note": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-guitar-note.png）",
+      "src": "assets/life-guitar-note.webp"
+    },
+    "life.laptop_desk": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-laptop-desk.png）",
+      "src": "assets/life-laptop-desk.webp"
+    },
+    "life.toothbrush": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-toothbrush.png）",
+      "src": "assets/life-toothbrush.webp"
+    },
+    "life.journal_heart": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-journal-heart.png）",
+      "src": "assets/life-journal-heart.webp"
+    },
+    "life.letter_envelope": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-letter-envelope.png）",
+      "src": "assets/life-letter-envelope.webp"
+    },
+    "life.receipt_book": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-receipt-book.png）",
+      "src": "assets/life-receipt-book.webp"
+    },
+    "life.bicycle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-bicycle.png）",
+      "src": "assets/life-bicycle.webp"
+    },
+    "life.broom_tidy": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-broom-tidy.png）",
+      "src": "assets/life-broom-tidy.webp"
+    },
+    "life.camera_film": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-camera-film.png）",
+      "src": "assets/life-camera-film.webp"
+    },
+    "life.coffee_drip": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-coffee-drip.png）",
+      "src": "assets/life-coffee-drip.webp"
+    },
+    "life.cooking_pot": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-cooking-pot.png）",
+      "src": "assets/life-cooking-pot.webp"
+    },
+    "life.dumbbell": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-dumbbell.png）",
+      "src": "assets/life-dumbbell.webp"
+    },
+    "life.gift_parcel": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-gift-parcel.png）",
+      "src": "assets/life-gift-parcel.webp"
+    },
+    "life.headphones_study": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-headphones-study.png）",
+      "src": "assets/life-headphones-study.webp"
+    },
+    "life.healthy_bowl": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-healthy-bowl.png）",
+      "src": "assets/life-healthy-bowl.webp"
+    },
+    "life.paintbrush": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-paintbrush.png）",
+      "src": "assets/life-paintbrush.webp"
+    },
+    "life.piggy_jar": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-piggy-jar.png）",
+      "src": "assets/life-piggy-jar.webp"
+    },
+    "life.potted_plant": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-potted-plant.png）",
+      "src": "assets/life-potted-plant.webp"
+    },
+    "life.watering_can": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-watering-can.png）",
+      "src": "assets/life-watering-can.webp"
+    },
+    "life.yoga_mat": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-yoga-mat.png）",
+      "src": "assets/life-yoga-mat.webp"
+    },
+    "life.book_open": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-book-open.png）",
+      "src": "assets/life-book-open.webp"
+    },
+    "life.notebook_pen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-notebook-pen.png）",
+      "src": "assets/life-notebook-pen.webp"
+    },
+    "life.flashcards": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-flashcards.png）",
+      "src": "assets/life-flashcards.webp"
+    },
+    "life.water_glass": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-water-glass.png）",
+      "src": "assets/life-water-glass.webp"
+    },
+    "life.apple_fruit": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-apple-fruit.png）",
+      "src": "assets/life-apple-fruit.webp"
+    },
+    "life.sneaker": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-sneaker.png）",
+      "src": "assets/life-sneaker.webp"
+    },
+    "life.lamp_warm": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-lamp-warm.png）",
+      "src": "assets/life-lamp-warm.webp"
+    },
+    "life.tomato_timer": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-tomato-timer.png）",
+      "src": "assets/life-tomato-timer.webp"
+    },
+    "life.meditation_leaf": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-meditation-leaf.png）",
+      "src": "assets/life-meditation-leaf.webp"
+    },
+    "life.paw_pet": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-paw-pet.png）",
+      "src": "assets/life-paw-pet.webp"
+    },
+    "life.briefcase": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-briefcase.png）",
+      "src": "assets/life-briefcase.webp"
+    },
+    "life.incense_candle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-incense-candle.png）",
+      "src": "assets/life-incense-candle.webp"
+    },
+    "life.no_screen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-no-screen.png）",
+      "src": "assets/life-no-screen.webp"
+    },
+    "life.tea_cup": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-tea-cup.png）",
+      "src": "assets/life-tea-cup.webp"
+    },
+    "life.pillow_cloud": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-pillow-cloud.png）",
+      "src": "assets/life-pillow-cloud.webp"
+    },
+    "life.hot_bath": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-hot-bath.png）",
+      "src": "assets/life-hot-bath.webp"
+    },
+    "life.laundry_basket": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-laundry-basket.png）",
+      "src": "assets/life-laundry-basket.webp"
+    },
+    "life.two_mugs": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-two-mugs.png）",
+      "src": "assets/life-two-mugs.webp"
+    },
+    "life.sprout_seed": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-sprout-seed.png）",
+      "src": "assets/life-sprout-seed.webp"
+    },
+    "life.fountain_pen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-fountain-pen.png）",
+      "src": "assets/life-fountain-pen.webp"
+    },
+    "life.vitamin_bottle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-vitamin-bottle.png）",
+      "src": "assets/life-vitamin-bottle.webp"
+    },
+    "life.desk_tray": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-desk-tray.png）",
+      "src": "assets/life-desk-tray.webp"
+    },
+    "life.lunch_box": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "绒边蜡笔极简正式图（512px 透明 WebP；1024px 原图归档于 art-source/c2-minimal-doodle/raw/life-lunch-box.png）",
+      "src": "assets/life-lunch-box.webp"
+    }
+  }
+}

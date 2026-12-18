@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="drink" viewBox="0 0 72 72">
+    <path d="M20 24h32l-3.5 35a5 5 0 0 1-5 4h-15a5 5 0 0 1-5-4L20 24Z" fill="currentColor" opacity=".1"/>
+    <path d="M20 24h32l-3.5 35a5 5 0 0 1-5 4h-15a5 5 0 0 1-5-4L20 24ZM17 24h38M36 25l5-19m0 0h10"/>
+    <path d="M25 39c7 3 15 3 22 0" opacity=".55"/>
+    <circle cx="29" cy="52" r="2.5" fill="currentColor" stroke="none"/><circle cx="37" cy="55" r="2.5" fill="currentColor" stroke="none"/><circle cx="44" cy="50" r="2.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="film" viewBox="0 0 72 72">
+    <path d="M13 28h47v32H13z" fill="currentColor" opacity=".1"/>
+    <path d="M13 28h47v32H13zM13 28l-5-13 47-12 5 13-47 12ZM17 12l9 12m6-16 9 12M47 5l9 12"/>
+    <path d="m32 37 15 8-15 8V37Z" fill="currentColor" opacity=".55"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 72 72">
+    <path d="M36 18c-8-6-17-6-28-3v42c11-3 20-3 28 3 8-6 17-6 28-3V15c-11-3-20-3-28 3Z" fill="currentColor" opacity=".08"/>
+    <path d="M36 18c-8-6-17-6-28-3v42c11-3 20-3 28 3 8-6 17-6 28-3V15c-11-3-20-3-28 3ZM36 18v42M15 25c6-1 11 0 16 2m-16 7c6-1 11 0 16 2m10-9c5-2 10-3 16-2m-16 11c5-2 10-3 16-2"/>
+    <path d="M52 13v18l5-4 5 3V15" fill="currentColor" opacity=".32"/>
+  </symbol>
+  <symbol id="travel" viewBox="0 0 72 72">
+    <circle cx="53" cy="15" r="6" fill="currentColor" opacity=".35" stroke="none"/>
+    <path d="m4 56 19-28 11 15 9-12 25 25H4Z" fill="currentColor" opacity=".1"/>
+    <path d="m4 56 19-28 11 15 9-12 25 25H4ZM14 56l9-14 9 14m11-25 9 11M4 56h64"/>
+    <path d="M42 62c8-7 11-10 21-11" opacity=".55"/>
+  </symbol>
+  <symbol id="gift" viewBox="0 0 72 72">
+    <path d="M13 29h46v34H13z" fill="currentColor" opacity=".1"/>
+    <path d="M13 29h46v34H13zM9 22h54v9H9zM36 22v41M36 21c-18-1-20-14-12-15 7-1 12 15 12 15Zm0 0c18-1 20-14 12-15-7-1-12 15-12 15Z"/>
+  </symbol>
+</svg>

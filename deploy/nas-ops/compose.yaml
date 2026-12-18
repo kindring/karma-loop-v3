@@ -1,0 +1,179 @@
+# Karma Loop — UGREEN NAS 统一运维与测试项目（单项目双热更新版）
+# 参考原 karma-loop 项目的本地目录挂载思路，一个 compose.yaml 同时运行：
+#   1. karma-loop-staging（默认端口 4273）：NAS 本地测试版，挂 ./staging/app 与 ./staging/runtime，支持 pnpm deploy:staging 免重镜像秒级热更新
+#   2. karma-loop-manager（默认端口 4280）：NAS 备份、同步与 App 发版管理中心，挂 ./manager/app 与 ./manager/runtime，支持 pnpm deploy:manager 免重镜像秒级热更新
+#   3. karma-loop-restore（默认端口 4373，profiles: ["restore"]）：按需启动的离线恢复演练环境，默认不自启
+#
+# 安全与隔离约束：
+# - 与原现网 karma-loop（端口 6173）完全隔离，绝不触碰原目录
+# - 全部服务均以非 root (1000:1000) 运行，均不挂载 /var/run/docker.sock
+# - 数据、备份、配置、日志、归档、代码与热更新槽位各自独立目录持久化
+
+services:
+  karma-loop-staging:
+    image: ${STAGING_IMAGE:-karma-loop}:${STAGING_IMAGE_VERSION:-v0.1.2}
+    pull_policy: never
+    container_name: karma-loop-staging
+    command: ["node", "server/staging-supervisor.mjs"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    user: "${NAS_UID:-1000}:${NAS_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      KARMA_DATA_FILE: /app/data/karma-loop.sqlite
+      KARMA_BACKUP_DIR: /app/backups
+      KARMA_IMAGE_VERSION: ${STAGING_IMAGE_VERSION:-v0.1.2}
+      KARMA_SECURE_COOKIE: ${STAGING_SECURE_COOKIE:-0}
+      MAIL_PROVIDER: ${STAGING_MAIL_PROVIDER:-}
+      KARMA_BACKUP_INTERVAL_MINUTES: ${STAGING_BACKUP_INTERVAL_MINUTES:-60}
+      KARMA_BACKUP_MAX_CHAIN: ${STAGING_BACKUP_MAX_CHAIN:-12}
+      KARMA_BACKUP_API_TOKEN: ${STAGING_BACKUP_API_TOKEN:-}
+      KARMA_RELEASE_API_TOKEN: ${KARMA_RELEASE_API_TOKEN:-}
+      # 仅 Staging 开启轻量 Supervisor，生产环境严禁启用
+      KARMA_STAGING_HOT_RELOAD: "1"
+      KARMA_STAGING_RUNTIME_DIR: /app/staging-runtime
+    ports:
+      - "${NAS_BIND_HOST:-0.0.0.0}:${STAGING_HOST_PORT:-4273}:4173"
+    volumes:
+      # 本地程序目录挂载（参考 karma-loop 项目，容器仅提供 Node 24 与 node_modules 运行时）
+      - "./staging/app/server:/app/server:ro"
+      - "./staging/app/dist:/app/dist:ro"
+      - "./staging/runtime:/app/staging-runtime"
+      - "./staging/data:/app/data"
+      - "./staging/backups:/app/backups"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  karma-loop-manager:
+    # 直接复用 NAS 本地已导入的 karma-loop 镜像（Node 24 运行时），零额外镜像构建，靠下方本地目录挂载实现热更新
+    image: ${MANAGER_IMAGE:-karma-loop}:${MANAGER_VERSION:-v0.1.2}
+    pull_policy: never
+    container_name: karma-loop-manager
+    command: ["node", "src/manager-supervisor.mjs"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 10s
+    user: "${NAS_UID:-1000}:${NAS_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4280
+      MANAGER_CONFIG_DIR: /app/config
+      MANAGER_LOGS_DIR: /app/logs
+      MANAGER_ARCHIVES_DIR: /app/archives
+      MANAGER_APKS_DIR: /app/apks
+      MANAGER_PROGRAMS_DIR: /app/programs
+      MANAGER_IMAGES_DIR: /app/images
+      MANAGER_RUNTIME_DIR: /app/manager-runtime
+      MANAGER_SECRET: ${MANAGER_SECRET:-}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-}
+      MANAGER_SECURE_COOKIE: ${MANAGER_SECURE_COOKIE:-0}
+      KARMA_TARGET_URL: ${KARMA_TARGET_URL:-https://karma.kindring.cn}
+      KARMA_BACKUP_API_TOKEN: ${KARMA_BACKUP_API_TOKEN:-}
+      KARMA_RELEASE_API_TOKEN: ${KARMA_RELEASE_API_TOKEN:-}
+      MANAGER_AUTO_BACKUP: ${MANAGER_AUTO_BACKUP:-1}
+      MANAGER_INTERVAL_MINUTES: ${MANAGER_INTERVAL_MINUTES:-60}
+      # 启用“拉取最新/同步归档到本地测试版”及本地测试版版本管理（零 docker.sock）
+      STAGING_DATA_DIR: /app/staging-data
+      STAGING_RUNTIME_DIR: /app/staging-runtime
+      STAGING_HEALTH_URL: http://karma-loop-staging:4173
+    ports:
+      - "${NAS_BIND_HOST:-0.0.0.0}:${MANAGER_HOST_PORT:-4280}:4280"
+    volumes:
+      # 本地程序与热更新目录挂载（零第三方依赖，pnpm deploy:manager 秒级热更新）
+      - "./manager/app/src:/app/src:ro"
+      - "./manager/app/public:/app/public:ro"
+      - "./manager/runtime:/app/manager-runtime:ro"
+      - "./manager/config:/app/config"
+      - "./manager/logs:/app/logs"
+      - "./manager/archives:/app/archives"
+      - "./manager/apks:/app/apks"
+      - "./manager/programs:/app/programs"
+      - "../karma-loop-images:/app/images:ro"
+      - "./staging/data:/app/staging-data"
+      - "./staging/runtime:/app/staging-runtime"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4280/api/manager/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # 按需启动的恢复演练服务（默认不随项目启动；演练时用 --profile restore 启停）
+  karma-loop-restore:
+    image: ${STAGING_IMAGE:-karma-loop}:${STAGING_IMAGE_VERSION:-v0.1.2}
+    pull_policy: never
+    container_name: karma-loop-restore
+    profiles:
+      - restore
+    restart: "no"
+    init: true
+    stop_grace_period: 15s
+    user: "${NAS_UID:-1000}:${NAS_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      KARMA_DATA_FILE: /app/data/karma-loop.sqlite
+      KARMA_BACKUP_DIR: /app/backups
+      KARMA_BACKUP_INTERVAL_MINUTES: "0"
+      KARMA_SECURE_COOKIE: "0"
+      KARMA_IMAGE_VERSION: ${STAGING_IMAGE_VERSION:-v0.1.5}
+      MAIL_PROVIDER: ""
+    ports:
+      - "${NAS_BIND_HOST:-0.0.0.0}:${RESTORE_HOST_PORT:-4373}:4173"
+    volumes:
+      - "./restore/data:/app/data"
+      - "./restore/backups:/app/backups"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

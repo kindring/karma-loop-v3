@@ -1,0 +1,56 @@
+# Karma Loop — UGREEN NAS Staging 测试环境（支持前后端免重镜像快速更新）
+# 说明：
+# 1. 与现网 karma-loop 完全隔离，独立目录、独立卷、独立端口（默认 4273）。
+# 2. 仅限 Staging 使用：容器提供固定 Node 24 + 生产依赖运行环境，
+#    通过只读挂载 ./runtime:/app/staging-runtime:ro 接收前端 dist 与后端 server 快速更新。
+# 3. 不挂载 docker.sock、不依赖 SSH；数据(data)、备份(backups)与环境变量(.env)完全独立持久化。
+# 4. 云服务器 Production 严禁使用 staging-supervisor，生产请使用根目录 compose.yaml。
+
+services:
+  karma-loop-staging:
+    image: ${KARMA_IMAGE:-karma-loop}:${KARMA_IMAGE_VERSION:-v0.1.1-staging}
+    container_name: ${KARMA_CONTAINER_NAME:-karma-loop-staging}
+    command: ["node", "server/staging-supervisor.mjs"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    user: "${KARMA_UID:-1000}:${KARMA_GID:-1000}"
+    env_file:
+      - path: ${KARMA_ENV_FILE:-.env}
+        required: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      KARMA_DATA_FILE: /app/data/karma-loop.sqlite
+      KARMA_BACKUP_DIR: /app/backups
+      KARMA_IMAGE_VERSION: ${KARMA_IMAGE_VERSION:-v0.1.1-staging}
+      # 显式开启 Staging 轻量 Supervisor（生产环境禁止设置）
+      KARMA_STAGING_HOT_RELOAD: "1"
+      KARMA_STAGING_RUNTIME_DIR: /app/staging-runtime
+    ports:
+      # 局域网测试访问（默认 4273，不与现网 6173 冲突；请勿映射到公网）
+      - "${KARMA_BIND_HOST:-0.0.0.0}:${KARMA_HOST_PORT:-4273}:4173"
+    volumes:
+      # 必须使用 NAS 本地卷，且 data 与 backups 互不嵌套
+      - "${KARMA_DATA_DIR:-./data}:/app/data"
+      - "${KARMA_BACKUP_HOST_DIR:-./backups}:/app/backups"
+      # 前后端快速更新只读目录（包含 releases/、dist-live/ 与 current.json）
+      - "${KARMA_RUNTIME_DIR:-./runtime}:/app/staging-runtime:ro"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

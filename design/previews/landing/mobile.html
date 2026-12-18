@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karma Loop 移动端官网原型（390px Design Preview）</title>
+    <style>
+      :root {
+        --color-page: #f4f5f0;
+        --color-card: #ffffff;
+        --color-subtle: #eef1ea;
+        --color-accent: #5e7d68;
+        --color-accent-strong: #3f5f4a;
+        --color-accent-soft: #e4ece4;
+        --color-positive: #36825b;
+        --color-text-primary: #25302a;
+        --color-text-secondary: #657069;
+        --color-text-muted: #8b948f;
+        --color-border: #dfe4dc;
+        --sd-shadow-calm: 0 2px 12px rgba(37, 48, 42, 0.045);
+        --sd-font-editorial: 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+        --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #e8ebe4;
+        color: var(--color-text-primary);
+        font-family: var(--font-sans);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 12px 48px;
+      }
+
+      .preview-note {
+        max-width: 390px;
+        width: 100%;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .preview-note strong { color: var(--color-accent-strong); }
+
+      /* Mobile Device Shell (390px) */
+      .phone-canvas {
+        width: 100%;
+        max-width: 390px;
+        background: var(--color-page);
+        border: 1px solid #cfd6cb;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 18px 42px rgba(37, 48, 42, 0.14);
+      }
+
+      .editorial { font-family: var(--sd-font-editorial); letter-spacing: 0.01em; }
+
+      /* Mobile Sticky Header */
+      .m-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(244, 245, 240, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(223, 228, 220, 0.8);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .m-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+      .m-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: var(--color-accent-soft);
+        border: 1px solid var(--color-border);
+        display: grid;
+        place-items: center;
+        color: var(--color-accent-strong);
+      }
+      .m-actions { display: flex; gap: 6px; align-items: center; }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 13px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-sm { min-height: 40px; padding: 0 12px; font-size: 13px; border-radius: 11px; }
+      .btn-primary { background: var(--color-accent-strong); color: #fff; }
+      .btn-secondary { background: var(--color-card); border-color: var(--color-border); color: var(--color-text-primary); }
+      .btn-ghost { color: var(--color-text-secondary); padding: 0 10px; }
+      .btn-full { width: 100%; }
+
+      .m-section { padding: 36px 18px; }
+      .m-divider { border-top: 1px solid rgba(223, 228, 220, 0.8); }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--color-accent-strong);
+        background: var(--color-accent-soft);
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      h1 { margin: 14px 0 12px; font-size: 32px; line-height: 1.24; }
+      h2 { margin: 10px 0 8px; font-size: 24px; line-height: 1.32; }
+      h3 { margin: 0 0 4px; font-size: 15.5px; line-height: 1.35; }
+      p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); }
+
+      .card {
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--sd-shadow-calm);
+      }
+      .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+      .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--color-subtle);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .icon-box img { width: 28px; height: 28px; object-fit: contain; }
+
+      .row-card { display: flex; gap: 12px; align-items: flex-start; }
+
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .b-live { background: var(--color-accent-soft); color: var(--color-positive); }
+      .b-dev { background: #f5efe0; color: #8c6a32; }
+      .b-plan { background: var(--color-subtle); color: var(--color-text-secondary); }
+
+      .day-time {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--color-accent-strong);
+        background: var(--color-accent-soft);
+        padding: 2px 8px;
+        border-radius: 7px;
+        display: inline-block;
+        margin-bottom: 6px;
+      }
+
+      .m-footer {
+        border-top: 1px solid var(--color-border);
+        background: rgba(238, 241, 234, 0.65);
+        padding: 24px 18px 32px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--color-text-muted);
+      }
+      .m-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+        margin-bottom: 14px;
+      }
+      .m-footer-links a {
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-note">
+      <strong>设计原型预览（移动端 390px）</strong> · 单列宽松留白 · 触控热区 ≥44px · 无横向溢出
+    </div>
+
+    <div class="phone-canvas">
+      <header class="m-header">
+        <a class="m-brand" href="#">
+          <div class="m-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V11" />
+              <path d="M12 12C12 8.2 9.2 6 5.5 6.5C5.5 10.2 8 12.6 12 12Z" />
+              <path d="M12 10.5C12.3 7.2 14.8 5 18.5 5.5C18.3 9 15.8 11 12 10.5Z" />
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:700; line-height:1.15;">Karma Loop</div>
+            <div style="font-size:10px; color:var(--color-text-muted);">习惯循环</div>
+          </div>
+        </a>
+        <div class="m-actions">
+          <a class="btn btn-sm btn-ghost" href="#m-cta">登录</a>
+          <a class="btn btn-sm btn-primary" href="#m-cta">开始使用</a>
+        </div>
+      </header>
+
+      <!-- Section 1: Hero -->
+      <section class="m-section">
+        <span class="eyebrow">个人生活秩序与成长空间</span>
+        <h1 class="editorial">认真生活，<br />自在成长。</h1>
+        <p style="margin-bottom:20px;">
+          建立属于自己的生活秩序，让每一次行动与经历，都成为成长的积累。
+        </p>
+
+        <div class="stack-12" style="margin-bottom:22px;">
+          <a class="btn btn-primary btn-full" href="#m-cta">开始使用</a>
+          <a class="btn btn-secondary btn-full" href="#m-features">了解功能</a>
+        </div>
+
+        <!-- Real Mobile Screenshot Slot -->
+        <div class="card" style="background:#fbfcf9;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--color-text-muted); margin-bottom:10px;">
+            <span>移动端 /today 真实截图位</span>
+            <span>Karma +18</span>
+          </div>
+          <div style="background:#fff; border:1px solid var(--color-border); border-radius:12px; padding:12px; margin-bottom:8px;">
+            <div style="font-size:13px; font-weight:700;">专注阅读 · 18:24</div>
+            <div style="font-size:11.5px; color:var(--color-text-muted); margin-top:2px;">支持暂停/继续与自动沉淀时间线</div>
+          </div>
+          <div style="background:#fff; border:1px solid var(--color-border); border-radius:12px; padding:10px 12px; font-size:12.5px; display:flex; justify-content:space-between;">
+            <span>晨间喝水 500ml</span>
+            <span style="color:var(--color-positive); font-weight:600;">已完成</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Philosophy -->
+      <section class="m-section m-divider">
+        <span class="eyebrow">产品理念</span>
+        <h2 class="editorial">生活不只是完成任务。</h2>
+        <p style="margin-bottom:18px;">
+          不把一天拆成焦虑的勾选清单，而是陪你看见可持续的生活节奏。
+        </p>
+        <div class="stack-12">
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-soft-pencil/assets/growth-generic-s5.svg" alt="" /></div>
+            <div>
+              <h3>长期成长，而非短期冲刺</h3>
+              <p>支持自定义周期、补记与休息，让小步前进取代三分钟热度。</p>
+            </div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-sprout-seed.webp" alt="" /></div>
+            <div>
+              <h3>持续行动，留下可触摸回响</h3>
+              <p>通过自定义 Karma 标签，把好习惯与克制消费自然串联。</p>
+            </div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-tea-cup.webp" alt="" /></div>
+            <div>
+              <h3>生活觉察，由你定义秩序</h3>
+              <p>记账、计时、习惯与愿景收进同一条时间线，轻巧不割裂。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Core Features -->
+      <section id="m-features" class="m-section m-divider">
+        <span class="eyebrow">核心功能</span>
+        <h2 class="editorial">八个日常切面，收进一处安静的空间。</h2>
+        <div class="stack-12" style="margin-top:16px;">
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-soft-pencil/assets/habit-hydration-s6.svg" alt="" /></div>
+            <div><h3>习惯养成</h3><p>周期目标、计数/计时双模式、进度圆环与热力日历。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-soft-pencil/assets/growth-generic-s6.svg" alt="" /></div>
+            <div><h3>愿景与计划</h3><p>跨周/跨月长期愿景与阶段推进，日常对齐远方方向。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-tomato-timer.webp" alt="" /></div>
+            <div><h3>时间管理</h3><p>无标题快启、暂停/继续统计，结束自动沉淀时间线。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-journal-heart.webp" alt="" /></div>
+            <div><h3>生活记录</h3><p>随手记录灵感与事件，票据风详情卡随时回看。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-receipt-book.webp" alt="" /></div>
+            <div><h3>个人记账</h3><p>仅输金额即可保存，分类与标签独立，支持周期统计。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-sprout-seed.webp" alt="" /></div>
+            <div><h3>Karma 积分</h3><p>自定义标签驱动正向反馈，记录与自律自然联动。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/karma-assets/bouquet.svg" alt="" /></div>
+            <div><h3>心愿商城</h3><p>把积攒的 Karma 换成送给自己的小小奖励与休息。</p></div>
+          </div>
+          <div class="card row-card">
+            <div class="icon-box"><img src="../../../public/art-packs/c2-minimal-doodle/assets/life-notebook-pen.webp" alt="" /></div>
+            <div><h3>周期回顾</h3><p>周度生活报告聚合行动与消费，支持复盘 Prompt 导出。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Day Timeline -->
+      <section class="m-section m-divider">
+        <span class="eyebrow">使用场景</span>
+        <h2 class="editorial">与 Karma Loop 一起度过一天。</h2>
+        <div class="stack-12" style="margin-top:16px;">
+          <div class="card">
+            <span class="day-time">07:30 · 晨间习惯</span>
+            <p>喝完第一杯温水，在今日看板轻点打卡，圆环向前迈出一小格。</p>
+          </div>
+          <div class="card">
+            <span class="day-time">09:30 · 专注计时</span>
+            <p>开启一段深度工作计时，被打断时暂停，回到桌前继续累计。</p>
+          </div>
+          <div class="card">
+            <span class="day-time">12:20 · 日常消费</span>
+            <p>三秒记下金额，点选「自己做饭」标签收获一小份正向 Karma。</p>
+          </div>
+          <div class="card">
+            <span class="day-time">19:00 · 阅读与运动</span>
+            <p>记录运动或阅读片段，顺手推进长期愿景的阶段进度。</p>
+          </div>
+          <div class="card">
+            <span class="day-time">22:15 · 晚间记录</span>
+            <p>翻一眼今日时间线，补记漏项或写两句感受，平静收束一天。</p>
+          </div>
+          <div class="card">
+            <span class="day-time">周日晚 · 周期回顾</span>
+            <p>翻开生活周报看见一周轨迹，在心愿商城兑现一个小小奖励。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Reflection -->
+      <section class="m-section m-divider">
+        <span class="eyebrow">回顾与成长</span>
+        <h2 class="editorial">数据用来认识自己，而不是评判自己。</h2>
+        <p style="margin-bottom:16px;">时间线、周报与习惯日历只为你保留安静的自我观察。</p>
+        <div class="card" style="background:#fbfcf9;">
+          <div style="font-size:11.5px; color:var(--color-text-muted); margin-bottom:8px;">生活周报 / 时间线真实截图轮播区</div>
+          <div class="editorial" style="font-size:16px; font-weight:700; margin-bottom:6px;">第 50 周 · 生活周报</div>
+          <p style="font-size:13px;">习惯打卡 19 次 · 专注 6.5 小时 · Karma +94</p>
+        </div>
+      </section>
+
+      <!-- Section 6: Multi-platform -->
+      <section class="m-section m-divider">
+        <span class="eyebrow">多端体验</span>
+        <h2 class="editorial">在你常用的屏幕上，保持同一份安静。</h2>
+        <div class="stack-12" style="margin-top:16px;">
+          <div class="card">
+            <span class="badge b-live">已上线</span>
+            <h3 style="margin-top:6px;">Web 网页端 &amp; PWA</h3>
+            <p>浏览器即开即用，支持添加到主屏幕独立运行与网页计时提醒。</p>
+          </div>
+          <div class="card">
+            <span class="badge b-live">已上线 · v1.0.8</span>
+            <h3 style="margin-top:6px;">Android 原生客户端</h3>
+            <p>支持纯本机离线使用、云端安全同步与系统分享导出，提供稳定版 APK 下载。</p>
+          </div>
+          <div class="card" style="background:rgba(255,255,255,0.72);">
+            <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">演进与规划透明说明</div>
+            <div class="stack-12" style="gap:8px; font-size:12.5px; color:var(--color-text-secondary);">
+              <div><span class="badge b-dev">开发中</span> Karma Hub 局域网桌面硬件联动</div>
+              <div><span class="badge b-dev">持续完善中</span> 多端实时同步细节（前台 SSE 已启用）</div>
+              <div><span class="badge b-plan">规划中</span> InkTree 联动 · Excel 账单导入</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Data -->
+      <section class="m-section m-divider">
+        <span class="eyebrow">个人数据</span>
+        <h2 class="editorial">你的生活记录，始终属于你自己。</h2>
+        <div class="stack-12" style="margin-top:16px;">
+          <div class="card"><h3>独立账号隔离</h3><p>支持邮箱验证码注册与重置密码，个人数据绝不暴露于公开页面。</p></div>
+          <div class="card"><h3>离线可用与差量同步</h3><p>本地缓存优先启动，断网可记，恢复联网后差量收敛并支持冲突可视化选择。</p></div>
+          <div class="card"><h3>随时 JSON / CSV 导出</h3><p>全量备份与行为明细一键导出到本地，免受平台绑定。</p></div>
+          <div class="card"><h3>服务端增量备份</h3><p>内置定时增量快照与恢复前自动保护点，降低误操作风险。</p></div>
+        </div>
+      </section>
+
+      <!-- Section 8: CTA & Footer -->
+      <section id="m-cta" class="m-section m-divider">
+        <div class="card" style="background:linear-gradient(135deg,#fff 0%,#fffdf7 75%,#f5f3e7 100%); text-align:center;">
+          <h2 class="editorial" style="margin-top:0;">从今天的一件小事开始。</h2>
+          <p style="margin-bottom:18px;">记录下第一个习惯或一笔日常消费就足够。</p>
+          <div class="stack-12">
+            <a class="btn btn-primary btn-full" href="#">免费注册并开始</a>
+            <a class="btn btn-secondary btn-full" href="#">登录已有账号</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="m-footer">
+        <div class="m-footer-links">
+          <a href="#">关于项目</a>
+          <a href="#">使用指南</a>
+          <a href="#">隐私与数据说明</a>
+          <a href="#">v1.0.8</a>
+        </div>
+        <div style="line-height:1.8;">
+          <div>© 2026 习惯循环 (karma.kindring.cn)</div>
+          <div>湘ICP备19020103号-1 · APP备案：湘ICP备19020103号-3A</div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

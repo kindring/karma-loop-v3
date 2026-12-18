@@ -1,0 +1,16 @@
+[Unit]
+Description=Karma Loop Host Docker Image Updater
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/karma-loop-updater
+EnvironmentFile=/opt/karma-loop-updater/updater.env
+ExecStart=/usr/local/bin/node /opt/karma-loop-updater/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

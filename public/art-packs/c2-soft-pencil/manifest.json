@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "packId": "c2-soft-pencil",
+  "name": "彩铅绘本精绘（P0 24/24 全齐 + 20 P1）",
+  "version": "0.5.0-p0-full-p1-20",
+  "author": "Karma Loop Studio",
+  "style": "C2 柔边同色系彩铅 × 清透绘本手作",
+  "description": "默认素材包。P0 24 枚高频生活物件已 100% 正式交付，另含 11 枚 P1 扩展正式生活物件（全量生活静态占位清零，共 35 枚生活正式图 + 8 枚自由装饰）。",
+  "isDefault": true,
+  "assets": {
+    "habit.hydration": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "架构验证占位素材（6 阶段），待 AI 彩铅终稿替换",
+      "stages": {
+        "1": "assets/habit-hydration-s1.svg",
+        "2": "assets/habit-hydration-s2.svg",
+        "3": "assets/habit-hydration-s3.svg",
+        "4": "assets/habit-hydration-s4.svg",
+        "5": "assets/habit-hydration-s5.svg",
+        "6": "assets/habit-hydration-s6.svg"
+      }
+    },
+    "habit.reading": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "架构验证占位素材（6 阶段），待 AI 彩铅终稿替换",
+      "stages": {
+        "1": "assets/habit-reading-s1.svg",
+        "2": "assets/habit-reading-s2.svg",
+        "3": "assets/habit-reading-s3.svg",
+        "4": "assets/habit-reading-s4.svg",
+        "5": "assets/habit-reading-s5.svg",
+        "6": "assets/habit-reading-s6.svg"
+      }
+    },
+    "growth.generic": {
+      "kind": "progressive",
+      "format": "svg",
+      "placeholder": true,
+      "note": "架构验证占位素材（6 阶段），待 AI 彩铅终稿替换",
+      "stages": {
+        "1": "assets/growth-generic-s1.svg",
+        "2": "assets/growth-generic-s2.svg",
+        "3": "assets/growth-generic-s3.svg",
+        "4": "assets/growth-generic-s4.svg",
+        "5": "assets/growth-generic-s5.svg",
+        "6": "assets/growth-generic-s6.svg"
+      }
+    },
+    "status.completed": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "note": "占位印章，待替换",
+      "src": "assets/status-completed.svg"
+    },
+    "object.sneaker": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "src": "assets/object-sneaker.svg"
+    },
+    "object.lamp": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "src": "assets/object-lamp.svg"
+    },
+    "object.gift": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "src": "assets/object-gift.svg"
+    },
+    "scene.morning_windowsill": {
+      "kind": "static",
+      "format": "svg",
+      "placeholder": true,
+      "src": "assets/scene-morning-windowsill.svg"
+    },
+    "life.book_open": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-book-open.png）",
+      "src": "assets/life-book-open.webp"
+    },
+    "life.notebook_pen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-notebook-pen.png）",
+      "src": "assets/life-notebook-pen.webp"
+    },
+    "life.flashcards": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-flashcards.png）",
+      "src": "assets/life-flashcards.webp"
+    },
+    "life.water_glass": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-water-glass.png）",
+      "src": "assets/life-water-glass.webp"
+    },
+    "life.healthy_bowl": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-healthy-bowl.png）",
+      "src": "assets/life-healthy-bowl.webp"
+    },
+    "life.apple_fruit": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-apple-fruit.png）",
+      "src": "assets/life-apple-fruit.webp"
+    },
+    "life.sneaker": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-sneaker.png）",
+      "src": "assets/life-sneaker.webp"
+    },
+    "life.yoga_mat": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-yoga-mat.png）",
+      "src": "assets/life-yoga-mat.webp"
+    },
+    "life.dumbbell": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-dumbbell.png）",
+      "src": "assets/life-dumbbell.webp"
+    },
+    "life.lamp_warm": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-lamp-warm.png）",
+      "src": "assets/life-lamp-warm.webp"
+    },
+    "life.alarm_clock": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-alarm-clock.png）",
+      "src": "assets/life-alarm-clock.webp"
+    },
+    "life.paintbrush": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-paintbrush.png）",
+      "src": "assets/life-paintbrush.webp"
+    },
+    "life.guitar_note": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-guitar-note.png）",
+      "src": "assets/life-guitar-note.webp"
+    },
+    "life.tomato_timer": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-tomato-timer.png）",
+      "src": "assets/life-tomato-timer.webp"
+    },
+    "life.laptop_desk": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-laptop-desk.png）",
+      "src": "assets/life-laptop-desk.webp"
+    },
+    "life.broom_tidy": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-broom-tidy.png）",
+      "src": "assets/life-broom-tidy.webp"
+    },
+    "life.toothbrush": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-toothbrush.png）",
+      "src": "assets/life-toothbrush.webp"
+    },
+    "life.meditation_leaf": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-meditation-leaf.png）",
+      "src": "assets/life-meditation-leaf.webp"
+    },
+    "life.journal_heart": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-journal-heart.png）",
+      "src": "assets/life-journal-heart.webp"
+    },
+    "life.letter_envelope": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-letter-envelope.png）",
+      "src": "assets/life-letter-envelope.webp"
+    },
+    "life.paw_pet": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-paw-pet.png）",
+      "src": "assets/life-paw-pet.webp"
+    },
+    "life.piggy_jar": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-piggy-jar.png）",
+      "src": "assets/life-piggy-jar.webp"
+    },
+    "life.potted_plant": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-potted-plant.png）",
+      "src": "assets/life-potted-plant.webp"
+    },
+    "life.receipt_book": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P0 #24 收官；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-receipt-book.png）",
+      "src": "assets/life-receipt-book.webp"
+    },
+    "life.gift_parcel": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（由旧占位升级转正；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-gift-parcel.png）",
+      "src": "assets/life-gift-parcel.webp"
+    },
+    "life.headphones_study": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-headphones-study.png）",
+      "src": "assets/life-headphones-study.webp"
+    },
+    "life.coffee_drip": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-coffee-drip.png）",
+      "src": "assets/life-coffee-drip.webp"
+    },
+    "life.tea_cup": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-tea-cup.png）",
+      "src": "assets/life-tea-cup.webp"
+    },
+    "life.bicycle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-bicycle.png）",
+      "src": "assets/life-bicycle.webp"
+    },
+    "life.no_screen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-no-screen.png）",
+      "src": "assets/life-no-screen.webp"
+    },
+    "life.camera_film": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-camera-film.png）",
+      "src": "assets/life-camera-film.webp"
+    },
+    "life.briefcase": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-briefcase.png）",
+      "src": "assets/life-briefcase.webp"
+    },
+    "life.cooking_pot": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-cooking-pot.png）",
+      "src": "assets/life-cooking-pot.webp"
+    },
+    "life.incense_candle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-incense-candle.png）",
+      "src": "assets/life-incense-candle.webp"
+    },
+    "life.watering_can": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "note": "C2 柔边彩铅 × 绘本手作正式终稿（P1；512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-watering-can.png）",
+      "src": "assets/life-watering-can.webp"
+    },
+    "life.pillow_cloud": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-pillow-cloud.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-pillow-cloud.png）"
+    },
+    "life.hot_bath": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-hot-bath.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-hot-bath.png）"
+    },
+    "life.laundry_basket": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-laundry-basket.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-laundry-basket.png）"
+    },
+    "life.two_mugs": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-two-mugs.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-two-mugs.png）"
+    },
+    "life.sprout_seed": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-sprout-seed.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-sprout-seed.png）"
+    },
+    "life.fountain_pen": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-fountain-pen.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-fountain-pen.png）"
+    },
+    "life.vitamin_bottle": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-vitamin-bottle.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-vitamin-bottle.png）"
+    },
+    "life.desk_tray": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-desk-tray.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-desk-tray.png）"
+    },
+    "life.lunch_box": {
+      "kind": "static",
+      "format": "webp",
+      "placeholder": false,
+      "src": "assets/life-lunch-box.webp",
+      "note": "正式终稿（512px 透明 WebP；1024px 原图归档于 art-source/c2-soft-pencil/raw/life-lunch-box.png）"
+    }
+  }
+}

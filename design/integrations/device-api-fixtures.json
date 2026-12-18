@@ -1,0 +1,395 @@
+{
+  "schema": "karma-hub-device-api-fixtures-v1",
+  "generatedFor": "KL-D01",
+  "fixtures": {
+    "pairCode": {
+      "request": {
+        "method": "POST",
+        "path": "/api/device/pair/code",
+        "body": {
+          "deviceName": "书桌 Karma Hub",
+          "scopes": ["device:read", "device:checkin", "device:timer"],
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "pairCode": "K7M4P9",
+            "expiresAt": "2026-12-14T04:05:00.000Z",
+            "expiresInSeconds": 300,
+            "deviceName": "书桌 Karma Hub",
+            "scopes": ["device:read", "device:checkin", "device:timer"],
+            "timezone": "Asia/Shanghai"
+          }
+        }
+      }
+    },
+    "pairClaim": {
+      "request": {
+        "method": "POST",
+        "path": "/api/device/pair/claim",
+        "body": {
+          "pairCode": "K7M4P9",
+          "hardwareId": "esp32s3-94a99012bc01",
+          "firmwareVersion": "0.1.0"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "deviceId": "dev-8f1c9a2e-4b3d-4c11-9e2a-112233445566",
+            "deviceName": "书桌 Karma Hub",
+            "deviceToken": "kl_dev_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            "accountFingerprint": "acc_9f8e7d6c5b4a3210",
+            "scopes": ["device:read", "device:checkin", "device:timer"],
+            "timezone": "Asia/Shanghai",
+            "tzOffsetMinutes": 480,
+            "pairedAt": "2026-12-14T04:01:12.000Z",
+            "expiresAt": "2027-12-14T04:01:12.000Z"
+          }
+        }
+      }
+    },
+    "today": {
+      "request": {
+        "method": "GET",
+        "path": "/api/device/today?timezone=Asia/Shanghai"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "ETag": "W/\"dev-uu1-r42-d2026-12-14-tzAsia/Shanghai-pall-o0-lall\""
+        },
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "apiVersion": "kl-d01.v1",
+            "serverTime": "2026-12-14T04:10:00.000Z",
+            "dateKey": "2026-12-14",
+            "timezone": "Asia/Shanghai",
+            "tzOffsetMinutes": 480,
+            "revision": 42,
+            "karma": {
+              "total": 318,
+              "today": 12
+            },
+            "activePlanId": "plan-daily",
+            "plans": [
+              {
+                "id": "plan-daily",
+                "name": "日常节奏",
+                "schedule": { "period": "week", "interval": 1 }
+              }
+            ],
+            "habits": [
+              {
+                "id": "habit-read",
+                "name": "阅读 20 分钟",
+                "planId": "plan-daily",
+                "iconId": "life.book_open",
+                "habitType": "single",
+                "allowMultipleCheckInsPerDay": false,
+                "schedule": { "period": "week", "interval": 1 },
+                "todayCount": 0,
+                "isCompletedToday": false,
+                "periodProgress": 2,
+                "periodTarget": 5,
+                "unit": "天",
+                "canCheckIn": true,
+                "streak": {
+                  "completedStreak": 2,
+                  "bonusPoints": 2,
+                  "effectiveKarmaPoints": 7
+                },
+                "todayCheckInIds": [],
+                "activeTimer": null
+              },
+              {
+                "id": "habit-water",
+                "name": "喝一杯水",
+                "planId": null,
+                "iconId": "life.water_glass",
+                "habitType": "counter",
+                "allowMultipleCheckInsPerDay": true,
+                "schedule": { "period": "day", "interval": 1 },
+                "todayCount": 3,
+                "isCompletedToday": true,
+                "periodProgress": 3,
+                "periodTarget": 6,
+                "unit": "次",
+                "canCheckIn": true,
+                "streak": {
+                  "completedStreak": 0,
+                  "bonusPoints": 0,
+                  "effectiveKarmaPoints": 2
+                },
+                "todayCheckInIds": ["dev-ci-w1", "dev-ci-w2", "dev-ci-w3"],
+                "activeTimer": null
+              },
+              {
+                "id": "habit-workout",
+                "name": "专注运动",
+                "planId": "plan-daily",
+                "iconId": "life.dumbbell",
+                "habitType": "timed",
+                "allowMultipleCheckInsPerDay": false,
+                "schedule": { "period": "week", "interval": 1 },
+                "todayCount": 0,
+                "isCompletedToday": false,
+                "periodProgress": 1,
+                "periodTarget": 4,
+                "unit": "次",
+                "canCheckIn": false,
+                "streak": {
+                  "completedStreak": 1,
+                  "bonusPoints": 1,
+                  "effectiveKarmaPoints": 11
+                },
+                "todayCheckInIds": [],
+                "activeTimer": {
+                  "id": "timed-9a1b2c",
+                  "title": "专注运动",
+                  "habitId": "habit-workout",
+                  "visionId": null,
+                  "startedAt": "2026-12-14T04:00:00.000Z",
+                  "autoEndAt": "2026-12-14T04:30:00.000Z",
+                  "expectedDurationMinutes": 30
+                }
+              }
+            ],
+            "activeTimers": [
+              {
+                "id": "timed-9a1b2c",
+                "title": "专注运动",
+                "habitId": "habit-workout",
+                "visionId": null,
+                "startedAt": "2026-12-14T04:00:00.000Z",
+                "autoEndAt": "2026-12-14T04:30:00.000Z",
+                "expectedDurationMinutes": 30
+              }
+            ]
+          }
+        }
+      }
+    },
+    "createCheckIn": {
+      "request": {
+        "method": "POST",
+        "path": "/api/device/checkins",
+        "body": {
+          "clientMutationId": "hub-94a9-20261214-0001",
+          "habitId": "habit-read",
+          "occurredAt": "2026-12-14T04:12:00.000Z",
+          "tzOffsetMinutes": 480
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 43,
+            "checkIn": {
+              "id": "dev-ci-0f4e1a2b-3c4d-4e5f-8a9b-001122334455",
+              "habitId": "habit-read",
+              "occurredAt": "2026-12-14T04:12:00.000Z",
+              "karmaPoints": 7,
+              "tagIds": []
+            },
+            "habitProgress": {
+              "id": "habit-read",
+              "name": "阅读 20 分钟",
+              "planId": "plan-daily",
+              "iconId": "life.book_open",
+              "habitType": "single",
+              "allowMultipleCheckInsPerDay": false,
+              "schedule": { "period": "week", "interval": 1 },
+              "todayCount": 1,
+              "isCompletedToday": true,
+              "periodProgress": 3,
+              "periodTarget": 5,
+              "unit": "天",
+              "canCheckIn": false,
+              "streak": {
+                "completedStreak": 2,
+                "bonusPoints": 2,
+                "effectiveKarmaPoints": 7
+              },
+              "todayCheckInIds": ["dev-ci-0f4e1a2b-3c4d-4e5f-8a9b-001122334455"],
+              "activeTimer": null
+            },
+            "karma": {
+              "total": 325,
+              "today": 19
+            }
+          }
+        }
+      }
+    },
+    "createCheckInIdempotentReplay": {
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "status": "duplicate",
+            "idempotentReplay": true,
+            "revision": 43,
+            "checkIn": {
+              "id": "dev-ci-0f4e1a2b-3c4d-4e5f-8a9b-001122334455",
+              "habitId": "habit-read",
+              "occurredAt": "2026-12-14T04:12:00.000Z",
+              "karmaPoints": 7,
+              "tagIds": []
+            },
+            "karma": {
+              "total": 325,
+              "today": 19
+            }
+          }
+        }
+      }
+    },
+    "createCheckInAlreadyCompletedToday": {
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 40900,
+          "msg": "该习惯今日已完成打卡",
+          "data": null
+        }
+      }
+    },
+    "deleteCheckIn": {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/device/checkins/dev-ci-0f4e1a2b-3c4d-4e5f-8a9b-001122334455?clientMutationId=hub-94a9-20261214-0002&tzOffsetMinutes=480"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "status": "applied",
+            "idempotentReplay": false,
+            "revision": 44,
+            "deletedCheckInId": "dev-ci-0f4e1a2b-3c4d-4e5f-8a9b-001122334455",
+            "karma": {
+              "total": 318,
+              "today": 12
+            }
+          }
+        }
+      }
+    },
+    "syncBatch": {
+      "request": {
+        "method": "POST",
+        "path": "/api/device/sync/batch",
+        "body": {
+          "tzOffsetMinutes": 480,
+          "mutations": [
+            {
+              "clientMutationId": "hub-off-0001",
+              "type": "checkin.create",
+              "habitId": "habit-water",
+              "occurredAt": "2026-12-14T02:00:00.000Z"
+            },
+            {
+              "clientMutationId": "hub-off-0001",
+              "type": "checkin.create",
+              "habitId": "habit-water",
+              "occurredAt": "2026-12-14T02:00:00.000Z"
+            },
+            {
+              "clientMutationId": "hub-off-expired",
+              "type": "checkin.create",
+              "habitId": "habit-read",
+              "occurredAt": "2026-11-01T02:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "revision": 45,
+            "summary": {
+              "applied": 1,
+              "duplicate": 1,
+              "rejected": 1
+            },
+            "results": [
+              {
+                "clientMutationId": "hub-off-0001",
+                "status": "applied",
+                "checkInId": "dev-ci-11223344-5566-4777-8888-99990000aaaa",
+                "errorCode": null,
+                "reason": null
+              },
+              {
+                "clientMutationId": "hub-off-0001",
+                "status": "duplicate",
+                "checkInId": "dev-ci-11223344-5566-4777-8888-99990000aaaa",
+                "errorCode": null,
+                "reason": null
+              },
+              {
+                "clientMutationId": "hub-off-expired",
+                "status": "rejected",
+                "checkInId": null,
+                "errorCode": 40000,
+                "reason": "离线打卡时间超出允许的 14 天有效期"
+              }
+            ],
+            "karma": {
+              "total": 320,
+              "today": 14
+            }
+          }
+        }
+      }
+    },
+    "unauthorizedDevice": {
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 40100,
+          "msg": "设备凭证无效或已吊销",
+          "data": null
+        }
+      }
+    },
+    "rateLimited": {
+      "response": {
+        "status": 429,
+        "headers": {
+          "Retry-After": "42"
+        },
+        "body": {
+          "code": 42900,
+          "msg": "请求过于频繁，请稍后再试",
+          "data": {
+            "retryAfter": 42
+          }
+        }
+      }
+    }
+  }
+}

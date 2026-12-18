@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="68" rx="52" ry="42" fill="#d2ecfe"/>
+      <ellipse cx="64" cy="68" rx="52" ry="42" fill="url(#hl)"/>
+      <circle cx="96" cy="28" r="16" fill="#fff3c2"/>
+      <circle cx="96" cy="28" r="10" fill="#ffd55f"/>
+      <!-- Water pitcher behind left -->
+      <path d="M24 38h34l4 64c.4 5-3 9-8 9H28c-5 0-8.4-4-8-9l4-64Z" fill="#ffffff"/>
+      <path d="M23.5 58c10 4 25-4 35 0l2.8 42c.3 4-2.5 7-6.5 7H27.2c-4 0-6.8-3-6.5-7l2.8-42Z" fill="#8ccbf6"/>
+      <path d="M23.5 58c10 4 25-4 35 0l2.8 42c.3 4-2.5 7-6.5 7H27.2c-4 0-6.8-3-6.5-7l2.8-42Z" fill="url(#hl)"/>
+      <circle cx="42" cy="82" r="11" fill="#ffd45e"/>
+      <circle cx="42" cy="82" r="6.8" fill="#fff4c9"/>
+      <!-- Foreground sparkling glass right -->
+      <path d="M62 52h40l-4.5 50c-.6 4-3 6.5-7 6.5H71.5c-4 0-6.4-2.5-7-6.5L62 52Z" fill="#ffffff"/>
+      <path d="M64.5 64c9 3.5 25-3.5 35 0l-3 36c-.5 3.2-2.6 5.5-5.8 5.5H73.3c-3.2 0-5.3-2.3-5.8-5.5l-3-36Z" fill="#77bef4" transform="translate(0.6 0.5)"/>
+      <path d="M64.5 64c9 3.5 25-3.5 35 0l-3 36c-.5 3.2-2.6 5.5-5.8 5.5H73.3c-3.2 0-5.3-2.3-5.8-5.5l-3-36Z" fill="url(#hl)"/>
+      <path d="M74 52c-3-10 3-17 13-18 0 9-5 16-13 18Z" fill="#8cc97c"/>
+      <path d="M77 53c5-7 11-9 18-7-3 7-10 9-18 7Z" fill="#b3de9e"/>
+      <circle cx="88" cy="82" r="8.5" fill="#ffd45e"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M24 38.5l-4 62.5c-.4 5 3 9 8 9h26c5 0 8.4-4 8-9l-3.5-55" stroke="#5382a8" stroke-width="2.4"/>
+      <path d="M24 44c-9 0-12 6-12 16s4 18 11 18" stroke="#5382a8" stroke-width="2.4"/>
+      <path d="M62.5 52.8l4 48.5c.6 4 3 6.5 7 6.5h17c4 0 6.4-2.5 7-6.5l4-42" stroke="#5382a8" stroke-width="2.4"/>
+      <path d="M74.5 51.5c-2.5-9 3-16 12-17" stroke="#558255" stroke-width="2"/>
+      <path d="M30 50l1 26M70 60l1.5 24" stroke="#ffffff" stroke-width="3.2" opacity="0.88"/>
+      <path d="M96 10v5M114 28h-5M58 24v7m-3.5-3.5h7M108 46v6m-3-3h6" stroke="#e4a24a" stroke-width="2"/>
+    </g>
+</svg>

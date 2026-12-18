@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <circle cx="64" cy="64" r="46" fill="#e2f2d3"/>
+      <circle cx="64" cy="64" r="46" fill="url(#hl)"/>
+      <!-- Terracotta pot -->
+      <path d="M36 68h56l-2.5 8H38.5L36 68Z" fill="#eba77d"/>
+      <path d="M40 76h48l-5.5 28c-.9 4-3.6 6-7.6 6H53.1c-4 0-6.7-2-7.6-6L40 76Z" fill="#e0966b" transform="translate(0.7 0.5)"/>
+      <path d="M40 76h48l-5.5 28c-.9 4-3.6 6-7.6 6H53.1c-4 0-6.7-2-7.6-6L40 76Z" fill="url(#hl)"/>
+      <!-- 4 lush layered leaves -->
+      <path d="M64 66c-18-2-29-13-27-26 15 0 25 9 27 26Z" fill="#88c77a"/>
+      <path d="M64 62c3-17 14-27 29-26-2 16-12 25-29 26Z" fill="#b1de9a"/>
+      <path d="M64 50c-12-9-15-21-9-29 9 5 12 16 9 29Z" fill="#77b76e"/>
+      <path d="M64 48c7-11 16-18 25-15-3 11-11 16-25 15Z" fill="#a2d78c"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M36.5 68.5h54.5l-2 7H39" stroke="#a86747" stroke-width="2.4"/>
+      <path d="M40.5 76.5l5.2 27.2c.9 4 3.6 6 7.6 6h21.4c4 0 6.7-2 7.6-6l4.8-24.5" stroke="#a86747" stroke-width="2.5"/>
+      <path d="M64 68V30" stroke="#558255" stroke-width="2.5"/>
+      <path d="M63.5 65.5c-16.5-2-26.5-12-25-24 11 .5 19 6.5 23 16" stroke="#558255" stroke-width="2.3"/>
+      <path d="M64.5 61.5c3-15.5 13-25 27-24-2 13-10 21.5-23 23.5" stroke="#558255" stroke-width="2.3"/>
+      <path d="M46 50c6 4 11 8.5 16 14M82 46c-6 4-11 8.5-16 14" stroke="#7ba577" stroke-width="1.7"/>
+    </g>
+</svg>

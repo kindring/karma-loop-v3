@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <circle cx="64" cy="64" r="48" fill="#e6f5d8"/>
+      <circle cx="64" cy="64" r="48" fill="url(#hl)"/>
+      <circle cx="64" cy="36" r="22" fill="#fff2c2" opacity="0.85"/>
+      <path d="M36 70h56l-2.5 8H38.5L36 70Z" fill="#eba77d"/>
+      <path d="M40 78h48l-5.5 27c-.9 4-3.6 6-7.6 6H53.1c-4 0-6.7-2-7.6-6L40 78Z" fill="#e0966b"/>
+      <path d="M40 78h48l-5.5 27c-.9 4-3.6 6-7.6 6H53.1c-4 0-6.7-2-7.6-6L40 78Z" fill="url(#hl)"/>
+      <path d="M64 68c-19-2-30-13-28-26 16 0 26 9 28 26Z" fill="#88c77a"/>
+      <path d="M64 64c3-17 14-27 29-26-2 16-12 25-29 26Z" fill="#b1de9a"/>
+      <!-- Two warm coral-peach flower buds -->
+      <path d="M54 34c-6-10-1-18 6-19 6 4 7 13 0 21-3-1-5-1-6-2Z" fill="#ffad92"/>
+      <path d="M74 36c6-9 12-12 17-8-1 8-7 13-16 13l-1-5Z" fill="#f9afc0"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M36.5 70.5h54.5l-2 7H39" stroke="#a86747" stroke-width="2.4"/>
+      <path d="M40.5 78.5l5.2 26.2c.9 4 3.6 6 7.6 6h21.4c4 0 6.7-2 7.6-6l4.8-23.5" stroke="#a86747" stroke-width="2.5"/>
+      <path d="M64 70V38M64 46l-6-10M64 48l10-8" stroke="#558255" stroke-width="2.4"/>
+      <path d="M54.5 33.5c-5.5-9-1-16.5 5.5-17.5 5.5 3.5 6.5 11.5 0 19" stroke="#b8634d" stroke-width="2.2"/>
+      <path d="M74.5 35.5c5.5-8 11-11 15.5-7.5-1 7-6 11.5-14 12" stroke="#c46d86" stroke-width="2.1"/>
+      <path d="M32 30v6m-3-3h6M96 24v5m-2.5-2.5h5" stroke="#cf9e4c" stroke-width="2"/>
+    </g>
+</svg>

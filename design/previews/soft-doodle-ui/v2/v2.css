@@ -1,0 +1,145 @@
+/* Soft Doodle UI V2: "Hand-draw living objects, not the entire software UI."
+ * - Functional surfaces stay bright, crisp, and calm (#ffffff) over the 5 preserved themes.
+ * - Artistic palette is decoupled from functional theme tokens so objects stay lively & sunlit.
+ * - Subtle cotton paper texture is strictly reserved for real paper metaphors (Record Tickets).
+ */
+
+:root {
+  /* Decoupled Bright Artistic Palette (living objects, stickers, botanicals, stamps) */
+  --v2-art-ink: #3c332c;
+  --v2-art-sepia: #53453b;
+  --v2-art-sun: #ffd86b;
+  --v2-art-sun-soft: #fff1bf;
+  --v2-art-peach: #ffad8f;
+  --v2-art-blush: #f9bac3;
+  --v2-art-leaf: #96cf86;
+  --v2-art-leaf-deep: #629a63;
+  --v2-art-sky: #93cbf6;
+  --v2-art-sky-soft: #d9effe;
+  --v2-art-lavender: #ccb8f0;
+  --v2-art-clay: #e39a6f;
+  --v2-art-cream: #fffdf7;
+
+  /* Bright airy shadows (lighter & warmer than V1) */
+  --v2-shadow-calm: 0 2px 12px color-mix(in srgb, var(--color-text-primary) 4.5%, transparent);
+  --v2-shadow-hero: 0 6px 22px color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  --v2-shadow-ticket: 0 14px 32px color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+}
+
+/* Bright clean functional card (Habit list, Visions, Timeline) */
+.v2-card-bright {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, #ffffff);
+  border-radius: 20px;
+  box-shadow: var(--v2-shadow-calm);
+}
+
+/* Quieter supporting card so visual hierarchy has a clear focal point */
+.v2-card-quiet {
+  background: color-mix(in srgb, #ffffff 90%, var(--color-page));
+  border: 1px solid color-mix(in srgb, var(--color-border) 62%, transparent);
+  border-radius: 18px;
+}
+
+/* Hero emotional greeting card (bright white base, never muddy grey) */
+.v2-hero-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: var(--v2-shadow-hero);
+}
+
+.v2-hero-A {
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 26%, var(--color-border));
+}
+
+.v2-hero-B {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #fffdf7 68%,
+    color-mix(in srgb, #fff4d9 42%, #ffffff) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-border) 70%, #ffffff);
+}
+
+.v2-hero-C {
+  background: #fffefb;
+  border: 0;
+}
+
+/* Subtle washi-tape accent for Direction A */
+.v2-washi-tape {
+  position: absolute;
+  top: -9px;
+  left: 26px;
+  width: 72px;
+  height: 18px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--v2-art-sun) 62%, #ffffff),
+    color-mix(in srgb, var(--v2-art-sun) 62%, #ffffff) 6px,
+    color-mix(in srgb, var(--v2-art-peach) 42%, #ffffff) 6px,
+    color-mix(in srgb, var(--v2-art-peach) 42%, #ffffff) 12px
+  );
+  opacity: 0.88;
+  transform: rotate(-2.5deg);
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(60, 51, 44, 0.08);
+}
+
+/* Paper grain strictly reserved for true paper metaphors (Record Tickets) */
+.v2-ticket-paper {
+  position: relative;
+  background-color: #fffcf5;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='tp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23tp)' opacity='0.095'/%3E%3Cpath d='M16 26l9-2M86 58l7 2M32 108l8-2M112 96l6 2' stroke='%238c785c' stroke-opacity='0.14' stroke-width='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+.v2-ticket-scallop {
+  padding-bottom: 24px;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 5px),
+    96% 100%, 92% calc(100% - 5px), 88% 100%, 84% calc(100% - 5px),
+    80% 100%, 76% calc(100% - 5px), 72% 100%, 68% calc(100% - 5px),
+    64% 100%, 60% calc(100% - 5px), 56% 100%, 52% calc(100% - 5px),
+    48% 100%, 44% calc(100% - 5px), 40% 100%, 36% calc(100% - 5px),
+    32% 100%, 28% calc(100% - 5px), 24% 100%, 20% calc(100% - 5px),
+    16% 100%, 12% calc(100% - 5px), 8% 100%, 4% calc(100% - 5px),
+    0 calc(100% - 5px)
+  );
+}
+
+/* Crisp playful sticker lift for Direction A */
+.v2-sticker-lift {
+  filter: drop-shadow(0 3px 5px rgba(60, 51, 44, 0.11));
+}
+
+/* Subtle lined-grid cream journal sheet strictly for L2 Weekly Reflection paper metaphor */
+.v2-journal-paper {
+  position: relative;
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 34%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, #e6dbc8);
+  border-radius: 20px;
+  box-shadow: var(--v2-shadow-calm);
+}
+
+/* Bright theme-adaptive sunlit surface for L3 Harvest Hero Banner (preserves all 5 themes without dark heaviness) */
+.v2-harvest-hero {
+  position: relative;
+  background: linear-gradient(
+    132deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--color-accent-soft) 52%, #ffffff) 58%,
+    color-mix(in srgb, #fff3d1 58%, var(--color-accent-soft)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, var(--color-border));
+  border-radius: 24px;
+  box-shadow: var(--v2-shadow-hero);
+}

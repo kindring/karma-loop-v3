@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="70" rx="46" ry="37" fill="#d2ebfd"/>
+      <ellipse cx="64" cy="70" rx="46" ry="37" fill="url(#hl)"/>
+      <path d="M37 38h54l-6 62c-.8 5-4 8-9 8H52c-5 0-8.2-3-9-8l-6-62Z" fill="#ffffff"/>
+      <path d="M40 58c12 5 36-4 48 0l-3.6 40c-.6 4-3.4 6.8-7.6 6.8H51.2c-4.2 0-7-2.8-7.6-6.8L40 58Z" fill="#80c2f4" transform="translate(0.8 0.6)"/>
+      <path d="M40 58c12 5 36-4 48 0l-3.6 40c-.6 4-3.4 6.8-7.6 6.8H51.2c-4.2 0-7-2.8-7.6-6.8L40 58Z" fill="url(#hl)"/>
+      <circle cx="75" cy="75" r="13" fill="#ffd45e"/>
+      <circle cx="75" cy="75" r="8" fill="#fff4c9"/>
+      <path d="M48 38c-4-13 4-23 16.5-24 0 12-7 21-16.5 24Z" fill="#8cc97c"/>
+      <path d="M51 39c6-9 15-13 23-10-4 9-13 13-23 10Z" fill="#b3de9e"/>
+      <path d="M100 26s7 8.4 7 13.2a7 7 0 1 1-14 0c0-4.8 7-13.2 7-13.2Z" fill="#83c4f5"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M37.5 38.8l5.6 60.4c.8 5 4 8 9 8h24c5 0 8.2-3 9-8l5-52" stroke="#5382a8" stroke-width="2.5"/>
+      <path d="M38 38h32" stroke="#79a5c7" stroke-width="1.9"/>
+      <path d="M48.5 37.2c-3.5-12 3.5-21.5 15-23" stroke="#558255" stroke-width="2.2"/>
+      <path d="M52 38.2c5.5-8 14-11.5 21.5-9.2" stroke="#7ba577" stroke-width="1.8"/>
+      <path d="M41 58.5c12 4.5 34-4.2 46 0" stroke="#79a5c7" stroke-width="1.8"/>
+      <path d="M94 40a6.6 6.6 0 0 0 12.2 0" stroke="#5382a8" stroke-width="1.9"/>
+      <path d="M48 49l2 30" stroke="#ffffff" stroke-width="3.6" opacity="0.88"/>
+      <circle cx="58" cy="86" r="3" fill="#ffffff"/>
+      <circle cx="66" cy="94" r="2.2" fill="#ffffff"/>
+    </g>
+</svg>

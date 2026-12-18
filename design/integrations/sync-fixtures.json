@@ -1,0 +1,107 @@
+{
+  "contract": "kl-s01.sync.v1",
+  "version": "1.0.0-stage1b",
+  "fixtures": {
+    "cursorRunningTimer200": {
+      "request": {
+        "method": "GET",
+        "path": "/api/sync/cursor?timezone=Asia/Shanghai&dayStartHour=0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Cache-Control": "private, no-cache",
+          "ETag": "W/\"cur-r45-d2026-12-15-h0-tz7f9a12-ta1b2c3d4e5f6\""
+        },
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "revision": 45,
+            "dateKey": "2026-12-15",
+            "timezone": "Asia/Shanghai",
+            "dayStartHour": 0,
+            "activeTimersCount": 1,
+            "pendingAutoSettleCount": 0,
+            "nextAutoEndAt": "2026-12-15T12:30:00.000Z",
+            "timersStateHash": "a1b2c3d4e5f6"
+          }
+        }
+      }
+    },
+    "cursorPendingAutoSettle200": {
+      "description": "Same revision=45 after nowMs crosses autoEndAt without server write; ETag changes.",
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "msg": "ok",
+          "data": {
+            "revision": 45,
+            "dateKey": "2026-12-15",
+            "timezone": "Asia/Shanghai",
+            "dayStartHour": 0,
+            "activeTimersCount": 0,
+            "pendingAutoSettleCount": 1,
+            "nextAutoEndAt": null,
+            "timersStateHash": "f6e5d4c3b2a1"
+          }
+        }
+      }
+    },
+    "cursorUnchanged304": {
+      "request": {
+        "method": "GET",
+        "path": "/api/sync/cursor?timezone=Asia/Shanghai&dayStartHour=0",
+        "headers": {
+          "If-None-Match": "W/\"cur-r45-d2026-12-15-h0-tz7f9a12-ta1b2c3d4e5f6\""
+        }
+      },
+      "response": {
+        "status": 304,
+        "body": ""
+      }
+    },
+    "sseFrames": {
+      "connected": "event: connected\ndata: {\"revision\":45}\n\n",
+      "sync": "id: 46\nevent: sync\ndata: {\"revision\":46,\"changedDomains\":[\"timer\",\"habit\"]}\n\n",
+      "restoreAll": "id: 47\nevent: sync\ndata: {\"revision\":47,\"changedDomains\":[\"all\"]}\n\n",
+      "heartbeat": ": ping\n\n"
+    },
+    "timerConflict409Ended": {
+      "status": 409,
+      "body": {
+        "code": 40900,
+        "msg": "该计时器已结束，无法暂停",
+        "data": {
+          "reason": "timer_already_ended",
+          "revision": 46,
+          "currentTimer": {
+            "id": "timed-demo-1",
+            "title": "深度阅读",
+            "startedAt": "2026-12-15T11:00:00.000Z",
+            "endedAt": "2026-12-15T11:25:00.000Z",
+            "endReason": "manual",
+            "isPaused": false,
+            "pausedAt": null,
+            "totalElapsedSeconds": 1500,
+            "pausedSeconds": 0,
+            "activeSeconds": 1500
+          }
+        }
+      }
+    },
+    "timerConflict409Deleted": {
+      "status": 409,
+      "body": {
+        "code": 40900,
+        "msg": "该计时器已删除",
+        "data": {
+          "reason": "timer_already_deleted",
+          "revision": 47,
+          "currentTimer": null
+        }
+      }
+    }
+  }
+}

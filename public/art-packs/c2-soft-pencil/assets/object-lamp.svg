@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="70" rx="45" ry="39" fill="#e5dbf7"/>
+      <ellipse cx="64" cy="70" rx="45" ry="39" fill="url(#hl)"/>
+      <path d="M38 68h52l12 30H26l12-30Z" fill="#fff1bc" opacity="0.72"/>
+      <path d="M93 23a15 15 0 1 0 13 22 13 13 0 0 1-13-22Z" fill="#ffd662"/>
+      <path d="M42 38h44l10 30H32l10-30Z" fill="#ffd676" transform="translate(-0.8 0.6)"/>
+      <path d="M42 38h44l10 30H32l10-30Z" fill="url(#hl)"/>
+      <path d="M48 94c0-6 7-9 16-9s16 3 16 9v7H48v-7Z" fill="#e09467"/>
+      <path d="M48 94c0-6 7-9 16-9s16 3 16 9v7H48v-7Z" fill="url(#hl)"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M93 24a14.4 14.4 0 1 0 12.4 20.8" stroke="#b88332" stroke-width="2.2"/>
+      <path d="M42 38.8L32.4 68h63.2L86 38.8" stroke="#b88332" stroke-width="2.6"/>
+      <path d="M45 38h34" stroke="#cf9e4c" stroke-width="1.8"/>
+      <path d="M64 68.8V85" stroke="#a86747" stroke-width="2.6"/>
+      <path d="M48.4 94.4c0-5.6 6.8-8.6 15.6-8.6s15.6 3 15.6 8.6v6.4H48.4v-4.4" stroke="#a86747" stroke-width="2.4"/>
+      <path d="M74 68v11" stroke="#cf9e4c" stroke-width="1.9"/>
+      <circle cx="74" cy="81" r="3" fill="#ffad8f" stroke="#b8634d" stroke-width="1.7"/>
+      <path d="M28 30v8m-4-4h8" stroke="#866da6" stroke-width="2.2"/>
+    </g>
+</svg>

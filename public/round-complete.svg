@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">习惯完成圆形印章</title>
+  <desc id="desc">双环复古印章，内含对勾及已完成字样。</desc>
+  <style>
+    svg { --stamp-ink: #598465; --stamp-tint: #E4EFE8; }
+    .ink { stroke: var(--stamp-ink); }
+    .text { fill: var(--stamp-ink); }
+    .tint { fill: var(--stamp-tint); }
+  </style>
+  <g transform="rotate(-11 60 60)">
+    <circle cx="60" cy="60" r="50" class="tint" opacity=".42"/>
+    <circle cx="60" cy="60" r="50" fill="none" class="ink" stroke-width="2.5" stroke-dasharray="3 2" opacity=".84"/>
+    <circle cx="60" cy="60" r="42" fill="none" class="ink" stroke-width="1.8" opacity=".84"/>
+    <path d="M39 54 L53 67 L81 39" fill="none" class="ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 79 H81" class="ink" stroke-width="1" opacity=".55"/>
+    <text x="60" y="91" class="text" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" font-family="system-ui, 'Noto Sans CJK SC', sans-serif">已完成</text>
+  </g>
+</svg>

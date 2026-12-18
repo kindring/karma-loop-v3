@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="gs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="19" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hl" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="1.6" x2="6.5" y2="1.6" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="0" y1="4.7" x2="6.5" y2="4.7" stroke="#6f5a46" stroke-opacity="0.11" stroke-width="0.85" stroke-dasharray="3.2 1.8"/>
+    </pattern>
+  </defs>
+
+    <g filter="url(#ft)">
+      <ellipse cx="64" cy="68" rx="54" ry="44" fill="#fff1ca"/>
+      <ellipse cx="64" cy="68" rx="54" ry="44" fill="url(#hl)"/>
+      <!-- Sunlit window arch -->
+      <path d="M34 96V42a30 30 0 0 1 60 0v54H34Z" fill="#dff0fd" opacity="0.82"/>
+      <circle cx="76" cy="36" r="11" fill="#ffd55f"/>
+      <!-- Book stack left -->
+      <rect x="20" y="84" width="52" height="14" rx="3" fill="#92cc82"/>
+      <rect x="24" y="70" width="46" height="14" rx="3" fill="#ffad8f"/>
+      <!-- Open book front center -->
+      <path d="M36 56c9-4 18-3.5 26 2.5 8-6 17-6.5 26-2.5v20c-9-3.5-18-3-26 2-8-5-17-5.5-26-2V56Z" fill="#fffdf8"/>
+      <!-- Potted rosemary right -->
+      <path d="M84 74h24l-3 24H87l-3-24Z" fill="#e1976b"/>
+      <path d="M96 74c-9-1-14-7-13-15 8 0 12 6 13 15Z" fill="#89c87c"/>
+      <path d="M96 71c2-9 7-15 16-14-1 9-6 14-16 14Z" fill="#b4df9e"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+      <path d="M16 99h96" stroke="#a88c72" stroke-width="2.2"/>
+      <path d="M34 72V42a30 30 0 0 1 60 0v14" stroke="#79a5c7" stroke-width="2"/>
+      <path d="M20.5 85h51v13h-51V85Z" stroke="#558255" stroke-width="2.1"/>
+      <path d="M24.5 71h45v13h-45V71Z" stroke="#b8634d" stroke-width="2.1"/>
+      <path d="M36 56c9-4 18-3.5 26 2.5 8-6 17-6.5 26-2.5v19" stroke="#8a6f59" stroke-width="2.2"/>
+      <path d="M62 58.5v19" stroke="#b39982" stroke-width="1.6"/>
+      <path d="M84.5 74.5h23l-2.8 23h-17.4l-2.8-23Z" stroke="#a86747" stroke-width="2.1"/>
+      <path d="M96 74V54" stroke="#558255" stroke-width="2.1"/>
+      <path d="M26 30v6m-3-3h6M102 26v5m-2.5-2.5h5" stroke="#cf9e4c" stroke-width="2"/>
+    </g>
+</svg>

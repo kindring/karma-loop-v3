@@ -1,0 +1,16 @@
+node_modules
+dist
+.vite
+*.local
+*.tsbuildinfo
+/data/
+/backups/
+.env
+.env.*
+!.env.example
+logs/
+.tmp-*
+deploy/artifacts/
+android/keystore.properties
+*.jks
+*.keystore

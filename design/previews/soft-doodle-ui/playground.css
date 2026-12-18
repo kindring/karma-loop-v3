@@ -1,0 +1,296 @@
+/* Soft Doodle UI Playground tokens & surfaces
+ * Layered strictly on top of src/styles/global.css without altering the 5 confirmed themes.
+ */
+
+:root {
+  /* Typography: readable Chinese sans-serif for body/dates; soft serif accent for optional short expressive headings */
+  --sd-font-sans:
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  --sd-font-editorial:
+    'Songti SC',
+    'STSong',
+    'Noto Serif SC',
+    'Kaiti SC',
+    Georgia,
+    serif;
+
+  /* 4px spacing base & radii scale */
+  --sd-space: 4px;
+  --sd-radius-sm: 10px;
+  --sd-radius-md: 14px;
+  --sd-radius-card: 18px;
+  --sd-radius-pill: 9999px;
+  --sd-target-min: 44px;
+
+  /* Soft doodle ink & gentle warm shadows (no heavy drop shadows, no glassmorphism) */
+  --sd-ink-stroke: color-mix(in srgb, var(--color-text-primary) 30%, var(--color-border));
+  --sd-ink-accent: color-mix(in srgb, var(--color-accent-strong) 54%, var(--color-border));
+  --sd-paper-warm: color-mix(in srgb, #fbf6ec 76%, var(--color-page));
+  --sd-paper-grain-shade: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+  --sd-grid-line: color-mix(in srgb, var(--color-text-primary) 7.5%, transparent);
+  --sd-grid-margin: color-mix(in srgb, var(--color-negative) 14%, transparent);
+  --sd-shadow-surface: 0 2px 10px color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+  --sd-shadow-float: 0 8px 20px color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  --sd-focus-ring: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-accent-strong);
+
+  /* Semantic soft tints (replaces scattered hardcoded Tailwind palette classes) */
+  --sd-tone-positive-bg: color-mix(in srgb, var(--color-positive) 13%, var(--color-card));
+  --sd-tone-negative-bg: color-mix(in srgb, var(--color-negative) 12%, var(--color-card));
+  --sd-tone-warn-bg: #fbf2df;
+  --sd-tone-warn-ink: #845922;
+  --sd-tone-info-bg: color-mix(in srgb, var(--color-accent) 12%, var(--color-card));
+
+  /* Subdued pastel sticker & watercolor backplate palette (never used for body text) */
+  --sd-pastel-yellow: #f6ca83;
+  --sd-pastel-pink: #f5b8bf;
+  --sd-pastel-green: #dce8be;
+  --sd-pastel-blue: #cde2f3;
+  --sd-pastel-purple: #ddd3ea;
+  --sd-pastel-oat: #f1dec8;
+}
+
+.sd-root {
+  font-family: var(--sd-font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-page);
+  min-height: 100vh;
+}
+
+.sd-editorial-heading {
+  font-family: var(--sd-font-editorial);
+  letter-spacing: 0.01em;
+}
+
+/* Unified focus visibility */
+.sd-root button:focus-visible,
+.sd-root a:focus-visible,
+.sd-root input:focus-visible,
+.sd-root textarea:focus-visible,
+.sd-root select:focus-visible,
+.sd-root summary:focus-visible {
+  outline: none;
+  box-shadow: var(--sd-focus-ring);
+}
+
+/* Paper Surfaces */
+.sd-paper-clean {
+  background-color: var(--color-card);
+}
+
+.sd-paper-grid {
+  background-color: color-mix(in srgb, var(--color-card) 97%, var(--color-page));
+  background-image:
+    linear-gradient(to right, var(--sd-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sd-grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+}
+
+.sd-paper-grain {
+  background-color: var(--sd-paper-warm);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.22'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23grain)' opacity='0.22'/%3E%3Cg stroke='%236c5b47' stroke-linecap='round' fill='none'%3E%3Cpath d='M14 22l11-2M92 38l8 2M44 74l-9 3M126 68l9-4M22 128l12 2M108 134l-10-3M68 112l7-3M142 18l-6 5' stroke-opacity='0.18' stroke-width='0.95'/%3E%3Cpath d='M52 16l5 2M118 102l6-1M30 98l4 4M84 148l6-2' stroke-opacity='0.14' stroke-width='0.8'/%3E%3C/g%3E%3Cg fill='%2378634a'%3E%3Ccircle cx='34' cy='46' r='0.9' opacity='0.2'/%3E%3Ccircle cx='112' cy='24' r='1.1' opacity='0.16'/%3E%3Ccircle cx='78' cy='86' r='0.85' opacity='0.2'/%3E%3Ccircle cx='144' cy='116' r='1' opacity='0.18'/%3E%3Ccircle cx='18' cy='144' r='0.9' opacity='0.18'/%3E%3Ccircle cx='62' cy='138' r='0.8' opacity='0.16'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 45%, transparent 56%, var(--sd-paper-grain-shade) 100%);
+  background-size: 160px 160px, 100% 100%;
+}
+
+/* Surface base: strictly single-edge (no double outline between CSS box and SVG stroke) */
+.sd-surface {
+  position: relative;
+  border-radius: var(--sd-radius-card);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms ease;
+}
+
+.sd-surface-standard {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--sd-shadow-surface);
+}
+
+.sd-surface-doodle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.sd-paper-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sd-radius-card);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sd-doodle-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+/* Buttons & controls (contextual 44px minimum target for primary/form controls) */
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--sd-target-min);
+  padding: 0.55rem 1rem;
+  border-radius: var(--sd-radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 120ms ease;
+}
+
+.sd-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.sd-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.sd-btn-primary {
+  border: 1px solid transparent;
+  background-color: var(--color-accent-strong);
+  color: #ffffff;
+}
+
+.sd-btn-primary:hover:not(:disabled) {
+  background-color: var(--color-accent);
+}
+
+.sd-btn-soft {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, var(--color-border));
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.sd-btn-soft:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent-soft) 72%, var(--color-subtle));
+}
+
+.sd-btn-ghost {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-text-secondary);
+}
+
+.sd-btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-subtle);
+  color: var(--color-text-primary);
+}
+
+.sd-btn-compact {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--sd-radius-sm);
+  font-size: 0.75rem;
+}
+
+.sd-input {
+  width: 100%;
+  min-height: var(--sd-target-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--sd-radius-md);
+  background-color: var(--color-card);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.sd-input:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+}
+
+.sd-input:focus {
+  border-color: var(--color-accent-strong);
+}
+
+.sd-input-error {
+  border-color: var(--color-negative);
+  background-color: var(--sd-tone-negative-bg);
+}
+
+/* Ticket / wish perforated card base (notches rendered cleanly on card edges without background tiling) */
+.sd-ticket-card {
+  position: relative;
+  border-radius: var(--sd-radius-md);
+}
+
+/* Scalloped bottom receipt edge for L2 record detail preview */
+.sd-receipt-edge {
+  padding-bottom: 24px;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 5px),
+    96% 100%, 92% calc(100% - 5px), 88% 100%, 84% calc(100% - 5px),
+    80% 100%, 76% calc(100% - 5px), 72% 100%, 68% calc(100% - 5px),
+    64% 100%, 60% calc(100% - 5px), 56% 100%, 52% calc(100% - 5px),
+    48% 100%, 44% calc(100% - 5px), 40% 100%, 36% calc(100% - 5px),
+    32% 100%, 28% calc(100% - 5px), 24% 100%, 20% calc(100% - 5px),
+    16% 100%, 12% calc(100% - 5px), 8% 100%, 4% calc(100% - 5px),
+    0 calc(100% - 5px)
+  );
+}
+
+/* Gentle stamp pop & sprout sway */
+@keyframes sd-stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-14deg);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(0.96) rotate(-7deg);
+  }
+  100% {
+    opacity: 0.88;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.sd-stamp-animate {
+  animation: sd-stamp-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sd-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sd-toast-animate {
+  animation: sd-toast-in 200ms ease-out both;
+}
+
+/* Reduced motion override (both system media query & explicit playground toggle) */
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

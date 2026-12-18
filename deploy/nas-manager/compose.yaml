@@ -1,0 +1,55 @@
+# Karma Loop Manager V1 — UGREEN NAS 轻量备份与运维服务（独立项目）
+# 安全边界：
+# 1. 不挂载 /var/run/docker.sock，不拥有任何容器控制或远程命令执行权限。
+# 2. 仅通过 HTTPS + 最小权限 KARMA_BACKUP_API_TOKEN 拉取一致性快照（无恢复/删除权限）。
+# 3. config / logs / archives 三目录独立持久化，容器重建绝不丢失配置、日志与历史备份。
+
+services:
+  karma-loop-manager:
+    image: ${MANAGER_IMAGE:-karma-loop-manager}:${MANAGER_VERSION:-v1.0.0}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MANAGER_VERSION: ${MANAGER_VERSION:-v1.0.0}
+    container_name: ${MANAGER_CONTAINER_NAME:-karma-loop-manager}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 10s
+    user: "${MANAGER_UID:-1000}:${MANAGER_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: ${MANAGER_ENV_FILE:-.env}
+        required: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4280
+      MANAGER_CONFIG_DIR: /app/config
+      MANAGER_LOGS_DIR: /app/logs
+      MANAGER_ARCHIVES_DIR: /app/archives
+    ports:
+      # 仅限局域网访问（默认 4280，严禁映射至公网）
+      - "${MANAGER_BIND_HOST:-0.0.0.0}:${MANAGER_HOST_PORT:-4280}:4280"
+    volumes:
+      - "${MANAGER_CONFIG_HOST_DIR:-./config}:/app/config"
+      - "${MANAGER_LOGS_HOST_DIR:-./logs}:/app/logs"
+      - "${MANAGER_ARCHIVES_HOST_DIR:-./archives}:/app/archives"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4280/api/manager/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
